@@ -1,0 +1,1989 @@
+{
+  "contentPackId": "dynasty_ceo_block_01_foundation",
+  "schemaVersion": "0.1.0",
+  "language": "it",
+  "title": "Blocco 1 - Origine, educazione e primo orientamento di vita",
+  "description": "Schede fondative per portare il personaggio da infanzia a primo bivio adulto. Pensate per un sistema a pesca ponderata con requisiti, pesi, status, flag e concetti educativi.",
+  "designNotes": [
+    "Le carte non rappresentano combinazioni esaustive di statistiche, ma situazioni narrative ampie.",
+    "I requisiti duri determinano se una carta può apparire.",
+    "I modificatori di peso determinano quanto è probabile che appaia.",
+    "Gli effetti numerici sono valori iniziali da bilanciare dopo playtest.",
+    "Gli effetti preview sono pensati per UI qualitativa, non necessariamente numerica."
+  ],
+  "taxonomies": {
+    "stats": {
+      "mentalHealth": {
+        "label": "Salute mentale",
+        "min": 0,
+        "max": 10,
+        "initial": 5
+      },
+      "patrimony": {
+        "label": "Patrimonio",
+        "min": 0,
+        "max": 100,
+        "initial": 10
+      },
+      "reputation": {
+        "label": "Reputazione",
+        "min": 0,
+        "max": 10,
+        "initial": 5
+      },
+      "skills": {
+        "label": "Skills",
+        "min": 0,
+        "max": 10,
+        "initial": 0
+      }
+    },
+    "lifePhases": {
+      "dynastic_childhood": {
+        "ageMin": 0,
+        "ageMax": 13,
+        "label": "Fase dinastica"
+      },
+      "adolescence": {
+        "ageMin": 14,
+        "ageMax": 18,
+        "label": "Adolescenza"
+      },
+      "formation": {
+        "ageMin": 19,
+        "ageMax": 25,
+        "label": "Formazione"
+      },
+      "building": {
+        "ageMin": 26,
+        "ageMax": 40,
+        "label": "Costruzione"
+      },
+      "consolidation": {
+        "ageMin": 41,
+        "ageMax": 65,
+        "label": "Consolidamento"
+      },
+      "legacy": {
+        "ageMin": 66,
+        "ageMax": 80,
+        "label": "Legacy"
+      },
+      "decline": {
+        "ageMin": 81,
+        "ageMax": 100,
+        "label": "Declino"
+      }
+    },
+    "statuses": {
+      "child": "Personaggio in fase 0-13; agency familiare/dinastica.",
+      "student": "Studente o persona in formazione.",
+      "unemployed": "Senza lavoro stabile; fase di fragilità/opportunità.",
+      "employee": "Lavoratore dipendente.",
+      "manager": "Ruolo corporate avanzato.",
+      "founder": "Ha avviato una startup o un progetto imprenditoriale.",
+      "ceo": "Guida un'azienda strutturata.",
+      "investor": "Gestisce capitale/investimenti come attività principale.",
+      "retired": "Fase di ritiro/legacy."
+    },
+    "trajectoryScores": [
+      "founder",
+      "corporate",
+      "leverage",
+      "reputation",
+      "ethical",
+      "heir"
+    ],
+    "educationalConcepts": {
+      "opportunity_cost": "Ogni scelta consuma risorse che non possono essere usate altrove.",
+      "self_investment": "Formazione e competenze possono aumentare il potenziale futuro.",
+      "social_capital": "Relazioni e network possono aprire opportunità economiche.",
+      "cultural_capital": "Ambiente, linguaggio e abitudini influenzano l'accesso alle opportunità.",
+      "education_debt": "Il debito può finanziare crescita futura, ma aumenta pressione e fragilità.",
+      "liquidity": "La liquidità riduce il rendimento immediato ma migliora la sopravvivenza agli imprevisti.",
+      "stability_vs_growth": "La stabilità riduce il rischio ma può rallentare l'ascesa.",
+      "time_as_resource": "Il tempo è una risorsa non recuperabile.",
+      "failure_learning": "Un fallimento può diventare capitale umano se viene elaborato."
+    }
+  },
+  "cards": [
+    {
+      "id": "foundation_family_budget_01",
+      "title": "Bilancio familiare fragile",
+      "pool": [
+        "universal",
+        "childhood"
+      ],
+      "storyline": "foundation",
+      "beat": "family_context",
+      "tags": [
+        "family",
+        "class",
+        "education",
+        "finance"
+      ],
+      "lifePhases": [
+        "dynastic_childhood"
+      ],
+      "statusRequired": [
+        "child"
+      ],
+      "requirements": {},
+      "weightBase": 8,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La tua famiglia vive appena sopra la soglia di sicurezza. Ogni scelta educativa pesa sul bilancio domestico.",
+      "choices": [
+        {
+          "id": "protect_capital",
+          "label": "Proteggi il capitale familiare",
+          "effects": {
+            "patrimony": 5,
+            "skills": 0,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 4
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "conservative_family_start"
+          ],
+          "educationalFeedback": "Proteggere il capitale riduce il rischio immediato, ma può limitare opportunità future."
+        },
+        {
+          "id": "invest_early",
+          "label": "Investi nonostante il rischio",
+          "effects": {
+            "patrimony": -5,
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 4
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "family_invested_early"
+          ],
+          "educationalFeedback": "Investire presto può aumentare opportunità future, ma riduce la sicurezza immediata."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "foundation_private_school_01",
+      "title": "Scuola privata",
+      "pool": [
+        "childhood",
+        "education"
+      ],
+      "storyline": "foundation",
+      "beat": "education",
+      "tags": [
+        "education",
+        "class",
+        "social_capital"
+      ],
+      "lifePhases": [
+        "dynastic_childhood"
+      ],
+      "statusRequired": [
+        "child"
+      ],
+      "requirements": {
+        "minPatrimony": 10
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una scuola privata promette contatti migliori, insegnanti più preparati e un ambiente competitivo. Il costo però è pesante.",
+      "choices": [
+        {
+          "id": "enroll",
+          "label": "Iscriviti",
+          "effects": {
+            "patrimony": -10,
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 6
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "very_high"
+          },
+          "flagsAdd": [
+            "elite_school"
+          ],
+          "educationalFeedback": "L'educazione può essere un moltiplicatore sociale, ma ha un costo opportunità."
+        },
+        {
+          "id": "public_school",
+          "label": "Resta nella scuola pubblica",
+          "effects": {
+            "patrimony": 3,
+            "skills": 1,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "timeYears": 6
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "very_high"
+          },
+          "flagsAdd": [
+            "public_school_path"
+          ],
+          "educationalFeedback": "Una scelta meno prestigiosa può preservare capitale e stabilità mentale."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "social_capital",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "foundation_entrepreneur_relative_01",
+      "title": "Il parente imprenditore",
+      "pool": [
+        "childhood",
+        "inspiration"
+      ],
+      "storyline": "foundation",
+      "beat": "family_context",
+      "tags": [
+        "family",
+        "entrepreneurship",
+        "identity"
+      ],
+      "lifePhases": [
+        "dynastic_childhood"
+      ],
+      "statusRequired": [
+        "child"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 5,
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 20,
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un parente racconta di aziende, rischi e soldi guadagnati in fretta. Non sai ancora cosa significhi, ma qualcosa resta.",
+      "choices": [
+        {
+          "id": "fascinated",
+          "label": "Ti lasci affascinare",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "early_founder_intent"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "La propensione al rischio spesso nasce prima delle vere competenze."
+        },
+        {
+          "id": "reject_instability",
+          "label": "Ti sembra solo instabilità",
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 0,
+            "reputation": 0,
+            "patrimony": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "stability": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "stability_preference"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Preferire stabilità può ridurre il rischio, ma anche limitare certe opportunità."
+        }
+      ],
+      "educationalConcepts": [
+        "stability_vs_growth"
+      ]
+    },
+    {
+      "id": "foundation_family_pressure_01",
+      "title": "Aspettative familiari",
+      "pool": [
+        "childhood",
+        "mental_health"
+      ],
+      "storyline": "foundation",
+      "beat": "family_context",
+      "tags": [
+        "family",
+        "mental_health",
+        "reputation"
+      ],
+      "lifePhases": [
+        "dynastic_childhood",
+        "adolescence"
+      ],
+      "statusRequired": [
+        "child",
+        "student"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "elite_school",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "La tua famiglia vede in te una possibilità di riscatto. Non sei ancora adulto, ma senti già il peso del cognome.",
+      "choices": [
+        {
+          "id": "accept_pressure",
+          "label": "Accetti la pressione",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "patrimony": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_pressure"
+          ],
+          "educationalFeedback": "La performance precoce può produrre vantaggi, ma anche fragilità mentale."
+        },
+        {
+          "id": "protect_balance",
+          "label": "Proteggi il tuo equilibrio",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "self_protection_early"
+          ],
+          "educationalFeedback": "Proteggere la salute mentale può costare reputazione o aspettative familiari."
+        }
+      ],
+      "educationalConcepts": [
+        "time_as_resource"
+      ]
+    },
+    {
+      "id": "foundation_first_money_lesson_01",
+      "title": "Primo contatto con il denaro",
+      "pool": [
+        "adolescence",
+        "financial_literacy"
+      ],
+      "storyline": "foundation",
+      "beat": "identity",
+      "tags": [
+        "finance",
+        "adolescence",
+        "liquidity"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {},
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ricevi i tuoi primi soldi da gestire. Puoi spenderli subito o iniziare a trattarli come una risorsa.",
+      "choices": [
+        {
+          "id": "spend_for_status",
+          "label": "Li spendi per status",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "early_status_spending"
+          ],
+          "educationalFeedback": "Lo status può dare benefici sociali immediati, ma consuma capitale."
+        },
+        {
+          "id": "save_money",
+          "label": "Li metti da parte",
+          "effects": {
+            "patrimony": 3,
+            "skills": 1,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "emergency_savings_mindset"
+          ],
+          "educationalFeedback": "Il risparmio non è solo accumulo: è libertà di scelta futura."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity"
+      ]
+    },
+    {
+      "id": "foundation_influential_circle_01",
+      "title": "Compagnia influente",
+      "pool": [
+        "adolescence",
+        "reputation"
+      ],
+      "storyline": "foundation",
+      "beat": "identity",
+      "tags": [
+        "social_capital",
+        "reputation",
+        "identity"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "elite_school",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 30,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un gruppo di ragazzi con famiglie influenti inizia a includerti. Non sono veri amici, ma potrebbero diventare contatti importanti.",
+      "choices": [
+        {
+          "id": "cultivate_network",
+          "label": "Coltivi il network",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "network": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "social_capital"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Il capitale sociale apre porte, ma può richiedere adattamento e pressione identitaria."
+        },
+        {
+          "id": "stay_out",
+          "label": "Resti fuori",
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 1,
+            "reputation": -1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "skills": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "independent_identity"
+          ],
+          "educationalFeedback": "Rinunciare al network può proteggere identità e autonomia, ma riduce accesso sociale."
+        }
+      ],
+      "educationalConcepts": [
+        "social_capital"
+      ]
+    },
+    {
+      "id": "foundation_rebellion_01",
+      "title": "Ribellione",
+      "pool": [
+        "adolescence",
+        "identity"
+      ],
+      "storyline": "foundation",
+      "beat": "identity",
+      "tags": [
+        "identity",
+        "mental_health",
+        "family"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_pressure",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Ti stanchi delle aspettative. Per la prima volta vuoi decidere chi essere, anche se questo può deludere chi ha investito su di te.",
+      "choices": [
+        {
+          "id": "break_pattern",
+          "label": "Rompi gli schemi",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "skills": -1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "skills": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "rebellious_identity"
+          ],
+          "educationalFeedback": "Ribellarsi può proteggere equilibrio personale, ma ridurre continuità e reputazione."
+        },
+        {
+          "id": "stay_on_path",
+          "label": "Resti nel percorso previsto",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "compliant_path"
+          ],
+          "educationalFeedback": "Seguire il percorso più efficiente può avere un costo psicologico."
+        }
+      ],
+      "educationalConcepts": [
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "foundation_scholarship_01",
+      "title": "Borsa di studio",
+      "pool": [
+        "education",
+        "formation"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "education",
+        "skills",
+        "finance",
+        "pressure"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minSkills": 2
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 5,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una borsa di studio potrebbe coprire parte dei costi universitari, ma richiede rendimento costante.",
+      "choices": [
+        {
+          "id": "accept_scholarship",
+          "label": "Accetti la borsa",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "patrimony": 5,
+            "timeYears": 3
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "scholarship_student"
+          ],
+          "educationalFeedback": "Un'opportunità gratuita può comunque avere un costo in pressione e tempo."
+        },
+        {
+          "id": "avoid_pressure",
+          "label": "Eviti la pressione",
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 1,
+            "patrimony": -3,
+            "reputation": 0,
+            "timeYears": 3
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "lower_pressure_education"
+          ],
+          "educationalFeedback": "Ridurre la pressione può costare capitale o prestigio."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "foundation_prestigious_degree_01",
+      "title": "Laurea prestigiosa",
+      "pool": [
+        "formation",
+        "education"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "degree",
+        "skills",
+        "reputation",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "any": [
+          {
+            "minSkills": 2
+          },
+          {
+            "flagsAny": [
+              "elite_school"
+            ]
+          }
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Hai accesso a un percorso universitario prestigioso. Potrebbe cambiare il tuo futuro, ma consumerà anni e capitale.",
+      "choices": [
+        {
+          "id": "accept_degree",
+          "label": "Accetti",
+          "effects": {
+            "skills": 3,
+            "reputation": 2,
+            "patrimony": -12,
+            "mentalHealth": -1,
+            "timeYears": 5
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up2",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "very_high"
+          },
+          "flagsAdd": [
+            "has_degree"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "La formazione aumenta il capitale umano, ma ritarda l'ingresso nel mercato."
+        },
+        {
+          "id": "enter_market",
+          "label": "Entri subito nel mondo reale",
+          "effects": {
+            "patrimony": 8,
+            "skills": 1,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "reputation": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "skipped_degree"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "corporate": -1
+          },
+          "educationalFeedback": "Entrare prima nel mercato può generare reddito, ma riduce alcune opzioni future."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "foundation_education_debt_01",
+      "title": "Debito formativo",
+      "pool": [
+        "formation",
+        "finance"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "debt",
+        "education",
+        "finance",
+        "risk"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "maxPatrimony": 24
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "notFlag",
+          "flag": "has_degree",
+          "add": 4
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Puoi finanziare gli studi con un prestito. È una scorciatoia verso competenze migliori, ma il debito ti seguirà.",
+      "choices": [
+        {
+          "id": "accept_debt",
+          "label": "Accetti il debito",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "timeYears": 4
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "debt": "risk",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "education_debt"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Il debito può finanziare crescita futura, ma aumenta pressione e fragilità."
+        },
+        {
+          "id": "low_cost_path",
+          "label": "Scegli un percorso più economico",
+          "effects": {
+            "skills": 1,
+            "patrimony": 0,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "timeYears": 3
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "low_cost_education"
+          ],
+          "educationalFeedback": "Ridurre il debito protegge la stabilità, ma può limitare prestigio e accesso."
+        }
+      ],
+      "educationalConcepts": [
+        "education_debt"
+      ]
+    },
+    {
+      "id": "foundation_practical_training_01",
+      "title": "Apprendistato pratico",
+      "pool": [
+        "formation",
+        "career"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "skills",
+        "work",
+        "founder",
+        "practical_training"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed"
+      ],
+      "requirements": {},
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "skipped_degree",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 30,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un piccolo imprenditore ti offre di lavorare con lui. Non è prestigioso, ma potresti imparare come girano davvero i soldi.",
+      "choices": [
+        {
+          "id": "accept_training",
+          "label": "Accetti l'apprendistato",
+          "effects": {
+            "skills": 2,
+            "patrimony": 4,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 3
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "practical_training"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Esperienza pratica e prestigio non sempre coincidono."
+        },
+        {
+          "id": "seek_prestige",
+          "label": "Cerchi qualcosa di più prestigioso",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "prestige_seeking"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Cercare prestigio può aprire porte, ma costa tempo e capitale."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "social_capital"
+      ]
+    },
+    {
+      "id": "foundation_first_stable_job_01",
+      "title": "Primo lavoro stabile",
+      "pool": [
+        "career",
+        "corporate",
+        "bridge"
+      ],
+      "storyline": "foundation",
+      "beat": "first_professional_crossroads",
+      "tags": [
+        "career",
+        "stability",
+        "corporate",
+        "income"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed"
+      ],
+      "requirements": {
+        "minSkills": 1
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "has_degree",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "practical_training",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un'azienda ti offre un lavoro stabile. Non è il sogno della tua vita, ma per la prima volta il reddito è prevedibile.",
+      "choices": [
+        {
+          "id": "accept_job",
+          "label": "Accetti",
+          "effects": {
+            "patrimony": 10,
+            "skills": 1,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "up2",
+            "skills": "up",
+            "mentalHealth": "down",
+            "status": "employee",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "first_job"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3
+          },
+          "statusTransition": {
+            "to": "employee"
+          },
+          "educationalFeedback": "La stabilità riduce il rischio, ma può rallentare l'ascesa."
+        },
+        {
+          "id": "wait_better",
+          "label": "Rifiuti e aspetti un'occasione migliore",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delayed_stability"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "statusTransition": {
+            "to": "unemployed"
+          },
+          "educationalFeedback": "Rifiutare stabilità può preservare ambizione, ma aumenta fragilità."
+        }
+      ],
+      "educationalConcepts": [
+        "stability_vs_growth"
+      ]
+    },
+    {
+      "id": "foundation_unpaid_internship_01",
+      "title": "Stage non pagato",
+      "pool": [
+        "career",
+        "reputation"
+      ],
+      "storyline": "foundation",
+      "beat": "first_professional_crossroads",
+      "tags": [
+        "career",
+        "prestige",
+        "reputation",
+        "finance"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "elite_school",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "social_capital",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una società prestigiosa ti offre uno stage non pagato. Il nome vale molto, il conto corrente meno.",
+      "choices": [
+        {
+          "id": "accept_cv",
+          "label": "Accetti per il curriculum",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "prestige_internship"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Il prestigio può essere capitale futuro, ma non paga le spese presenti."
+        },
+        {
+          "id": "paid_work",
+          "label": "Cerchi lavoro pagato",
+          "effects": {
+            "patrimony": 5,
+            "skills": 1,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "income_first"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Dare priorità al reddito protegge liquidità, ma può ridurre accesso a network prestigiosi."
+        }
+      ],
+      "educationalConcepts": [
+        "opportunity_cost",
+        "social_capital"
+      ]
+    },
+    {
+      "id": "foundation_friend_startup_idea_01",
+      "title": "L'amico con l'idea",
+      "pool": [
+        "bridge",
+        "startup"
+      ],
+      "storyline": "foundation",
+      "beat": "first_professional_crossroads",
+      "tags": [
+        "startup",
+        "founder",
+        "risk",
+        "bridge"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed"
+      ],
+      "requirements": {
+        "minSkills": 2
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "early_founder_intent",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "practical_training",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "social_capital",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un amico ti propone di costruire un prodotto insieme. Non avete garanzie, solo energia e un'idea che sembra più grande di voi.",
+      "choices": [
+        {
+          "id": "join_startup",
+          "label": "Lo segui",
+          "effects": {
+            "patrimony": -8,
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "status": "founder",
+            "patrimony": "down",
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "startup_founded",
+            "cofounder_start"
+          ],
+          "trajectoryEffects": {
+            "founder": 4
+          },
+          "statusTransition": {
+            "to": "founder"
+          },
+          "educationalFeedback": "Le opportunità imprenditoriali non arrivano senza costo: anche dire sì troppo presto è un rischio."
+        },
+        {
+          "id": "refuse_startup",
+          "label": "Rifiuti",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 3,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "rejected_first_startup"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Rifiutare un rischio può proteggere capitale e lucidità, ma può chiudere una traiettoria."
+        }
+      ],
+      "educationalConcepts": [
+        "stability_vs_growth",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "foundation_unemployed_drift_01",
+      "title": "Mesi senza direzione",
+      "pool": [
+        "unemployed",
+        "crisis_light"
+      ],
+      "storyline": "foundation",
+      "beat": "first_professional_crossroads",
+      "tags": [
+        "unemployed",
+        "crisis",
+        "skills",
+        "survival"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "unemployed"
+      ],
+      "requirements": {},
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Passano mesi senza una direzione chiara. Ogni opzione sembra provvisoria, ma il tempo continua a consumarsi.",
+      "choices": [
+        {
+          "id": "survival_work",
+          "label": "Accetti un lavoro qualsiasi",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "status": "employee",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "survival_job"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "statusTransition": {
+            "to": "employee"
+          },
+          "educationalFeedback": "Un reddito anche imperfetto può stabilizzare una situazione fragile."
+        },
+        {
+          "id": "skill_rebuild",
+          "label": "Investi su una competenza",
+          "effects": {
+            "skills": 2,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "skill_rebuild"
+          ],
+          "educationalFeedback": "Quando non hai reddito, anche investire su te stesso diventa una scelta rischiosa."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "foundation_intensive_course_01",
+      "title": "Corso pratico intensivo",
+      "pool": [
+        "education",
+        "skill_building"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "skills",
+        "education",
+        "practical",
+        "finance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee"
+      ],
+      "requirements": {
+        "minPatrimony": 8
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un corso pratico promette competenze spendibili in pochi mesi. Non dà prestigio, ma può aumentare il tuo valore reale.",
+      "choices": [
+        {
+          "id": "enroll_course",
+          "label": "Ti iscrivi",
+          "effects": {
+            "skills": 2,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "practical_skill_course"
+          ],
+          "educationalFeedback": "Le competenze aumentano il potenziale futuro, ma richiedono capitale e disciplina oggi."
+        },
+        {
+          "id": "save_money",
+          "label": "Risparmi",
+          "effects": {
+            "patrimony": 3,
+            "skills": 0,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "postponed_training"
+          ],
+          "educationalFeedback": "Conservare liquidità protegge il presente, ma può rinviare la crescita personale."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "foundation_family_needs_money_01",
+      "title": "Famiglia in difficoltà",
+      "pool": [
+        "universal",
+        "family",
+        "finance"
+      ],
+      "storyline": "foundation",
+      "beat": "family_context",
+      "tags": [
+        "family",
+        "finance",
+        "reputation",
+        "mental_health"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "founder",
+        "unemployed"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_pressure",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "La tua famiglia ha bisogno di aiuto economico. Dire sì protegge i legami, ma rallenta il tuo percorso.",
+      "choices": [
+        {
+          "id": "help_family",
+          "label": "Aiuti la famiglia",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_support_given"
+          ],
+          "educationalFeedback": "Il capitale familiare è anche relazionale: alcune scelte economiche hanno effetti reputazionali e psicologici."
+        },
+        {
+          "id": "keep_capital",
+          "label": "Tieni il capitale per te",
+          "effects": {
+            "patrimony": 3,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_tension"
+          ],
+          "educationalFeedback": "Proteggere il capitale personale può creare tensioni sociali e familiari."
+        }
+      ],
+      "educationalConcepts": [
+        "social_capital",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "foundation_age25_crossroads_01",
+      "title": "Il bivio dei 25 anni",
+      "pool": [
+        "bridge",
+        "life_direction"
+      ],
+      "storyline": "foundation",
+      "beat": "first_professional_crossroads",
+      "tags": [
+        "career",
+        "identity",
+        "bridge",
+        "time"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed"
+      ],
+      "requirements": {
+        "minAge": 23,
+        "maxAge": 30
+      },
+      "weightBase": 10,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ti accorgi che le scelte fatte finora stanno diventando una traiettoria. Non sei più solo in preparazione: stai entrando nella tua vera vita economica.",
+      "choices": [
+        {
+          "id": "seek_stability",
+          "label": "Cerchi stabilità",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "status": "employee",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "chose_stability_path"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3
+          },
+          "statusTransition": {
+            "to": "employee"
+          },
+          "educationalFeedback": "La stabilità è una strategia: protegge dal rischio, ma rallenta la scalabilità."
+        },
+        {
+          "id": "seek_growth",
+          "label": "Cerchi crescita rapida",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "growth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "chose_high_growth_path"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "leverage": 1
+          },
+          "statusTransition": {
+            "type": "conditional",
+            "rules": [
+              {
+                "if": {
+                  "minSkills": 2
+                },
+                "to": "founder"
+              },
+              {
+                "elseTo": "unemployed"
+              }
+            ]
+          },
+          "educationalFeedback": "Il percorso professionale non è una scelta unica: è il risultato cumulativo di decisioni ripetute."
+        }
+      ],
+      "educationalConcepts": [
+        "stability_vs_growth",
+        "time_as_resource"
+      ]
+    },
+    {
+      "id": "foundation_emergency_fund_01",
+      "title": "Primo fondo di emergenza",
+      "pool": [
+        "finance",
+        "personal_management"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "finance",
+        "liquidity",
+        "risk_management"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "employee",
+        "founder",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 15
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "emergency_savings_mindset",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 30,
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Hai abbastanza capitale per creare una piccola riserva. Non ti farà diventare ricco, ma potrebbe salvarti in un momento difficile.",
+      "choices": [
+        {
+          "id": "create_reserve",
+          "label": "Crei una riserva",
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": 2,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "protection": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "emergency_fund"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La liquidità riduce la crescita immediata, ma aumenta la capacità di sopravvivere agli imprevisti."
+        },
+        {
+          "id": "use_all_to_grow",
+          "label": "Usi tutto per crescere",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "futureRisk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "no_emergency_fund"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "leverage": 1
+          },
+          "educationalFeedback": "Usare tutta la liquidità per crescere aumenta il potenziale, ma lascia meno protezione."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity"
+      ]
+    },
+    {
+      "id": "foundation_first_serious_failure_01",
+      "title": "Primo fallimento serio",
+      "pool": [
+        "universal",
+        "crisis_light"
+      ],
+      "storyline": "foundation",
+      "beat": "adult_formation",
+      "tags": [
+        "failure",
+        "skills",
+        "mental_health",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "employee",
+        "founder",
+        "unemployed",
+        "student"
+      ],
+      "requirements": {},
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "rejected_first_startup",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "delayed_stability",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "education_debt",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Qualcosa non va come previsto. Un percorso si chiude, un'occasione salta, e per la prima volta devi capire se questo errore ti definisce.",
+      "choices": [
+        {
+          "id": "learn_from_it",
+          "label": "Lo trasformi in competenza",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": -1,
+            "reputation": -1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "learned_from_failure"
+          ],
+          "educationalFeedback": "Un fallimento può diventare capitale umano solo se viene elaborato, non nascosto."
+        },
+        {
+          "id": "hide_failure",
+          "label": "Lo nascondi",
+          "effects": {
+            "reputation": 0,
+            "mentalHealth": -2,
+            "patrimony": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hidden_failure"
+          ],
+          "educationalFeedback": "Nascondere il fallimento può proteggere l'immagine nel breve periodo, ma aumenta pressione e fragilità."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4101 @@
+{
+  "contentPackId": "block_08_crisis_systems",
+  "schemaVersion": "1.0.0",
+  "language": "it",
+  "title": "Blocco 8 — Crisi Mentale, Economica e Reputazionale",
+  "description": "Content pack trasversale per gestire stati critici prima del collasso: burnout, quasi-default, morte sociale, salvataggi, PR crisis, vendita forzata e recovery.",
+  "designNotes": [
+    "Queste carte hanno priorita alta quando una variabile entra in soglia critica.",
+    "Non sono una storyline lineare: sono un sistema di emergenza trasversale a tutte le realta narrative.",
+    "Le carte devono offrire possibilita di recupero costose, non soluzioni gratuite.",
+    "Ogni crisi insegna una nozione gestionale: liquidita, reputazione, salute mentale, resilienza, downside protection."
+  ],
+  "taxonomies": {
+    "storylines": [
+      "crisis_systems"
+    ],
+    "beats": [
+      "mental_warning",
+      "economic_warning",
+      "reputation_warning",
+      "intervention",
+      "forced_choice",
+      "collapse",
+      "recovery",
+      "post_crisis"
+    ],
+    "pools": [
+      "crisis",
+      "mental_health",
+      "economic_crisis",
+      "reputation_crisis",
+      "recovery",
+      "universal"
+    ],
+    "newFlags": [
+      "mental_crisis_active",
+      "economic_crisis_active",
+      "reputation_crisis_active",
+      "therapy_started",
+      "forced_asset_sale",
+      "public_apology_made",
+      "restructuring_plan",
+      "temporary_retreat",
+      "recovered_from_crisis",
+      "near_default_history",
+      "social_death_near_miss",
+      "burnout_leave",
+      "creditor_pressure",
+      "pr_agency_hired",
+      "family_rescue_used",
+      "bridge_sale_done",
+      "crisis_lesson_learned",
+      "humility_reset",
+      "reputation_rebuilt",
+      "mental_health_plan",
+      "cash_control_mode"
+    ],
+    "educationalConcepts": [
+      "liquidity",
+      "burnout",
+      "crisis_management",
+      "default_risk",
+      "public_relations",
+      "downside_protection",
+      "asset_sale",
+      "restructuring",
+      "resilience",
+      "opportunity_cost",
+      "reputation_risk",
+      "mental_health_as_capital",
+      "emergency_planning"
+    ]
+  },
+  "cards": [
+    {
+      "id": "crisis_mental_warning_01",
+      "title": "Il corpo manda il conto",
+      "pool": [
+        "crisis",
+        "mental_health"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "mental_warning",
+      "tags": [
+        "mental_health",
+        "burnout",
+        "warning"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "maxMentalHealth": 3
+      },
+      "weightBase": 9,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 1,
+          "add": 12
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Da settimane dormi male, rispondi male e prendi decisioni impulsive. La tua produttività sembra alta, ma il corpo sta presentando il conto.",
+      "choices": [
+        {
+          "id": "ignore_signals",
+          "label": "Ignori i segnali",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mental_crisis_active"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Spingere ancora può produrre risultati immediati, ma aumenta il rischio di collasso."
+        },
+        {
+          "id": "reduce_load",
+          "label": "Riduci il carico",
+          "effects": {
+            "patrimony": -4,
+            "reputation": -1,
+            "mentalHealth": 2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "mental_health_plan"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La salute mentale è capitale produttivo: proteggerla può ridurre la crescita breve ma salvare la run."
+        }
+      ],
+      "educationalConcepts": [
+        "burnout",
+        "mental_health_as_capital",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "crisis_therapy_01",
+      "title": "Terapia o collasso",
+      "pool": [
+        "crisis",
+        "mental_health",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "therapy",
+        "burnout",
+        "recovery"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxMentalHealth": 2
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 1,
+          "add": 12
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Una persona vicina ti dice che non è più solo stress. Puoi fermarti davvero o continuare a trattarlo come rumore di fondo.",
+      "choices": [
+        {
+          "id": "start_therapy",
+          "label": "Inizi un percorso serio",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": 3,
+            "reputation": 0,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "therapy_started",
+            "mental_health_plan"
+          ],
+          "flagsRemove": [
+            "mental_crisis_active"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Chiedere aiuto ha un costo, ma spesso costa meno del collasso."
+        },
+        {
+          "id": "perform_normality",
+          "label": "Fingi normalità",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 3,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hidden_mental_crisis"
+          ],
+          "educationalFeedback": "Nascondere una crisi può proteggere immagine e reddito, ma aumenta il rischio sistemico."
+        }
+      ],
+      "educationalConcepts": [
+        "burnout",
+        "crisis_management",
+        "mental_health_as_capital"
+      ]
+    },
+    {
+      "id": "crisis_burnout_leave_01",
+      "title": "Fermarsi prima di rompersi",
+      "pool": [
+        "crisis",
+        "mental_health",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "forced_choice",
+      "tags": [
+        "burnout",
+        "leave",
+        "delegation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "maxMentalHealth": 2
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 1,
+          "add": 12
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "La tua lucidità sta danneggiando lavoro e relazioni. Una pausa potrebbe salvarti, ma il sistema non aspetta volentieri.",
+      "choices": [
+        {
+          "id": "take_leave",
+          "label": "Prendi una pausa forzata",
+          "effects": {
+            "mentalHealth": 3,
+            "patrimony": -6,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "burnout_leave",
+            "recovered_from_crisis"
+          ],
+          "flagsRemove": [
+            "mental_crisis_active"
+          ],
+          "educationalFeedback": "Rallentare può sembrare una sconfitta, ma evita perdite irreversibili."
+        },
+        {
+          "id": "delegate_only",
+          "label": "Deleghi senza fermarti",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": -3,
+            "reputation": 0,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delegated_management",
+            "mental_health_plan"
+          ],
+          "educationalFeedback": "Delegare riduce il carico, ma non sostituisce sempre il recupero reale."
+        }
+      ],
+      "educationalConcepts": [
+        "burnout",
+        "delegation",
+        "mental_health_as_capital"
+      ]
+    },
+    {
+      "id": "crisis_economic_warning_01",
+      "title": "Il conto si assottiglia",
+      "pool": [
+        "crisis",
+        "economic_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "economic_warning",
+      "tags": [
+        "liquidity",
+        "cashflow",
+        "warning"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxPatrimony": 15
+      },
+      "weightBase": 9,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 5,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 4,
+      "priority": "A",
+      "text": "Le uscite superano le entrate. Non sei ancora finito, ma ogni scelta sbagliata può rendere la crisi irreversibile.",
+      "choices": [
+        {
+          "id": "cut_expenses",
+          "label": "Tagli le spese",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": -1,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "cash_control_mode"
+          ],
+          "educationalFeedback": "Ridurre il tenore di vita può proteggere la sopravvivenza, anche se costa status."
+        },
+        {
+          "id": "seek_income_fast",
+          "label": "Cerchi entrate immediate",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": -2,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "survival_mode"
+          ],
+          "educationalFeedback": "Quando manca liquidità, il tempo diventa più costoso del denaro."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity",
+        "cash_flow",
+        "crisis_management"
+      ]
+    },
+    {
+      "id": "crisis_forced_asset_sale_01",
+      "title": "Vendere prima che sia troppo tardi",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "forced_choice",
+      "tags": [
+        "asset_sale",
+        "liquidity",
+        "downside_protection"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxPatrimony": 20
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 5,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Hai ancora qualcosa da vendere. Farlo ora brucia orgoglio e potenziale, ma aspettare potrebbe obbligarti a vendere peggio.",
+      "choices": [
+        {
+          "id": "sell_now",
+          "label": "Vendi in modo ordinato",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "bridge_sale_done",
+            "cash_control_mode"
+          ],
+          "educationalFeedback": "Vendere presto può sembrare difensivo, ma evita la vendita forzata in panico."
+        },
+        {
+          "id": "wait_rebound",
+          "label": "Aspetti un recupero",
+          "effects": {
+            "patrimony": 0,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delayed_asset_sale"
+          ],
+          "educationalFeedback": "Aspettare può salvare valore, ma solo se hai abbastanza liquidità per sopravvivere.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 18,
+            "skillWeight": 4,
+            "reputationWeight": 1,
+            "socialClassWeight": 2
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "mentalHealth": 1
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "mentalHealth": -2,
+            "reputation": -1
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "asset_sale",
+        "liquidity",
+        "downside_protection"
+      ]
+    },
+    {
+      "id": "crisis_creditor_pressure_01",
+      "title": "Creditori alla porta",
+      "pool": [
+        "crisis",
+        "economic_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "economic_warning",
+      "tags": [
+        "debt",
+        "creditors",
+        "default_risk"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "overleveraged",
+          "education_debt",
+          "creditor_pressure",
+          "leveraged"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "overleveraged",
+          "add": 6
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 5
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "I creditori iniziano a chiamare con un tono diverso. Non è ancora default, ma la fiducia sta diventando condizionata.",
+      "choices": [
+        {
+          "id": "negotiate_terms",
+          "label": "Negozi nuove condizioni",
+          "effects": {
+            "patrimony": 2,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "restructuring_plan",
+            "creditor_pressure"
+          ],
+          "educationalFeedback": "Ristrutturare il debito costa reputazione, ma può comprare tempo."
+        },
+        {
+          "id": "take_more_debt",
+          "label": "Prendi altro debito",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -2,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "overleveraged",
+            "creditor_pressure"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Nuovo debito può coprire una crisi di liquidità, ma aumenta fragilità futura."
+        }
+      ],
+      "educationalConcepts": [
+        "debt",
+        "default_risk",
+        "restructuring"
+      ]
+    },
+    {
+      "id": "crisis_reputation_warning_01",
+      "title": "La stanza diventa fredda",
+      "pool": [
+        "crisis",
+        "reputation_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "reputation_warning",
+      "tags": [
+        "reputation",
+        "social_capital",
+        "warning"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxReputation": 3
+      },
+      "weightBase": 9,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 1,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Le persone rispondono più lentamente, gli inviti spariscono e vecchi contatti evitano di esporsi per te. La tua reputazione non è crollata, ma sta diventando tossica.",
+      "choices": [
+        {
+          "id": "repair_quietly",
+          "label": "Ricostruisci in silenzio",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "reputation_rebuild_started"
+          ],
+          "educationalFeedback": "La reputazione si ricostruisce con segnali coerenti, non con una singola dichiarazione."
+        },
+        {
+          "id": "force_attention",
+          "label": "Forzi l’attenzione pubblica",
+          "effects": {
+            "reputation": 0,
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "unknown",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "attention_gamble"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "La visibilità può aiutare una reputazione sana, ma può peggiorarne una fragile.",
+          "successCheck": {
+            "baseChance": 30,
+            "difficulty": 16,
+            "skillWeight": 3,
+            "reputationWeight": 4,
+            "socialClassWeight": 1
+          },
+          "successEffects": {
+            "reputation": 3,
+            "patrimony": 2
+          },
+          "failureEffects": {
+            "reputation": -3,
+            "mentalHealth": -2
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_risk",
+        "crisis_management",
+        "trust_capital"
+      ]
+    },
+    {
+      "id": "crisis_public_apology_01",
+      "title": "Scuse pubbliche",
+      "pool": [
+        "crisis",
+        "reputation_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "pr",
+        "apology",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "employee"
+      ],
+      "requirements": {
+        "maxReputation": 4
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 1,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Uno scandalo minore sta crescendo. Puoi chiedere scusa subito o provare a controllare la narrazione senza ammettere troppo.",
+      "choices": [
+        {
+          "id": "apologize_clearly",
+          "label": "Chiedi scusa in modo chiaro",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -4,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_apology_made"
+          ],
+          "flagsRemove": [
+            "reputation_crisis_active"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Una buona crisi PR riduce ambiguità e blocca l’escalation."
+        },
+        {
+          "id": "legalistic_statement",
+          "label": "Comunicato difensivo",
+          "effects": {
+            "reputation": 0,
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "unknown",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "defensive_pr_statement"
+          ],
+          "educationalFeedback": "Difendersi può proteggere responsabilità legali, ma spesso non ricostruisce fiducia.",
+          "successCheck": {
+            "baseChance": 40,
+            "difficulty": 15,
+            "skillWeight": 2,
+            "reputationWeight": 3,
+            "socialClassWeight": 2
+          },
+          "successEffects": {
+            "reputation": 2
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -1
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "public_relations",
+        "reputation_risk",
+        "crisis_management"
+      ]
+    },
+    {
+      "id": "crisis_pr_agency_01",
+      "title": "Agenzia di crisi",
+      "pool": [
+        "crisis",
+        "reputation_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "pr",
+        "reputation",
+        "cost"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "executive",
+        "manager"
+      ],
+      "requirements": {
+        "maxReputation": 5,
+        "minPatrimony": 15
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 40,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Un’agenzia specializzata propone di gestire la crisi. Costa molto, ma conosce giornalisti, timing e linguaggio pubblico.",
+      "choices": [
+        {
+          "id": "hire_agency",
+          "label": "Assumi l’agenzia",
+          "effects": {
+            "reputation": 3,
+            "patrimony": -10,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "pr_agency_hired"
+          ],
+          "educationalFeedback": "Comprare competenza esterna può ridurre danni, ma non sostituisce coerenza futura."
+        },
+        {
+          "id": "handle_alone",
+          "label": "Gestisci da solo",
+          "effects": {
+            "reputation": 0,
+            "patrimony": 0,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "solo_crisis_management"
+          ],
+          "educationalFeedback": "Gestire una crisi da soli può insegnare molto, ma aumenta il rischio di errore.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 15,
+            "skillWeight": 5,
+            "reputationWeight": 2,
+            "socialClassWeight": 1
+          },
+          "successEffects": {
+            "reputation": 2,
+            "skills": 1
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -2
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "public_relations",
+        "outsourcing",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "crisis_perfect_storm_01",
+      "title": "Tutto insieme",
+      "pool": [
+        "crisis",
+        "universal"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "forced_choice",
+      "tags": [
+        "triage",
+        "mental_health",
+        "liquidity",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxMentalHealth": 3,
+        "maxPatrimony": 20,
+        "maxReputation": 4
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 2,
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 10,
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 2,
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Cassa bassa, testa stanca, fiducia fragile. Non puoi salvare tutto nello stesso momento: devi decidere cosa proteggere per primo.",
+      "choices": [
+        {
+          "id": "save_cash",
+          "label": "Salva la cassa",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "cash_control_mode"
+          ],
+          "educationalFeedback": "In crisi, proteggere liquidità può comprare tempo ma bruciare fiducia."
+        },
+        {
+          "id": "save_reputation",
+          "label": "Salva la reputazione",
+          "effects": {
+            "reputation": 3,
+            "patrimony": -8,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "public_apology_made"
+          ],
+          "educationalFeedback": "La reputazione può riaprire porte, ma costa capitale quando devi ripararla in fretta."
+        },
+        {
+          "id": "save_self",
+          "label": "Salva te stesso",
+          "effects": {
+            "mentalHealth": 3,
+            "patrimony": -5,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "temporary_retreat",
+            "mental_health_plan"
+          ],
+          "educationalFeedback": "Se il decisore collassa, anche le buone opzioni diventano inutilizzabili."
+        }
+      ],
+      "educationalConcepts": [
+        "crisis_management",
+        "triage",
+        "resilience"
+      ]
+    },
+    {
+      "id": "crisis_family_rescue_01",
+      "title": "La famiglia può salvarti",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "family"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "family",
+        "bailout",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxPatrimony": 12
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_support_given",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 5,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "La famiglia può coprire parte del buco. Non sarà gratis: il denaro arriva sempre con memoria, aspettative e potere.",
+      "choices": [
+        {
+          "id": "accept_family_help",
+          "label": "Accetti l’aiuto",
+          "effects": {
+            "patrimony": 12,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_rescue_used",
+            "family_expectations_debt"
+          ],
+          "educationalFeedback": "Un salvataggio familiare protegge la continuità ma può creare dipendenza e pressione futura."
+        },
+        {
+          "id": "refuse_family_help",
+          "label": "Rifiuti per autonomia",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "refused_family_bailout"
+          ],
+          "educationalFeedback": "L’autonomia ha valore, ma in crisi può costare sopravvivenza."
+        }
+      ],
+      "educationalConcepts": [
+        "family_capital",
+        "liquidity",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "crisis_emergency_job_01",
+      "title": "Lavoro di emergenza",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "career"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "income",
+        "survival",
+        "status"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "unemployed",
+        "founder",
+        "investor"
+      ],
+      "requirements": {
+        "maxPatrimony": 15
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 5,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Per stabilizzare la cassa puoi accettare un lavoro poco coerente con la tua immagine. Non è prestigioso, ma paga subito.",
+      "choices": [
+        {
+          "id": "accept_emergency_job",
+          "label": "Accetti",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "survival_job",
+            "cash_control_mode"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Il reddito stabile può essere una strategia di sopravvivenza, non per forza una sconfitta.",
+          "statusTransition": "employee"
+        },
+        {
+          "id": "protect_image",
+          "label": "Proteggi l’immagine",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "image_over_cash"
+          ],
+          "educationalFeedback": "Difendere lo status mentre manca liquidità può peggiorare la fragilità finanziaria."
+        }
+      ],
+      "educationalConcepts": [
+        "income",
+        "liquidity",
+        "status_risk"
+      ]
+    },
+    {
+      "id": "crisis_downsize_lifestyle_01",
+      "title": "Ridurre il tenore di vita",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "lifestyle",
+        "cashflow",
+        "humility"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxPatrimony": 25
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "lifestyle_inflation",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 10,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "La tua vita costa troppo rispetto alla nuova realtà. Ridimensionarti sarebbe umiliante, ma continuare così consumerà il capitale rimasto.",
+      "choices": [
+        {
+          "id": "downsize",
+          "label": "Ridimensioni tutto",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "humility_reset",
+            "cash_control_mode"
+          ],
+          "educationalFeedback": "Ridurre spese fisse aumenta margine di sicurezza e libertà futura."
+        },
+        {
+          "id": "maintain_status",
+          "label": "Mantieni l’immagine",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "status_spending_pressure"
+          ],
+          "educationalFeedback": "Il consumo di status può proteggere immagine nel breve ma distruggere liquidità."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "lifestyle_inflation",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "crisis_legal_threat_01",
+      "title": "Lettera dell’avvocato",
+      "pool": [
+        "crisis",
+        "reputation_crisis",
+        "economic_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "reputation_warning",
+      "tags": [
+        "legal",
+        "reputation",
+        "cash"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "executive"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "legal_risk_open",
+          "public_scandal",
+          "unethical_growth",
+          "aggressive_legal_strategy"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "legal_risk_open",
+          "add": 7
+        },
+        {
+          "type": "flag",
+          "flag": "public_scandal",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Una lettera formale trasforma il problema da reputazionale a legale. Ora ogni parola può costare denaro o fiducia.",
+      "choices": [
+        {
+          "id": "settle_quietly",
+          "label": "Chiudi con un accordo",
+          "effects": {
+            "patrimony": -10,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "legal_settlement_done"
+          ],
+          "flagsRemove": [
+            "legal_risk_open"
+          ],
+          "educationalFeedback": "Pagare per chiudere può proteggere tempo, reputazione e focus."
+        },
+        {
+          "id": "fight_publicly",
+          "label": "Combatti pubblicamente",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 0,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "unknown",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "public_legal_fight"
+          ],
+          "educationalFeedback": "Vincere legalmente non significa sempre vincere reputazionalmente.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 20,
+            "skillWeight": 3,
+            "reputationWeight": 2,
+            "socialClassWeight": 3
+          },
+          "successEffects": {
+            "reputation": 3,
+            "patrimony": 3
+          },
+          "failureEffects": {
+            "reputation": -4,
+            "patrimony": -8,
+            "mentalHealth": -2
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "legal_risk",
+        "reputation_risk",
+        "crisis_management"
+      ]
+    },
+    {
+      "id": "crisis_blacklist_01",
+      "title": "Porte chiuse",
+      "pool": [
+        "crisis",
+        "reputation_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "reputation_warning",
+      "tags": [
+        "blacklist",
+        "network",
+        "recovery"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "employee",
+        "manager",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "maxReputation": 2
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 1,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Le persone non dicono di odiarti. Semplicemente smettono di rispondere. La reputazione bassa sta diventando assenza di accesso.",
+      "choices": [
+        {
+          "id": "rebuild_with_small_wins",
+          "label": "Riparti da piccoli risultati",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "reputation_rebuilt",
+            "crisis_lesson_learned"
+          ],
+          "educationalFeedback": "Quando il capitale sociale è bruciato, risultati piccoli ma verificabili ricostruiscono fiducia."
+        },
+        {
+          "id": "buy_access",
+          "label": "Compri accesso",
+          "effects": {
+            "reputation": 0,
+            "patrimony": -8,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "unknown",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "paid_access_attempt"
+          ],
+          "educationalFeedback": "Comprare accesso può aprire porte, ma se manca fiducia può sembrare disperazione.",
+          "successCheck": {
+            "baseChance": 25,
+            "difficulty": 18,
+            "skillWeight": 2,
+            "reputationWeight": 2,
+            "socialClassWeight": 5
+          },
+          "successEffects": {
+            "reputation": 2
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "patrimony": -5
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_risk",
+        "trust_capital",
+        "resilience"
+      ]
+    },
+    {
+      "id": "crisis_last_public_threshold_01",
+      "title": "Ultima soglia pubblica",
+      "pool": [
+        "crisis",
+        "reputation_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "collapse",
+      "tags": [
+        "social_death",
+        "public_scandal",
+        "last_chance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "public_figure",
+        "employee"
+      ],
+      "requirements": {
+        "maxReputation": 1
+      },
+      "weightBase": 10,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 1,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Se perdi ancora fiducia, non sarà solo uno scandalo: sarà la fine del tuo accesso al sistema. Hai una sola finestra per cambiare traiettoria.",
+      "choices": [
+        {
+          "id": "radical_transparency",
+          "label": "Trasparenza radicale",
+          "effects": {
+            "reputation": 3,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "social_death_near_miss",
+            "radical_transparency_done",
+            "crisis_lesson_learned"
+          ],
+          "flagsRemove": [
+            "reputation_crisis_active"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La trasparenza costa nel breve, ma può essere l’unico modo per ricostruire fiducia."
+        },
+        {
+          "id": "disappear_temporarily",
+          "label": "Sparisci per un po’",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 2,
+            "patrimony": -4,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "temporary_retreat",
+            "social_death_near_miss"
+          ],
+          "educationalFeedback": "Uscire dal rumore pubblico può evitare il collasso, ma consuma tempo e capitale."
+        }
+      ],
+      "educationalConcepts": [
+        "social_death",
+        "reputation_risk",
+        "crisis_management"
+      ]
+    },
+    {
+      "id": "crisis_mental_last_chance_01",
+      "title": "Prima del buio",
+      "pool": [
+        "crisis",
+        "mental_health"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "collapse",
+      "tags": [
+        "mental_collapse",
+        "last_chance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxMentalHealth": 1
+      },
+      "weightBase": 10,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 1,
+          "add": 12
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Non stai più decidendo bene. Il prossimo sacrificio potrebbe non essere reversibile. Serve una scelta drastica.",
+      "choices": [
+        {
+          "id": "full_stop",
+          "label": "Fermi tutto",
+          "effects": {
+            "mentalHealth": 4,
+            "patrimony": -10,
+            "reputation": -2,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down2",
+            "reputation": "down2",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "temporary_retreat",
+            "recovered_from_crisis",
+            "mental_health_plan"
+          ],
+          "flagsRemove": [
+            "mental_crisis_active"
+          ],
+          "educationalFeedback": "A volte la scelta finanziariamente peggiore è l’unica che mantiene vivo il decisore."
+        },
+        {
+          "id": "one_last_push",
+          "label": "Ultimo sforzo",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "extreme",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "one_last_push"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "corporate": 1
+          },
+          "educationalFeedback": "L’ultimo sforzo può funzionare, ma quando sei a 1 salute mentale il margine di errore è quasi nullo."
+        }
+      ],
+      "educationalConcepts": [
+        "mental_health_as_capital",
+        "burnout",
+        "downside_protection"
+      ]
+    },
+    {
+      "id": "crisis_economic_last_chance_01",
+      "title": "Ultima liquidità",
+      "pool": [
+        "crisis",
+        "economic_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "collapse",
+      "tags": [
+        "economic_collapse",
+        "last_chance",
+        "liquidity"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxPatrimony": 5
+      },
+      "weightBase": 10,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 5,
+          "add": 14
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La cassa è quasi finita. Da qui in poi non stai più ottimizzando: stai cercando di non uscire dalla simulazione.",
+      "choices": [
+        {
+          "id": "accept_fire_sale",
+          "label": "Accetti una vendita forzata",
+          "effects": {
+            "patrimony": 10,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "forced_asset_sale",
+            "near_default_history"
+          ],
+          "educationalFeedback": "Una vendita forzata è dolorosa, ma può evitare il collasso economico definitivo."
+        },
+        {
+          "id": "gamble_recovery",
+          "label": "Scommetti su un recupero",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "mentalHealth": "down",
+            "risk": "extreme",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "last_liquidity_gamble"
+          ],
+          "educationalFeedback": "Quando non hai margine, anche una buona scommessa può essere una cattiva gestione del rischio.",
+          "successCheck": {
+            "baseChance": 20,
+            "difficulty": 20,
+            "skillWeight": 5,
+            "reputationWeight": 2,
+            "socialClassWeight": 2
+          },
+          "successEffects": {
+            "patrimony": 14,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -6,
+            "mentalHealth": -2
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity",
+        "default_risk",
+        "downside_protection"
+      ]
+    },
+    {
+      "id": "crisis_restructuring_plan_01",
+      "title": "Piano di ristrutturazione",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "recovery",
+      "tags": [
+        "restructuring",
+        "debt",
+        "discipline"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "creditor_pressure",
+          "overleveraged",
+          "near_default_history"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "creditor_pressure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "near_default_history",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Puoi smettere di rincorrere emergenze e costruire un piano: meno ambizione per qualche anno, più disciplina sui flussi.",
+      "choices": [
+        {
+          "id": "accept_plan",
+          "label": "Accetti il piano",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "reputation": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "restructuring_plan",
+            "cash_control_mode",
+            "crisis_lesson_learned"
+          ],
+          "flagsRemove": [
+            "creditor_pressure"
+          ],
+          "educationalFeedback": "La ristrutturazione riduce opzioni oggi per recuperare sostenibilità domani."
+        },
+        {
+          "id": "keep_flexibility",
+          "label": "Rimani flessibile",
+          "effects": {
+            "patrimony": 0,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "avoided_restructuring"
+          ],
+          "educationalFeedback": "Evitare vincoli può proteggere libertà, ma lascia irrisolta la fragilità."
+        }
+      ],
+      "educationalConcepts": [
+        "restructuring",
+        "cash_flow",
+        "crisis_management"
+      ]
+    },
+    {
+      "id": "crisis_recovery_mentor_01",
+      "title": "Qualcuno che ci è già passato",
+      "pool": [
+        "crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "recovery",
+      "tags": [
+        "mentor",
+        "resilience",
+        "learning"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "near_default_history",
+          "social_death_near_miss",
+          "burnout_leave",
+          "failed_startup",
+          "recovered_from_crisis"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "near_default_history",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "social_death_near_miss",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "burnout_leave",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una persona con più esperienza riconosce il tuo errore prima che tu lo sappia spiegare. Può aiutarti, ma dovrai ascoltare cose scomode.",
+      "choices": [
+        {
+          "id": "listen",
+          "label": "Ascolti davvero",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "crisis_lesson_learned",
+            "mentor_after_crisis"
+          ],
+          "educationalFeedback": "Le crisi diventano capitale umano quando le trasformi in principi decisionali."
+        },
+        {
+          "id": "reject_advice",
+          "label": "Rifiuti la lezione",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 0,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "unprocessed_crisis"
+          ],
+          "educationalFeedback": "Sentirsi meglio non significa aver imparato a evitare la prossima crisi."
+        }
+      ],
+      "educationalConcepts": [
+        "resilience",
+        "crisis_management",
+        "human_capital"
+      ]
+    },
+    {
+      "id": "crisis_credit_reputation_damage_01",
+      "title": "Fiducia creditizia rovinata",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "post_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "post_crisis",
+      "tags": [
+        "credit",
+        "debt",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "near_default_history",
+          "default_history",
+          "forced_asset_sale"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "near_default_history",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "default_history",
+          "add": 8
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Anche se sei sopravvissuto, banche e partner ricordano il quasi-default. Il capitale ora costa più di prima.",
+      "choices": [
+        {
+          "id": "rebuild_credit",
+          "label": "Ricostruisci con disciplina",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 2,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "credit_rebuilt",
+            "cash_control_mode"
+          ],
+          "educationalFeedback": "La reputazione finanziaria si ricostruisce lentamente: pagamenti coerenti valgono più delle promesse."
+        },
+        {
+          "id": "use_shadow_lenders",
+          "label": "Usi credito più costoso",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -2,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "reputation": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "expensive_credit_used",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Il capitale disperato è spesso il capitale più costoso."
+        }
+      ],
+      "educationalConcepts": [
+        "credit_risk",
+        "debt",
+        "reputation_as_capital"
+      ]
+    },
+    {
+      "id": "crisis_burnout_stigma_01",
+      "title": "Il ritorno dopo il burnout",
+      "pool": [
+        "crisis",
+        "mental_health",
+        "post_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "post_crisis",
+      "tags": [
+        "burnout",
+        "return",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "burnout_leave",
+          "therapy_started",
+          "temporary_retreat"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "burnout_leave",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "therapy_started",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Torni più lucido, ma alcune persone ti guardano come se fossi diventato un rischio. Devi ridefinire la tua affidabilità.",
+      "choices": [
+        {
+          "id": "set_boundaries",
+          "label": "Imposti nuovi limiti",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 1,
+            "patrimony": -2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "sustainable_work_rules",
+            "recovered_from_crisis"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La sostenibilità può diventare reputazione se viene trasformata in regole e risultati."
+        },
+        {
+          "id": "prove_by_overworking",
+          "label": "Dimostri di essere tornato",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 4,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "burnout_risk_returns"
+          ],
+          "educationalFeedback": "Dimostrare affidabilità consumandoti può riaprire il ciclo che ti ha rotto."
+        }
+      ],
+      "educationalConcepts": [
+        "burnout",
+        "resilience",
+        "work_life_balance"
+      ]
+    },
+    {
+      "id": "crisis_honest_postmortem_01",
+      "title": "Post-mortem onesto",
+      "pool": [
+        "crisis",
+        "recovery",
+        "reputation_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "post_crisis",
+      "tags": [
+        "failure",
+        "learning",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor",
+        "employee"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "failed_startup",
+          "public_scandal",
+          "near_default_history",
+          "social_death_near_miss"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "failed_startup",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "public_scandal",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Puoi raccontare cosa è andato storto. Ammettere errori ti espone, ma può trasformare il fallimento in esperienza credibile.",
+      "choices": [
+        {
+          "id": "publish_postmortem",
+          "label": "Pubblica una spiegazione onesta",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "honest_postmortem",
+            "crisis_lesson_learned"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Un fallimento spiegato bene può diventare capitale reputazionale e conoscenza condivisa."
+        },
+        {
+          "id": "move_on_silently",
+          "label": "Vai avanti in silenzio",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 0,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "silent_recovery"
+          ],
+          "educationalFeedback": "Non tutto deve diventare contenuto, ma il silenzio lascia agli altri il controllo della narrativa."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning",
+        "reputation_risk",
+        "resilience"
+      ]
+    },
+    {
+      "id": "crisis_forced_acquisition_01",
+      "title": "Acquisizione di salvataggio",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "founder"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "acquisition",
+        "runway",
+        "survival"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "maxPatrimony": 20,
+        "anyFlags": [
+          "startup_founded",
+          "cashflow_pressure",
+          "runway_pressure",
+          "creditor_pressure"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "runway_pressure",
+          "add": 6
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un concorrente offre di comprare quello che resta. Non è l’exit che sognavi, ma potrebbe evitare una chiusura disordinata.",
+      "choices": [
+        {
+          "id": "accept_rescue_acquisition",
+          "label": "Accetti",
+          "effects": {
+            "patrimony": 12,
+            "reputation": -1,
+            "mentalHealth": 2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "rescue_acquisition_done",
+            "crisis_lesson_learned"
+          ],
+          "educationalFeedback": "Un’uscita modesta può essere razionale se l’alternativa è perdere tutto.",
+          "statusTransition": "employee"
+        },
+        {
+          "id": "refuse_and_fight",
+          "label": "Rifiuti e combatti",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "refused_rescue_acquisition"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Rifiutare una cattiva offerta preserva upside, ma solo se hai runway per sopravvivere.",
+          "successCheck": {
+            "baseChance": 25,
+            "difficulty": 20,
+            "skillWeight": 5,
+            "reputationWeight": 3,
+            "socialClassWeight": 2
+          },
+          "successEffects": {
+            "patrimony": 18,
+            "reputation": 2
+          },
+          "failureEffects": {
+            "patrimony": -12,
+            "mentalHealth": -3,
+            "reputation": -2
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "runway",
+        "exit_strategy",
+        "downside_protection"
+      ]
+    },
+    {
+      "id": "crisis_team_intervention_01",
+      "title": "Il team interviene",
+      "pool": [
+        "crisis",
+        "mental_health",
+        "founder"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "team",
+        "burnout",
+        "governance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "maxMentalHealth": 3,
+        "minReputation": 4
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "team_crisis",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "centralized_control",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il team ti chiede di cambiare modo di lavorare. Non è ribellione: è paura che tu stia diventando il rischio principale.",
+      "choices": [
+        {
+          "id": "accept_intervention",
+          "label": "Accetti l’intervento",
+          "effects": {
+            "mentalHealth": 2,
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "governance_improved",
+            "mental_health_plan"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Una buona governance serve proprio quando il leader non è più lucido."
+        },
+        {
+          "id": "reject_intervention",
+          "label": "Lo vivi come tradimento",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": -2,
+            "patrimony": 2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "team_trust_broken",
+            "centralized_control"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Confondere controllo e leadership può trasformare un team in una fonte di rischio."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "burnout",
+        "team_management"
+      ]
+    },
+    {
+      "id": "crisis_partner_leaves_01",
+      "title": "Qualcuno se ne va",
+      "pool": [
+        "crisis",
+        "family",
+        "mental_health"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "mental_warning",
+      "tags": [
+        "family",
+        "mental_health",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "maxMentalHealth": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_neglected",
+          "add": 6
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 2,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una persona importante non vuole più vivere dentro la tua ambizione. La perdita non è solo emotiva: cambia anche stabilità, reputazione e futuro dinastico.",
+      "choices": [
+        {
+          "id": "try_repair",
+          "label": "Provi a riparare",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": -4,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "relationship_repair_attempt"
+          ],
+          "flagsRemove": [
+            "family_neglected"
+          ],
+          "educationalFeedback": "Le relazioni sono infrastruttura invisibile: quando cedono, cedono anche opzioni future."
+        },
+        {
+          "id": "let_go",
+          "label": "Lasci andare",
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": -1,
+            "patrimony": 0,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "relationship_loss",
+            "family_neglected"
+          ],
+          "educationalFeedback": "Scegliere il lavoro sopra tutto può aumentare focus, ma riduce capitale relazionale e dinastico."
+        }
+      ],
+      "educationalConcepts": [
+        "opportunity_cost",
+        "family_capital",
+        "mental_health_as_capital"
+      ]
+    },
+    {
+      "id": "crisis_lesson_unlock_01",
+      "title": "La lezione della crisi",
+      "pool": [
+        "crisis",
+        "recovery",
+        "education"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "post_crisis",
+      "tags": [
+        "education",
+        "reflection",
+        "resilience"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "crisis_lesson_learned",
+          "recovered_from_crisis",
+          "near_default_history",
+          "social_death_near_miss"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "crisis_lesson_learned",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "La crisi lascia un principio pratico: non era solo sfortuna, era una fragilità del sistema che avevi costruito.",
+      "choices": [
+        {
+          "id": "formalize_rules",
+          "label": "Trasformi la lezione in regole",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "reputation": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "personal_risk_rules",
+            "recovered_from_crisis"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Le regole riducono la dipendenza dall’umore del momento."
+        },
+        {
+          "id": "trust_instinct",
+          "label": "Ti fidi dell’istinto",
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "unformalized_learning"
+          ],
+          "educationalFeedback": "Sentirsi più forte dopo una crisi non equivale ad aver creato un sistema migliore."
+        }
+      ],
+      "educationalConcepts": [
+        "resilience",
+        "risk_management",
+        "emergency_planning"
+      ]
+    },
+    {
+      "id": "crisis_reputation_capital_rescue_01",
+      "title": "Qualcuno garantisce per te",
+      "pool": [
+        "crisis",
+        "reputation_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "network",
+        "trust",
+        "social_capital"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "employee",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "maxReputation": 3,
+        "anyFlags": [
+          "social_capital",
+          "investor_network",
+          "trusted_brand",
+          "community_support"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "social_capital",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "community_support",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una persona con credibilità è disposta a esporsi per te. Il suo nome può riaprire una porta, ma se sbagli ancora trascini anche lei.",
+      "choices": [
+        {
+          "id": "accept_endorsement",
+          "label": "Accetti la garanzia",
+          "effects": {
+            "reputation": 3,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "endorsed_after_crisis",
+            "reputation_rebuilt"
+          ],
+          "educationalFeedback": "Il capitale sociale funziona come garanzia: esiste solo se altri rischiano fiducia per te."
+        },
+        {
+          "id": "decline_to_protect_them",
+          "label": "Rifiuti per proteggerla",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "protected_network_trust"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Proteggere chi ti dà fiducia può aumentare reputazione nel lungo periodo."
+        }
+      ],
+      "educationalConcepts": [
+        "social_capital",
+        "reputation_as_asset",
+        "trust_capital"
+      ]
+    },
+    {
+      "id": "crisis_health_scare_01",
+      "title": "Spavento medico",
+      "pool": [
+        "crisis",
+        "mental_health",
+        "universal"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "mental_warning",
+      "tags": [
+        "health",
+        "stress",
+        "mortality"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxMentalHealth": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 2,
+          "add": 5
+        },
+        {
+          "type": "lifePhase",
+          "lifePhase": "legacy",
+          "add": 3
+        },
+        {
+          "type": "lifePhase",
+          "lifePhase": "decline",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Un controllo medico trasforma lo stress in numeri. Per la prima volta il corpo non è una variabile astratta.",
+      "choices": [
+        {
+          "id": "change_routine",
+          "label": "Cambi routine",
+          "effects": {
+            "mentalHealth": 2,
+            "patrimony": -3,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "health_routine_changed",
+            "mental_health_plan"
+          ],
+          "educationalFeedback": "Prevenzione e routine sono investimenti lenti ma riducono rischio di eventi estremi."
+        },
+        {
+          "id": "minimize_scare",
+          "label": "Minimizzi",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "ignored_health_warning"
+          ],
+          "educationalFeedback": "Ignorare segnali precoci conserva tempo oggi ma aumenta rischio futuro."
+        }
+      ],
+      "educationalConcepts": [
+        "mental_health_as_capital",
+        "downside_protection",
+        "mortality_risk"
+      ]
+    },
+    {
+      "id": "crisis_heir_watches_01",
+      "title": "L’erede guarda",
+      "pool": [
+        "crisis",
+        "family",
+        "legacy"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "post_crisis",
+      "tags": [
+        "heir",
+        "education",
+        "family"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "employee"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "anyFlags": [
+          "near_default_history",
+          "burnout_leave",
+          "public_scandal",
+          "social_death_near_miss",
+          "forced_asset_sale"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "near_default_history",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "public_scandal",
+          "add": 3
+        },
+        {
+          "type": "lifePhase",
+          "lifePhase": "legacy",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "L’erede ha visto la crisi da vicino. Puoi nasconderla per proteggere l’immagine o trasformarla in una lezione dinastica.",
+      "choices": [
+        {
+          "id": "explain_crisis",
+          "label": "Spieghi cosa è successo",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_learned_crisis",
+            "succession_culture"
+          ],
+          "educationalFeedback": "Una crisi spiegata bene può diventare competenza ereditabile, anche se le skills si resetteranno."
+        },
+        {
+          "id": "hide_from_heir",
+          "label": "Nascondi tutto",
+          "effects": {
+            "reputation": 0,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_kept_in_dark"
+          ],
+          "educationalFeedback": "Proteggere l’immagine familiare può lasciare l’erede senza strumenti per evitare lo stesso errore."
+        }
+      ],
+      "educationalConcepts": [
+        "succession_planning",
+        "human_capital",
+        "crisis_learning"
+      ]
+    },
+    {
+      "id": "crisis_emergency_fund_pays_01",
+      "title": "La riserva fa il suo lavoro",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "intervention",
+      "tags": [
+        "emergency_fund",
+        "liquidity",
+        "resilience"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "emergency_fund"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 20,
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "cashflow_pressure",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Arriva un imprevisto pesante. Per una volta, la scelta prudente del passato diventa una porta d’uscita concreta.",
+      "choices": [
+        {
+          "id": "use_reserve",
+          "label": "Usi la riserva",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": 2,
+            "reputation": 0,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "emergency_fund_used_well",
+            "crisis_lesson_learned"
+          ],
+          "educationalFeedback": "La liquidità sembra inefficiente finché non diventa l’unica ragione per cui non vendi in panico."
+        },
+        {
+          "id": "preserve_reserve",
+          "label": "Non la tocchi ancora",
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "reserve_preserved_under_stress"
+          ],
+          "educationalFeedback": "Anche una riserva va usata con criterio: proteggerla troppo può peggiorare la crisi attuale."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity",
+        "emergency_planning",
+        "resilience"
+      ]
+    },
+    {
+      "id": "crisis_no_emergency_fund_01",
+      "title": "Nessun cuscinetto",
+      "pool": [
+        "crisis",
+        "economic_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "economic_warning",
+      "tags": [
+        "liquidity",
+        "emergency_fund",
+        "fragility"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "no_emergency_fund"
+        ],
+        "maxPatrimony": 25
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "no_emergency_fund",
+          "add": 6
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 15,
+          "add": 5
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’imprevisto non è enorme, ma arriva quando non hai cuscinetti. Il problema non è la spesa: è la mancanza di margine.",
+      "choices": [
+        {
+          "id": "sell_small_asset",
+          "label": "Vendi qualcosa subito",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "small_asset_sold"
+          ],
+          "educationalFeedback": "Senza fondo di emergenza anche piccoli shock costringono a vendere male."
+        },
+        {
+          "id": "borrow_short_term",
+          "label": "Prendi credito breve",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "short_term_debt",
+            "creditor_pressure"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Il credito breve risolve cassa oggi ma può trasformare un imprevisto in ciclo di debito."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity",
+        "emergency_planning",
+        "debt_risk"
+      ]
+    },
+    {
+      "id": "crisis_break_promise_01",
+      "title": "Promessa da rompere",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "reputation_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "forced_choice",
+      "tags": [
+        "commitment",
+        "cash",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor",
+        "employee"
+      ],
+      "requirements": {
+        "maxPatrimony": 20
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 10,
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Hai promesso qualcosa che ora non puoi permetterti. Mantenere la promessa salva fiducia ma mette a rischio la cassa.",
+      "choices": [
+        {
+          "id": "keep_promise",
+          "label": "Mantieni la promessa",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -7,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "kept_costly_promise"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La fiducia costa di più proprio quando sei fragile."
+        },
+        {
+          "id": "break_promise",
+          "label": "Rompi la promessa",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "broken_promise",
+            "reputation_crisis_active"
+          ],
+          "educationalFeedback": "Proteggere cassa rompendo fiducia può spostare la crisi da economica a reputazionale."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_risk",
+        "liquidity",
+        "tradeoff"
+      ]
+    },
+    {
+      "id": "crisis_orderly_bankruptcy_01",
+      "title": "Fallire ordinatamente",
+      "pool": [
+        "crisis",
+        "economic_crisis",
+        "collapse"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "collapse",
+      "tags": [
+        "bankruptcy",
+        "default",
+        "recovery"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "maxPatrimony": 8
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "overleveraged",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 5,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 12,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il fallimento è vicino. Puoi gestirlo in modo ordinato, proteggendo ciò che resta, oppure negarlo fino all’ultimo.",
+      "choices": [
+        {
+          "id": "orderly_process",
+          "label": "Procedura ordinata",
+          "effects": {
+            "patrimony": 4,
+            "reputation": -2,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "up",
+            "reputation": "down2",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "orderly_bankruptcy",
+            "near_default_history",
+            "crisis_lesson_learned"
+          ],
+          "educationalFeedback": "Fallire bene è diverso da fallire nel caos: preserva più opzioni future."
+        },
+        {
+          "id": "deny_until_end",
+          "label": "Neghi fino all’ultimo",
+          "effects": {
+            "patrimony": -4,
+            "reputation": -3,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "extreme",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "chaotic_default"
+          ],
+          "educationalFeedback": "Negare il fallimento spesso distrugge più valore del fallimento stesso."
+        }
+      ],
+      "educationalConcepts": [
+        "default_risk",
+        "crisis_management",
+        "resilience"
+      ]
+    },
+    {
+      "id": "crisis_low_status_rebuild_01",
+      "title": "Ricominciare più in basso",
+      "pool": [
+        "crisis",
+        "reputation_crisis",
+        "recovery"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "recovery",
+      "tags": [
+        "humility",
+        "career",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "unemployed",
+        "employee",
+        "founder",
+        "manager"
+      ],
+      "requirements": {
+        "maxReputation": 3
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "social_death_near_miss",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 2,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Un ruolo meno visibile potrebbe darti tempo per ricostruire. Non è all’altezza della tua immagine, ma forse è esattamente il punto.",
+      "choices": [
+        {
+          "id": "take_lower_role",
+          "label": "Accetti un ruolo più basso",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 4,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "humility_reset",
+            "reputation_rebuilt"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Ridurre status può aumentare stabilità e ricostruire fiducia dal basso.",
+          "statusTransition": "employee"
+        },
+        {
+          "id": "refuse_lower_status",
+          "label": "Rifiuti",
+          "effects": {
+            "reputation": 0,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "status_blocked_recovery"
+          ],
+          "educationalFeedback": "L’orgoglio può impedire la strategia più razionale di recupero."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_risk",
+        "resilience",
+        "career_capital"
+      ]
+    },
+    {
+      "id": "crisis_recovery_milestone_01",
+      "title": "Sopravvissuto",
+      "pool": [
+        "crisis",
+        "recovery",
+        "post_crisis"
+      ],
+      "storyline": "crisis_systems",
+      "beat": "post_crisis",
+      "tags": [
+        "resilience",
+        "badge",
+        "learning"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "anyFlags": [
+          "recovered_from_crisis",
+          "reputation_rebuilt",
+          "credit_rebuilt",
+          "orderly_bankruptcy",
+          "mental_health_plan"
+        ]
+      },
+      "weightBase": 3,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "recovered_from_crisis",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "reputation_rebuilt",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "credit_rebuilt",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 12,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Non sei tornato alla versione di prima. Sei meno ingenuo, più lento forse, ma con regole che prima non avevi.",
+      "choices": [
+        {
+          "id": "codify_system",
+          "label": "Codifichi il nuovo sistema",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "antifragile_mindset",
+            "personal_risk_rules"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Una crisi superata può diventare vantaggio se produce regole migliori."
+        },
+        {
+          "id": "move_fast_again",
+          "label": "Torni a muoverti veloce",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "growth_after_crisis"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "leverage": 1
+          },
+          "educationalFeedback": "La velocità dopo una crisi è potente, ma solo se non cancella la lezione appena imparata."
+        }
+      ],
+      "educationalConcepts": [
+        "resilience",
+        "risk_management",
+        "anti_fragility"
+      ]
+    }
+  ]
+}

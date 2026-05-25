@@ -1,0 +1,3655 @@
+{
+  "contentPackId": "dynasty_ceo_block_04_debt_empire",
+  "schemaVersion": "1.0.0",
+  "language": "it",
+  "title": "Blocco 4 — Impero a Debito",
+  "description": "Content pack dedicato a leva finanziaria, immobili, cash flow, tassi, rifinanziamento, acquisizioni, garanzie, liquidità, default e recupero.",
+  "designNotes": {
+    "role": "Questo blocco rende la gestione patrimoniale attiva e rischiosa, introducendo il debito come acceleratore e fonte di fragilità.",
+    "coreLesson": "Il debito non è buono o cattivo in assoluto: dipende da cash flow, liquidità, garanzie, tassi e capacità di assorbire shock.",
+    "automation": "Le carte sono modulari e devono essere selezionate tramite requisiti duri + pesi morbidi. Non sono una sequenza lineare."
+  },
+  "taxonomies": {
+    "storylines": [
+      "debt_empire"
+    ],
+    "beats": [
+      "entry",
+      "first_asset",
+      "cashflow",
+      "expansion",
+      "debt_terms",
+      "shock",
+      "management",
+      "liquidity",
+      "acquisition",
+      "acquisition_crisis",
+      "default_risk",
+      "collateral",
+      "refinance",
+      "protection",
+      "alternative_capital",
+      "skill_building",
+      "hidden_costs",
+      "recovery",
+      "transition",
+      "advice",
+      "advice_crisis",
+      "heir_investment",
+      "legacy_risk",
+      "relationship",
+      "relationship_crisis",
+      "stabilization",
+      "heir_training"
+    ],
+    "newFlags": [
+      "credit_line",
+      "leveraged",
+      "debt_averse",
+      "first_property",
+      "mortgage",
+      "asset_illiquid",
+      "liquidity_preserved",
+      "cashflow_positive",
+      "landlord_experience",
+      "property_manager",
+      "second_property",
+      "more_leverage",
+      "wealth_concentrated",
+      "risk_review_done",
+      "variable_rate_exposure",
+      "fixed_rate_protection",
+      "refinanced_debt",
+      "deleveraged_partial",
+      "cashflow_pressure",
+      "quality_asset",
+      "deferred_maintenance",
+      "humane_landlord",
+      "aggressive_asset_management",
+      "liquidity_buffer",
+      "illiquidity_risk",
+      "bridge_loan",
+      "forced_simplification",
+      "leveraged_acquisition",
+      "integration_risk",
+      "strategic_partnership",
+      "integration_fixed",
+      "layoff_reputation_damage",
+      "bought_dip",
+      "capital_preserved",
+      "personal_guarantee",
+      "deleveraged",
+      "missed_payment",
+      "default_warning",
+      "debt_restructured",
+      "economic_collapse_path",
+      "family_guarantee",
+      "family_risk_shared",
+      "family_protected_from_debt",
+      "family_protected_after_risk",
+      "family_betrayal_debt",
+      "cash_out_refinance",
+      "equity_cushion",
+      "insured_assets",
+      "uninsured_risk",
+      "insurance_validated",
+      "tail_loss_paid",
+      "equity_partner",
+      "shared_control",
+      "control_over_leverage",
+      "cashflow_dashboard",
+      "financial_literacy",
+      "intuition_finance",
+      "tax_planned",
+      "tax_liquidity_issue",
+      "survived_black_swan",
+      "crisis_gambit",
+      "deleveraging_plan",
+      "overleveraged_resolved",
+      "asset_builder",
+      "career_focus_reinforced",
+      "trusted_advisor",
+      "wealth_planning",
+      "commission_products",
+      "advisor_conflict_risk",
+      "advisor_conflict_resolved",
+      "fee_drag",
+      "heir_elite_education",
+      "heir_standard_education",
+      "succession_simplified",
+      "debt_map_prepared",
+      "heir_inherits_complex_debt",
+      "transparent_with_lenders",
+      "lender_trust_eroded",
+      "credit_repaired",
+      "expensive_credit",
+      "debt_empire_stabilized",
+      "institutional_wealth",
+      "late_overleverage",
+      "heir_financially_trained",
+      "heir_unaware_finance",
+      "debt_wisdom",
+      "slow_rebuild",
+      "revenge_leverage"
+    ],
+    "educationalConcepts": [
+      "debt",
+      "leverage",
+      "real_estate",
+      "liquidity",
+      "cash_flow",
+      "concentration_risk",
+      "interest_rate",
+      "risk_management",
+      "capex",
+      "maintenance",
+      "bridge_financing",
+      "acquisition",
+      "integration_risk",
+      "market_cycle",
+      "collateral",
+      "default",
+      "personal_guarantee",
+      "family_risk",
+      "refinancing",
+      "margin_of_safety",
+      "insurance",
+      "risk_transfer",
+      "tail_risk",
+      "equity_vs_debt",
+      "control",
+      "financial_literacy",
+      "tax_planning",
+      "black_swan",
+      "resilience",
+      "deleveraging",
+      "discipline",
+      "asset_building",
+      "income_types",
+      "advisor_incentives",
+      "fees",
+      "heir_education",
+      "succession_planning",
+      "debt_inheritance",
+      "credit_reputation",
+      "cost_of_capital",
+      "institutional_wealth",
+      "behavioral_finance"
+    ]
+  },
+  "cards": [
+    {
+      "id": "debt_credit_offer_01",
+      "title": "Credito facile",
+      "pool": [
+        "finance",
+        "debt",
+        "bridge"
+      ],
+      "storyline": "debt_empire",
+      "beat": "entry",
+      "tags": [
+        "debt",
+        "credit",
+        "leverage",
+        "risk"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 18,
+        "minReputation": 4
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stable_income",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "startup_founded",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una banca ti offre una linea di credito. Potresti accelerare il prossimo passo, ma da quel momento il tempo avrà un costo mensile.",
+      "choices": [
+        {
+          "id": "accept_credit",
+          "label": "Accetti il credito",
+          "effects": {
+            "patrimony": 10,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down",
+            "reputation": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "credit_line",
+            "leveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Il credito aumenta la capacità di azione, ma trasforma il futuro in un obbligo."
+        },
+        {
+          "id": "refuse_credit",
+          "label": "Rifiuti e cresci più lentamente",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "debt_averse"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Evitare il debito riduce il rischio, ma può rallentare la crescita."
+        }
+      ],
+      "educationalConcepts": [
+        "debt",
+        "leverage"
+      ]
+    },
+    {
+      "id": "debt_first_property_01",
+      "title": "Il primo immobile",
+      "pool": [
+        "finance",
+        "real_estate"
+      ],
+      "storyline": "debt_empire",
+      "beat": "first_asset",
+      "tags": [
+        "real_estate",
+        "asset",
+        "debt",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 20,
+        "requiredFlagsAny": [
+          "credit_line",
+          "stable_income",
+          "liquidity_event"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "emergency_fund",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "income_first",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un piccolo immobile è in vendita. Non ti renderà ricco subito, ma potrebbe generare rendita o assorbire anni di capitale.",
+      "choices": [
+        {
+          "id": "buy_with_mortgage",
+          "label": "Lo compri con mutuo",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "first_property",
+            "mortgage",
+            "asset_illiquid"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Un asset illiquido può aumentare patrimonio, ma riduce flessibilità."
+        },
+        {
+          "id": "keep_liquid",
+          "label": "Resti liquido",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "liquidity_preserved"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La liquidità non dà prestigio, ma aumenta capacità di reagire."
+        }
+      ],
+      "educationalConcepts": [
+        "real_estate",
+        "liquidity",
+        "debt"
+      ]
+    },
+    {
+      "id": "debt_rent_cashflow_01",
+      "title": "Affitto positivo",
+      "pool": [
+        "finance",
+        "real_estate"
+      ],
+      "storyline": "debt_empire",
+      "beat": "cashflow",
+      "tags": [
+        "cash_flow",
+        "real_estate",
+        "management"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "investor",
+        "employee",
+        "manager",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "first_property"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "first_property",
+          "add": 5
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il primo immobile inizia a produrre affitto. Per la prima volta il patrimonio lavora mentre tu dormi, ma richiede gestione.",
+      "choices": [
+        {
+          "id": "manage_carefully",
+          "label": "Gestisci con disciplina",
+          "effects": {
+            "patrimony": 6,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "cashflow_positive",
+            "landlord_experience"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Il cash flow positivo rende il debito più sostenibile."
+        },
+        {
+          "id": "outsource_management",
+          "label": "Deleghi tutto a un gestore",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "property_manager"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Delegare riduce stress, ma anche margine economico."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "delegation"
+      ]
+    },
+    {
+      "id": "debt_second_property_01",
+      "title": "Il secondo immobile",
+      "pool": [
+        "finance",
+        "real_estate",
+        "debt"
+      ],
+      "storyline": "debt_empire",
+      "beat": "expansion",
+      "tags": [
+        "real_estate",
+        "leverage",
+        "concentration"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "cashflow_positive"
+        ],
+        "minPatrimony": 25
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "cashflow_positive",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 5,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il primo investimento ha funzionato. La banca ora è più disponibile e ti propone di replicare il modello.",
+      "choices": [
+        {
+          "id": "buy_second",
+          "label": "Compri il secondo immobile",
+          "effects": {
+            "patrimony": 12,
+            "mentalHealth": -2,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "reputation": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "second_property",
+            "more_leverage",
+            "wealth_concentrated"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Ripetere una strategia vincente aumenta rendimento, ma concentra il rischio."
+        },
+        {
+          "id": "pause_and_learn",
+          "label": "Ti fermi e studi i numeri",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "risk_review_done"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Capire il modello prima di scalarlo riduce errori costosi."
+        }
+      ],
+      "educationalConcepts": [
+        "scaling",
+        "concentration_risk"
+      ]
+    },
+    {
+      "id": "debt_variable_rate_01",
+      "title": "Tasso variabile",
+      "pool": [
+        "finance",
+        "debt",
+        "risk"
+      ],
+      "storyline": "debt_empire",
+      "beat": "debt_terms",
+      "tags": [
+        "interest_rate",
+        "debt",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "mortgage",
+          "more_leverage",
+          "credit_line"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi scegliere un tasso più basso oggi, ma variabile. La rata sembra leggera, almeno finché il mondo resta calmo.",
+      "choices": [
+        {
+          "id": "choose_variable",
+          "label": "Scegli il variabile",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "variable_rate_exposure"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Un costo basso oggi può nascondere rischio futuro."
+        },
+        {
+          "id": "choose_fixed",
+          "label": "Scegli il fisso",
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "fixed_rate_protection"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Pagare di più per ridurre incertezza può essere una forma di assicurazione."
+        }
+      ],
+      "educationalConcepts": [
+        "interest_rate",
+        "risk_management"
+      ]
+    },
+    {
+      "id": "debt_interest_shock_01",
+      "title": "Tassi in aumento",
+      "pool": [
+        "finance",
+        "debt",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "shock",
+      "tags": [
+        "interest_rate",
+        "crisis",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "variable_rate_exposure",
+          "overleveraged",
+          "more_leverage"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "variable_rate_exposure",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "overleveraged",
+          "add": 8
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "I tassi salgono. Quello che sembrava sostenibile inizia a comprimere il cash flow.",
+      "choices": [
+        {
+          "id": "refinance",
+          "label": "Rifinanzi a condizioni peggiori",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "refinanced_debt"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Rifinanziare compra tempo, ma spesso aumenta il costo totale."
+        },
+        {
+          "id": "sell_asset",
+          "label": "Vendi un asset",
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "deleveraged_partial"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ridurre leva può essere doloroso, ma salva dalla vendita forzata."
+        },
+        {
+          "id": "ignore_shock",
+          "label": "Ignori il problema",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "overleveraged",
+            "cashflow_pressure"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Ignorare una rata crescente trasforma un problema gestibile in una crisi."
+        }
+      ],
+      "educationalConcepts": [
+        "interest_rate",
+        "cash_flow",
+        "deleveraging"
+      ]
+    },
+    {
+      "id": "debt_renovation_budget_01",
+      "title": "Ristrutturazione fuori budget",
+      "pool": [
+        "finance",
+        "real_estate",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "management",
+      "tags": [
+        "real_estate",
+        "cost_overrun",
+        "planning"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "first_property",
+          "second_property"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una ristrutturazione costa più del previsto. Il rendimento dell’investimento dipende da quanto riesci a controllare i dettagli.",
+      "choices": [
+        {
+          "id": "pay_quality",
+          "label": "Paghi per finire bene",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "quality_asset"
+          ],
+          "educationalFeedback": "Tagliare costi non è sempre efficienza: a volte distrugge valore futuro."
+        },
+        {
+          "id": "cut_corners",
+          "label": "Tagli i costi",
+          "effects": {
+            "patrimony": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "deferred_maintenance"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Rimandare manutenzione può trasformarsi in debito nascosto."
+        }
+      ],
+      "educationalConcepts": [
+        "capex",
+        "maintenance"
+      ]
+    },
+    {
+      "id": "debt_tenant_default_01",
+      "title": "Inquilino moroso",
+      "pool": [
+        "finance",
+        "real_estate",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "cashflow",
+      "tags": [
+        "cash_flow",
+        "real_estate",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "investor",
+        "employee",
+        "manager",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "first_property",
+          "second_property"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "overleveraged",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’inquilino smette di pagare. L’asset esiste, ma la rata continua.",
+      "choices": [
+        {
+          "id": "negotiate_plan",
+          "label": "Negozia un piano",
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "humane_landlord"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Proteggere il cash flow non significa ignorare relazioni e reputazione."
+        },
+        {
+          "id": "evict_fast",
+          "label": "Procedi duramente",
+          "effects": {
+            "patrimony": 1,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "aggressive_asset_management"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Una decisione economicamente rapida può avere costo reputazionale."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "debt_asset_illiquidity_01",
+      "title": "Ricco sulla carta",
+      "pool": [
+        "finance",
+        "liquidity",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "liquidity",
+      "tags": [
+        "liquidity",
+        "asset",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "minPatrimony": 45,
+        "requiredFlagsAny": [
+          "asset_illiquid",
+          "wealth_concentrated",
+          "first_property",
+          "second_property"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il patrimonio è cresciuto, ma quasi tutto è bloccato. Hai ricchezza, ma poca cassa quando serve.",
+      "choices": [
+        {
+          "id": "build_liquidity",
+          "label": "Costruisci liquidità",
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "risk": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "liquidity_buffer"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La liquidità sembra inefficiente finché non diventa necessaria."
+        },
+        {
+          "id": "stay_invested",
+          "label": "Rimani investito al massimo",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "illiquidity_risk"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Massimizzare esposizione aumenta potenziale, ma riduce margine di manovra."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity",
+        "asset_allocation"
+      ]
+    },
+    {
+      "id": "debt_bridge_loan_01",
+      "title": "Prestito ponte",
+      "pool": [
+        "finance",
+        "debt",
+        "bridge"
+      ],
+      "storyline": "debt_empire",
+      "beat": "liquidity",
+      "tags": [
+        "bridge_loan",
+        "debt",
+        "runway"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 4,
+        "requiredFlagsAny": [
+          "cashflow_pressure",
+          "illiquidity_risk",
+          "startup_founded",
+          "overleveraged"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ti serve tempo. Un prestito ponte può evitare una vendita pessima, ma se il piano non funziona peggiora tutto.",
+      "choices": [
+        {
+          "id": "take_bridge",
+          "label": "Accetti il ponte",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "bridge_loan",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Il debito ponte è utile solo se porta a una soluzione reale, non se rimanda il problema."
+        },
+        {
+          "id": "sell_now",
+          "label": "Vendi subito qualcosa",
+          "effects": {
+            "patrimony": -7,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "forced_simplification"
+          ],
+          "educationalFeedback": "Accettare una perdita oggi può evitare una perdita più grande domani."
+        }
+      ],
+      "educationalConcepts": [
+        "bridge_financing",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "debt_acquire_competitor_01",
+      "title": "Comprare il concorrente",
+      "pool": [
+        "finance",
+        "business",
+        "debt"
+      ],
+      "storyline": "debt_empire",
+      "beat": "acquisition",
+      "tags": [
+        "acquisition",
+        "leverage",
+        "business"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 35,
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "cashflow_positive",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "vc_backed",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un concorrente più piccolo è in difficoltà. Puoi comprarlo usando leva, ma l’integrazione non sarà gratis.",
+      "choices": [
+        {
+          "id": "leveraged_acquisition",
+          "label": "Lo compri a debito",
+          "effects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "leveraged_acquisition",
+            "integration_risk",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 4
+          },
+          "educationalFeedback": "Le acquisizioni a leva amplificano crescita e rischio operativo."
+        },
+        {
+          "id": "partnership_instead",
+          "label": "Proponi partnership",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "strategic_partnership"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Collaborare può creare valore senza concentrare tutto il rischio sul bilancio."
+        }
+      ],
+      "educationalConcepts": [
+        "acquisition",
+        "leverage",
+        "integration_risk"
+      ]
+    },
+    {
+      "id": "debt_integration_mess_01",
+      "title": "Integrazione difficile",
+      "pool": [
+        "finance",
+        "business",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "acquisition_crisis",
+      "tags": [
+        "acquisition",
+        "management",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "founder"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "integration_risk"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’azienda acquisita non si integra: sistemi diversi, culture diverse, costi doppi. Sulla carta eri più grande. Nella realtà sei più fragile.",
+      "choices": [
+        {
+          "id": "invest_integration",
+          "label": "Investi nell’integrazione",
+          "effects": {
+            "patrimony": -8,
+            "skills": 2,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "skills": "up2",
+            "mentalHealth": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "integration_fixed"
+          ],
+          "educationalFeedback": "Un’acquisizione non finisce alla firma: il valore nasce dall’integrazione."
+        },
+        {
+          "id": "force_synergies",
+          "label": "Tagli brutalmente i costi",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "layoff_reputation_damage"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Le sinergie rapide possono salvare cassa e distruggere fiducia."
+        }
+      ],
+      "educationalConcepts": [
+        "post_merger_integration",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "debt_market_downturn_01",
+      "title": "Mercato in discesa",
+      "pool": [
+        "finance",
+        "market",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "shock",
+      "tags": [
+        "market_cycle",
+        "risk",
+        "debt"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "overleveraged",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "liquidity_buffer",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Il mercato scende. Per chi ha liquidità è un’occasione. Per chi è troppo esposto è una minaccia.",
+      "choices": [
+        {
+          "id": "buy_discount",
+          "label": "Compri asset scontati",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "bought_dip"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Le crisi premiano chi ha liquidità e disciplina.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 10,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 1,
+            "socialClassMultiplier": 2,
+            "flagBonuses": [
+              {
+                "flag": "liquidity_buffer",
+                "add": 20
+              },
+              {
+                "flag": "emergency_fund",
+                "add": 10
+              },
+              {
+                "flag": "overleveraged",
+                "add": -25
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "mentalHealth": -1
+          }
+        },
+        {
+          "id": "defend_cash",
+          "label": "Proteggi la cassa",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "risk": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "capital_preserved"
+          ],
+          "educationalFeedback": "Non perdere può essere una strategia quando il rischio sistemico aumenta."
+        }
+      ],
+      "educationalConcepts": [
+        "market_cycle",
+        "liquidity",
+        "risk_management"
+      ]
+    },
+    {
+      "id": "debt_margin_call_01",
+      "title": "La banca chiede garanzie",
+      "pool": [
+        "finance",
+        "debt",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "default_risk",
+      "tags": [
+        "debt",
+        "collateral",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "overleveraged",
+          "bridge_loan",
+          "leveraged_acquisition"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "overleveraged",
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "personal_guarantee",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "La banca non guarda il tuo sogno, guarda le garanzie. Ti chiede capitale aggiuntivo o rientro parziale.",
+      "choices": [
+        {
+          "id": "pledge_more",
+          "label": "Dai altre garanzie",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "personal_guarantee",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Usare garanzie personali lega la vita privata al rischio finanziario."
+        },
+        {
+          "id": "delever_hard",
+          "label": "Riduci debito drasticamente",
+          "effects": {
+            "patrimony": -12,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "risk": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "deleveraged"
+          ],
+          "educationalFeedback": "Tagliare leva in emergenza costa caro, ma può evitare il collasso."
+        },
+        {
+          "id": "miss_payment",
+          "label": "Salti il pagamento",
+          "effects": {
+            "patrimony": -15,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "default_warning"
+          ],
+          "educationalFeedback": "Saltare una scadenza danneggia patrimonio e credibilità finanziaria."
+        }
+      ],
+      "educationalConcepts": [
+        "collateral",
+        "default",
+        "personal_guarantee"
+      ]
+    },
+    {
+      "id": "debt_forced_sale_01",
+      "title": "Vendita forzata",
+      "pool": [
+        "finance",
+        "crisis",
+        "debt"
+      ],
+      "storyline": "debt_empire",
+      "beat": "default_risk",
+      "tags": [
+        "forced_sale",
+        "liquidity",
+        "debt"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "default_warning",
+          "cashflow_pressure",
+          "illiquidity_risk"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Devi vendere in fretta. Il prezzo non lo decide il valore dell’asset, ma la tua urgenza.",
+      "choices": [
+        {
+          "id": "accept_low_offer",
+          "label": "Accetti un’offerta bassa",
+          "effects": {
+            "patrimony": -15,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "forced_sale_done",
+            "debt_relief"
+          ],
+          "educationalFeedback": "Vendere sotto pressione è il costo della mancanza di liquidità."
+        },
+        {
+          "id": "hold_out",
+          "label": "Rifiuti e aspetti",
+          "effects": {
+            "mentalHealth": -2,
+            "patrimony": -5,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "default_warning",
+            "gambling_recovery"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Aspettare può salvare valore o trasformare una perdita in collasso."
+        }
+      ],
+      "educationalConcepts": [
+        "forced_sale",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "debt_default_01",
+      "title": "Default",
+      "pool": [
+        "finance",
+        "crisis",
+        "death_condition"
+      ],
+      "storyline": "debt_empire",
+      "beat": "collapse",
+      "tags": [
+        "default",
+        "economic_collapse",
+        "debt"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "employee"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "default_warning"
+        ],
+        "maxPatrimony": 15
+      },
+      "weightBase": 10,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il debito supera la tua capacità di reggerlo. Non è solo una perdita: è una rottura di fiducia con il sistema che ti finanziava.",
+      "choices": [
+        {
+          "id": "negotiate_restructuring",
+          "label": "Negozia una ristrutturazione",
+          "effects": {
+            "patrimony": -8,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "debt_restructured",
+            "reputation_damaged"
+          ],
+          "educationalFeedback": "Ristrutturare può evitare il collasso, ma lascia cicatrici reputazionali.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 15,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 3,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "transparent_with_lenders",
+                "add": 15
+              },
+              {
+                "flag": "personal_guarantee",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "mentalHealth": 1
+          },
+          "failureEffects": {
+            "patrimony": -20,
+            "reputation": -2
+          }
+        },
+        {
+          "id": "collapse",
+          "label": "Lasci crollare tutto",
+          "effects": {
+            "patrimony": -30,
+            "reputation": -3,
+            "mentalHealth": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "economic_collapse_path"
+          ],
+          "educationalFeedback": "Il collasso finanziario raramente resta solo finanziario."
+        }
+      ],
+      "educationalConcepts": [
+        "default",
+        "restructuring"
+      ]
+    },
+    {
+      "id": "debt_family_guarantee_01",
+      "title": "Firma di famiglia",
+      "pool": [
+        "finance",
+        "family",
+        "debt"
+      ],
+      "storyline": "debt_empire",
+      "beat": "collateral",
+      "tags": [
+        "family",
+        "guarantee",
+        "debt"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 4,
+        "requiredFlagsAny": [
+          "credit_line",
+          "bridge_loan",
+          "mortgage"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per ottenere condizioni migliori potresti coinvolgere la famiglia come garante. Il rischio non sarebbe più solo tuo.",
+      "choices": [
+        {
+          "id": "ask_family",
+          "label": "Chiedi la garanzia",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_guarantee",
+            "family_risk_shared"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Coinvolgere la famiglia aumenta accesso al capitale, ma trasferisce rischio alla dinastia."
+        },
+        {
+          "id": "protect_family",
+          "label": "Proteggi la famiglia",
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_protected_from_debt"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Separare rischio personale e familiare protegge la continuità dinastica."
+        }
+      ],
+      "educationalConcepts": [
+        "guarantee",
+        "family_risk"
+      ]
+    },
+    {
+      "id": "debt_family_asset_at_risk_01",
+      "title": "La casa dei tuoi genitori",
+      "pool": [
+        "finance",
+        "family",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "family_risk",
+      "tags": [
+        "family",
+        "collateral",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "family_guarantee"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il debito ora minaccia anche chi ti ha garantito. La crescita che prometteva riscatto può diventare danno generazionale.",
+      "choices": [
+        {
+          "id": "sell_personal_assets",
+          "label": "Vendi asset tuoi per proteggerli",
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": 1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_protected_after_risk"
+          ],
+          "educationalFeedback": "Proteggere il capitale familiare può valere più del rendimento personale."
+        },
+        {
+          "id": "prioritize_business",
+          "label": "Proteggi il business prima",
+          "effects": {
+            "patrimony": 4,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_betrayal_debt"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Quando il debito coinvolge altri, il rischio finanziario diventa rischio relazionale."
+        }
+      ],
+      "educationalConcepts": [
+        "family_risk",
+        "collateral"
+      ]
+    },
+    {
+      "id": "debt_refinance_hype_01",
+      "title": "Rifinanziamento euforico",
+      "pool": [
+        "finance",
+        "debt",
+        "expansion"
+      ],
+      "storyline": "debt_empire",
+      "beat": "refinance",
+      "tags": [
+        "refinancing",
+        "leverage",
+        "growth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "minPatrimony": 35,
+        "requiredFlagsAny": [
+          "first_property",
+          "cashflow_positive",
+          "credit_line"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il valore degli asset è salito. Puoi rifinanziare, estrarre capitale e ripartire più grande.",
+      "choices": [
+        {
+          "id": "cash_out_refi",
+          "label": "Estrai capitale",
+          "effects": {
+            "patrimony": 12,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "cash_out_refinance",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Estrarre capitale da asset rivalutati amplifica crescita e vulnerabilità."
+        },
+        {
+          "id": "leave_equity",
+          "label": "Lasci margine di sicurezza",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "risk": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "equity_cushion"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Il margine di sicurezza è rendimento a cui rinunci per sopravvivere meglio."
+        }
+      ],
+      "educationalConcepts": [
+        "refinancing",
+        "margin_of_safety"
+      ]
+    },
+    {
+      "id": "debt_insurance_choice_01",
+      "title": "Assicurazione noiosa",
+      "pool": [
+        "finance",
+        "risk_management"
+      ],
+      "storyline": "debt_empire",
+      "beat": "protection",
+      "tags": [
+        "insurance",
+        "risk",
+        "protection"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 20
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una polizza protegge asset, salute o responsabilità. Non produce crescita, e proprio per questo sembra inutile.",
+      "choices": [
+        {
+          "id": "buy_insurance",
+          "label": "La compri",
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "insured_assets"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "L’assicurazione trasferisce rischi rari ma devastanti."
+        },
+        {
+          "id": "skip_insurance",
+          "label": "La salti",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "uninsured_risk"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Risparmiare su protezioni può sembrare efficienza finché non arriva l’evento raro."
+        }
+      ],
+      "educationalConcepts": [
+        "insurance",
+        "risk_transfer"
+      ]
+    },
+    {
+      "id": "debt_liability_event_01",
+      "title": "Evento raro",
+      "pool": [
+        "finance",
+        "crisis",
+        "risk_management"
+      ],
+      "storyline": "debt_empire",
+      "beat": "shock",
+      "tags": [
+        "insurance",
+        "tail_risk",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "insured_assets",
+          "uninsured_risk"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "uninsured_risk",
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "insured_assets",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Accade qualcosa di improbabile ma costoso: un danno, una causa, una responsabilità inattesa.",
+      "choices": [
+        {
+          "id": "use_insurance",
+          "label": "Attivi le protezioni",
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "insurance_validated"
+          ],
+          "educationalFeedback": "Le protezioni sembrano costi finché assorbono una perdita asimmetrica."
+        },
+        {
+          "id": "pay_out_of_pocket",
+          "label": "Paghi tutto direttamente",
+          "effects": {
+            "patrimony": -12,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "tail_loss_paid"
+          ],
+          "educationalFeedback": "Un evento raro può cancellare anni di rendimento non protetto."
+        }
+      ],
+      "educationalConcepts": [
+        "tail_risk",
+        "insurance"
+      ]
+    },
+    {
+      "id": "debt_partner_with_capital_01",
+      "title": "Socio con capitale",
+      "pool": [
+        "finance",
+        "partnership",
+        "debt"
+      ],
+      "storyline": "debt_empire",
+      "beat": "alternative_capital",
+      "tags": [
+        "partnership",
+        "equity",
+        "debt_alternative"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 5,
+        "minSkills": 3
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un socio propone capitale senza debito, ma vuole una quota e voce nelle decisioni.",
+      "choices": [
+        {
+          "id": "accept_partner",
+          "label": "Accetti il socio",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "equity_partner",
+            "shared_control"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Equity e debito sono entrambi capitali, ma distribuiscono il rischio in modo diverso."
+        },
+        {
+          "id": "prefer_debt",
+          "label": "Preferisci debito e controllo",
+          "effects": {
+            "patrimony": 10,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "control_over_leverage",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Mantenere controllo spesso significa assumersi più rischio personale."
+        }
+      ],
+      "educationalConcepts": [
+        "equity_vs_debt",
+        "control"
+      ]
+    },
+    {
+      "id": "debt_cashflow_dashboard_01",
+      "title": "Il cruscotto dei flussi",
+      "pool": [
+        "finance",
+        "management"
+      ],
+      "storyline": "debt_empire",
+      "beat": "skill_building",
+      "tags": [
+        "cash_flow",
+        "management",
+        "financial_literacy"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 20
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Qualcuno ti mostra un cruscotto semplice: entrate, uscite, debiti, liquidità. Per la prima volta il patrimonio diventa leggibile.",
+      "choices": [
+        {
+          "id": "track_cashflow",
+          "label": "Lo usi davvero",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "cashflow_dashboard",
+            "financial_literacy"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Misurare i flussi è il primo passo per controllarli."
+        },
+        {
+          "id": "trust_instinct",
+          "label": "Vai a istinto",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "intuition_finance"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "L’istinto può bastare finché la complessità resta bassa."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "financial_literacy"
+      ]
+    },
+    {
+      "id": "debt_tax_bill_01",
+      "title": "La tassa dimenticata",
+      "pool": [
+        "finance",
+        "tax",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "hidden_costs",
+      "tags": [
+        "tax",
+        "liquidity",
+        "planning"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "minPatrimony": 35
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "liquidity_buffer",
+          "add": -2
+        },
+        {
+          "type": "flag",
+          "flag": "illiquidity_risk",
+          "add": 4
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un guadagno passato genera una tassa più alta del previsto. Il problema non è il profitto, è non averne tenuto conto.",
+      "choices": [
+        {
+          "id": "pay_from_reserve",
+          "label": "Paghi dalla riserva",
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "tax_planned"
+          ],
+          "educationalFeedback": "Pianificare le tasse trasforma una sorpresa in un costo gestibile."
+        },
+        {
+          "id": "sell_asset_for_tax",
+          "label": "Vendi asset per pagare",
+          "effects": {
+            "patrimony": -9,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "tax_liquidity_issue"
+          ],
+          "educationalFeedback": "La mancanza di liquidità può costringere a vendere nel momento sbagliato."
+        }
+      ],
+      "educationalConcepts": [
+        "tax_planning",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "debt_black_swan_01",
+      "title": "Cigno nero",
+      "pool": [
+        "finance",
+        "crisis",
+        "market"
+      ],
+      "storyline": "debt_empire",
+      "beat": "shock",
+      "tags": [
+        "black_swan",
+        "risk",
+        "resilience"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 30
+      },
+      "weightBase": 3,
+      "weightModifiers": [],
+      "cooldownYears": 10,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un evento esterno colpisce mercati, clienti e fiducia. Non potevi prevederlo, ma potevi decidere quanto fragile essere.",
+      "choices": [
+        {
+          "id": "absorb_shock",
+          "label": "Assorbi il colpo",
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "survived_black_swan"
+          ],
+          "educationalFeedback": "La resilienza si costruisce prima della crisi, non durante.",
+          "successCheck": {
+            "baseChance": 45,
+            "difficulty": 10,
+            "skillMultiplier": 3,
+            "reputationMultiplier": 1,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "emergency_fund",
+                "add": 15
+              },
+              {
+                "flag": "liquidity_buffer",
+                "add": 20
+              },
+              {
+                "flag": "diversified",
+                "add": 15
+              },
+              {
+                "flag": "overleveraged",
+                "add": -25
+              },
+              {
+                "flag": "uninsured_risk",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "mentalHealth": 1,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -12,
+            "mentalHealth": -2,
+            "reputation": -1
+          }
+        },
+        {
+          "id": "double_down",
+          "label": "Raddoppi il rischio",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "crisis_gambit"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Alcune fortune nascono nelle crisi, ma anche molti collassi."
+        }
+      ],
+      "educationalConcepts": [
+        "resilience",
+        "black_swan",
+        "risk_management"
+      ]
+    },
+    {
+      "id": "debt_deleveraging_plan_01",
+      "title": "Piano di rientro",
+      "pool": [
+        "finance",
+        "debt",
+        "recovery"
+      ],
+      "storyline": "debt_empire",
+      "beat": "recovery",
+      "tags": [
+        "deleveraging",
+        "discipline",
+        "recovery"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "overleveraged",
+          "cashflow_pressure",
+          "default_warning",
+          "bridge_loan"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi creare un piano di rientro: meno crescita, più disciplina, meno rischio. Non farà notizia, ma potrebbe salvare tutto.",
+      "choices": [
+        {
+          "id": "commit_plan",
+          "label": "Segui il piano",
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": 2,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "risk": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "deleveraging_plan",
+            "overleveraged_resolved"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Ridurre debito è spesso noioso, ma aumenta sopravvivenza."
+        },
+        {
+          "id": "avoid_plan",
+          "label": "Lo rimandi",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Rimandare la disciplina mantiene il potenziale, ma anche il rischio."
+        }
+      ],
+      "educationalConcepts": [
+        "deleveraging",
+        "discipline"
+      ]
+    },
+    {
+      "id": "debt_from_employee_to_investor_01",
+      "title": "Il salto da stipendio a asset",
+      "pool": [
+        "finance",
+        "bridge",
+        "career"
+      ],
+      "storyline": "debt_empire",
+      "beat": "transition",
+      "tags": [
+        "employee",
+        "investing",
+        "asset_building"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive"
+      ],
+      "requirements": {
+        "minPatrimony": 30,
+        "minSkills": 3
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il lavoro ti ha dato capitale e competenze. Ora puoi restare solo salariato o iniziare a costruire asset.",
+      "choices": [
+        {
+          "id": "start_asset_path",
+          "label": "Costruisci asset",
+          "effects": {
+            "patrimony": 4,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "asset_builder"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1,
+            "corporate": -1
+          },
+          "educationalFeedback": "Passare da reddito da lavoro ad asset cambia il tipo di rischio che affronti.",
+          "statusTransition": "investor"
+        },
+        {
+          "id": "focus_career",
+          "label": "Rimani sulla carriera",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "career_focus_reinforced"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Il reddito stabile può essere una strategia valida, ma resta dipendente dal tempo venduto."
+        }
+      ],
+      "educationalConcepts": [
+        "asset_building",
+        "income_types"
+      ]
+    },
+    {
+      "id": "debt_financial_advisor_01",
+      "title": "Consulente finanziario",
+      "pool": [
+        "finance",
+        "advice"
+      ],
+      "storyline": "debt_empire",
+      "beat": "advice",
+      "tags": [
+        "advisor",
+        "trust",
+        "financial_literacy"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 40
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un consulente offre di strutturare investimenti, debito e protezioni. Non sai ancora se sta vendendo competenza o commissioni.",
+      "choices": [
+        {
+          "id": "hire_fee_only",
+          "label": "Paghi consulenza trasparente",
+          "effects": {
+            "patrimony": -4,
+            "skills": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "trusted_advisor",
+            "wealth_planning"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Un buon consulente riduce errori, ma va scelto capendo incentivi e costi."
+        },
+        {
+          "id": "follow_commission_advisor",
+          "label": "Accetti prodotti consigliati",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "commission_products",
+            "advisor_conflict_risk"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Quando gli incentivi non sono chiari, il consiglio può non essere allineato ai tuoi interessi."
+        }
+      ],
+      "educationalConcepts": [
+        "advisor_incentives",
+        "wealth_planning"
+      ]
+    },
+    {
+      "id": "debt_advisor_conflict_01",
+      "title": "Commissioni nascoste",
+      "pool": [
+        "finance",
+        "advice",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "advice_crisis",
+      "tags": [
+        "fees",
+        "advisor",
+        "trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "advisor_conflict_risk"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Scopri che molti prodotti consigliati avevano commissioni alte. Il patrimonio è cresciuto meno del previsto, ma il consulente ha guadagnato comunque.",
+      "choices": [
+        {
+          "id": "change_advisor",
+          "label": "Cambi struttura",
+          "effects": {
+            "patrimony": -3,
+            "skills": 1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "advisor_conflict_resolved",
+            "trusted_advisor"
+          ],
+          "educationalFeedback": "Capire gli incentivi protegge dalle asimmetrie informative."
+        },
+        {
+          "id": "ignore_fees",
+          "label": "Ignori la cosa",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "fee_drag"
+          ],
+          "educationalFeedback": "Costi piccoli e ricorrenti possono mangiare rendimento per anni."
+        }
+      ],
+      "educationalConcepts": [
+        "fees",
+        "incentives"
+      ]
+    },
+    {
+      "id": "debt_child_expensive_school_01",
+      "title": "Scuola dell’erede",
+      "pool": [
+        "finance",
+        "family",
+        "heir"
+      ],
+      "storyline": "debt_empire",
+      "beat": "heir_investment",
+      "tags": [
+        "heir",
+        "education",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "has_heir"
+        ],
+        "minPatrimony": 25
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi mandare tuo figlio in una scuola costosa. Non è solo educazione: è network, aspettative e pressione.",
+      "choices": [
+        {
+          "id": "pay_heir_school",
+          "label": "Paghi la scuola",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_elite_education"
+          ],
+          "educationalFeedback": "Investire nell’erede può aumentare capitale umano dinastico, ma riduce capitale disponibile."
+        },
+        {
+          "id": "protect_capital",
+          "label": "Proteggi il capitale",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_standard_education"
+          ],
+          "educationalFeedback": "Non ogni investimento educativo è sostenibile per ogni patrimonio."
+        }
+      ],
+      "educationalConcepts": [
+        "heir_education",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "debt_succession_debt_burden_01",
+      "title": "Eredità con debiti",
+      "pool": [
+        "finance",
+        "legacy",
+        "succession"
+      ],
+      "storyline": "debt_empire",
+      "beat": "legacy_risk",
+      "tags": [
+        "succession",
+        "debt",
+        "heir"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "retired"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "overleveraged",
+          "personal_guarantee",
+          "bridge_loan",
+          "mortgage"
+        ],
+        "requiredFlags": [
+          "has_heir"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ti accorgi che non lascerai solo asset. Lascerai anche obblighi, garanzie e scadenze che l’erede dovrà capire.",
+      "choices": [
+        {
+          "id": "simplify_before_succession",
+          "label": "Semplifichi il patrimonio",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "succession_simplified",
+            "debt_map_prepared"
+          ],
+          "educationalFeedback": "Un patrimonio semplice è più facile da trasferire e gestire."
+        },
+        {
+          "id": "leave_complexity",
+          "label": "Lasci tutto com’è",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_inherits_complex_debt"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "La complessità non gestita diventa rischio per la generazione successiva."
+        }
+      ],
+      "educationalConcepts": [
+        "succession_planning",
+        "debt_inheritance"
+      ]
+    },
+    {
+      "id": "debt_bank_relationship_01",
+      "title": "Rapporto con la banca",
+      "pool": [
+        "finance",
+        "reputation"
+      ],
+      "storyline": "debt_empire",
+      "beat": "relationship",
+      "tags": [
+        "banking",
+        "reputation",
+        "credit"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La banca ti osserva. Pagamenti puntuali e comunicazione chiara valgono quasi quanto i numeri.",
+      "choices": [
+        {
+          "id": "transparent_with_bank",
+          "label": "Sei trasparente",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "transparent_with_lenders"
+          ],
+          "educationalFeedback": "Nel credito, la fiducia abbassa il rischio percepito."
+        },
+        {
+          "id": "hide_problems",
+          "label": "Nascondi i problemi",
+          "effects": {
+            "patrimony": 2,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "lender_trust_eroded"
+          ],
+          "educationalFeedback": "Nascondere problemi compra tempo ma riduce credibilità quando serve supporto."
+        }
+      ],
+      "educationalConcepts": [
+        "credit_reputation",
+        "trust"
+      ]
+    },
+    {
+      "id": "debt_credit_score_damage_01",
+      "title": "Fiducia creditizia rovinata",
+      "pool": [
+        "finance",
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "debt_empire",
+      "beat": "relationship_crisis",
+      "tags": [
+        "credit",
+        "reputation",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "default_warning",
+          "lender_trust_eroded",
+          "missed_payment"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un ritardo o una comunicazione sbagliata danneggia la fiducia creditizia. Il denaro non sparisce, ma diventa più caro.",
+      "choices": [
+        {
+          "id": "repair_credit",
+          "label": "Ricostruisci fiducia",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "credit_repaired"
+          ],
+          "educationalFeedback": "La reputazione finanziaria si ripara lentamente, con coerenza."
+        },
+        {
+          "id": "seek_expensive_credit",
+          "label": "Accetti credito costoso",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "expensive_credit",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Quando perdi fiducia, il capitale costa di più proprio quando ne hai più bisogno."
+        }
+      ],
+      "educationalConcepts": [
+        "credit_reputation",
+        "cost_of_capital"
+      ]
+    },
+    {
+      "id": "debt_empire_stabilized_01",
+      "title": "Impero stabilizzato",
+      "pool": [
+        "finance",
+        "success",
+        "legacy"
+      ],
+      "storyline": "debt_empire",
+      "beat": "stabilization",
+      "tags": [
+        "cash_flow",
+        "deleveraging",
+        "wealth"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "manager",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 70,
+        "requiredFlagsAny": [
+          "cashflow_positive",
+          "deleveraging_plan",
+          "diversified",
+          "family_office"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il patrimonio non dipende più da una sola scommessa. Flussi, asset e rischi iniziano a stare in equilibrio.",
+      "choices": [
+        {
+          "id": "institutionalize",
+          "label": "Istituzionalizzi la gestione",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "debt_empire_stabilized",
+            "institutional_wealth"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La ricchezza duratura nasce quando il sistema non dipende più solo da te."
+        },
+        {
+          "id": "push_further",
+          "label": "Spingi ancora più leva",
+          "effects": {
+            "patrimony": 15,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "late_overleverage",
+            "overleveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3
+          },
+          "educationalFeedback": "Anche dopo aver vinto, l’avidità può riaprire il rischio di collasso.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 20,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 2,
+            "socialClassMultiplier": 2,
+            "flagBonuses": [
+              {
+                "flag": "cashflow_dashboard",
+                "add": 10
+              },
+              {
+                "flag": "deleveraging_plan",
+                "add": 10
+              },
+              {
+                "flag": "overleveraged",
+                "add": -15
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 10
+          },
+          "failureEffects": {
+            "patrimony": -18,
+            "mentalHealth": -2
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "institutional_wealth",
+        "risk_management"
+      ]
+    },
+    {
+      "id": "debt_teach_heir_finance_01",
+      "title": "Spiegare i debiti all’erede",
+      "pool": [
+        "finance",
+        "heir",
+        "legacy"
+      ],
+      "storyline": "debt_empire",
+      "beat": "heir_training",
+      "tags": [
+        "heir",
+        "financial_literacy",
+        "succession"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager",
+        "retired"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "has_heir"
+        ],
+        "minSkills": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Potresti insegnare all’erede come leggere debiti, flussi e asset. Non erediterà le tue skills, ma può ereditare metodo.",
+      "choices": [
+        {
+          "id": "teach_heir",
+          "label": "Lo formi",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "heir_financially_trained",
+            "heir_prepared"
+          ],
+          "educationalFeedback": "Trasmettere metodo è diverso dal trasferire denaro."
+        },
+        {
+          "id": "not_now",
+          "label": "Rimandi",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_unaware_finance"
+          ],
+          "educationalFeedback": "Un erede impreparato trasforma complessità patrimoniale in rischio."
+        }
+      ],
+      "educationalConcepts": [
+        "financial_literacy",
+        "succession_planning"
+      ]
+    },
+    {
+      "id": "debt_recovery_after_default_01",
+      "title": "Ricostruzione dopo il debito",
+      "pool": [
+        "finance",
+        "recovery"
+      ],
+      "storyline": "debt_empire",
+      "beat": "recovery",
+      "tags": [
+        "recovery",
+        "debt",
+        "resilience"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "unemployed",
+        "employee",
+        "manager",
+        "founder"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "debt_restructured",
+          "forced_sale_done",
+          "economic_collapse_path"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Dopo il colpo, non sei tornato al punto di partenza: sei più povero, ma sai leggere rischi che prima ignoravi.",
+      "choices": [
+        {
+          "id": "rebuild_slowly",
+          "label": "Ricostruisci lentamente",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "patrimony": 3,
+            "timeYears": 3
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "debt_wisdom",
+            "slow_rebuild"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Una crisi elaborata diventa competenza gestionale."
+        },
+        {
+          "id": "chase_comeback",
+          "label": "Cerchi il grande ritorno",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "revenge_leverage"
+          ],
+          "trajectoryEffects": {
+            "leverage": 2
+          },
+          "educationalFeedback": "Il desiderio di recuperare in fretta può riprodurre lo stesso rischio."
+        }
+      ],
+      "educationalConcepts": [
+        "recovery",
+        "behavioral_finance"
+      ]
+    }
+  ]
+}

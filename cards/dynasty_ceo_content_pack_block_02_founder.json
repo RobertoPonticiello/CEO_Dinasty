@@ -1,0 +1,4916 @@
+{
+  "contentPackId": "dynasty_ceo_block_02_founder_obsessive",
+  "schemaVersion": "1.0.0",
+  "language": "it",
+  "title": "Blocco 2 — Founder Ossessivo",
+  "description": "Storyline modulare per il percorso founder/CEO: idea, MVP, validazione, runway, investitori, equity, diluizione, crescita, burnout, scandalo, exit e fallimento. Le carte non formano una sequenza rigida: vengono filtrate e pesate in base a status, età, statistiche e flag.",
+  "designNotes": [
+    "Questo pack deve essere pescato soprattutto quando il personaggio è founder o CEO, oppure quando scelte precedenti hanno aumentato founder_score.",
+    "Le carte usano requisiti duri minimi e molti weightModifiers per evitare combinazioni ingestibili.",
+    "Le scelte insegnano nozioni di MVP, validazione, runway, equity, diluizione, burn rate, product-market fit, reputazione ed exit senza trasformarsi in lezioni teoriche.",
+    "Molte carte sono ponti verso altri blocchi: investor/post-exit, reputation/public figure, ethical builder, crisis/burnout e successione patrimoniale."
+  ],
+  "taxonomies": {
+    "stats": {
+      "mentalHealth": {
+        "label": "Salute mentale",
+        "min": 0,
+        "max": 10,
+        "initial": 5
+      },
+      "patrimony": {
+        "label": "Patrimonio",
+        "min": 0,
+        "max": 100,
+        "initial": 10
+      },
+      "reputation": {
+        "label": "Reputazione",
+        "min": 0,
+        "max": 10,
+        "initial": 5
+      },
+      "skills": {
+        "label": "Skills",
+        "min": 0,
+        "max": 10,
+        "initial": 0
+      }
+    },
+    "lifePhases": {
+      "dynastic_childhood": {
+        "ageMin": 0,
+        "ageMax": 13,
+        "label": "Fase dinastica"
+      },
+      "adolescence": {
+        "ageMin": 14,
+        "ageMax": 18,
+        "label": "Adolescenza"
+      },
+      "formation": {
+        "ageMin": 19,
+        "ageMax": 25,
+        "label": "Formazione"
+      },
+      "building": {
+        "ageMin": 26,
+        "ageMax": 40,
+        "label": "Costruzione"
+      },
+      "consolidation": {
+        "ageMin": 41,
+        "ageMax": 65,
+        "label": "Consolidamento"
+      },
+      "legacy": {
+        "ageMin": 66,
+        "ageMax": 80,
+        "label": "Legacy"
+      },
+      "decline": {
+        "ageMin": 81,
+        "ageMax": 100,
+        "label": "Declino"
+      }
+    },
+    "statuses": {
+      "child": "Personaggio in fase 0-13; agency familiare/dinastica.",
+      "student": "Studente o persona in formazione.",
+      "unemployed": "Senza lavoro stabile; fase di fragilità/opportunità.",
+      "employee": "Lavoratore dipendente.",
+      "manager": "Ruolo corporate avanzato.",
+      "founder": "Ha avviato una startup o un progetto imprenditoriale.",
+      "ceo": "Guida un'azienda strutturata.",
+      "investor": "Gestisce capitale/investimenti come attività principale.",
+      "retired": "Fase di ritiro/legacy."
+    },
+    "trajectoryScores": [
+      "founder",
+      "corporate",
+      "leverage",
+      "reputation",
+      "ethical",
+      "heir"
+    ],
+    "educationalConcepts": {
+      "mvp": "Un MVP è una versione minima del prodotto usata per imparare dal mercato.",
+      "customer_validation": "La validazione serve a capire se le persone hanno davvero il problema e sono disposte a pagare.",
+      "runway": "La runway indica per quanto tempo un progetto può sopravvivere prima di finire la liquidità.",
+      "burn_rate": "Il burn rate è la velocità con cui un'azienda consuma cassa.",
+      "equity": "L'equity rappresenta quote di proprietà dell'azienda.",
+      "dilution": "La diluizione riduce la percentuale di proprietà quando entrano nuovi investitori.",
+      "venture_capital": "Il capitale di rischio accelera la crescita ma aumenta aspettative e pressione.",
+      "unit_economics": "Le unit economics misurano se ogni cliente crea valore o brucia denaro.",
+      "pricing_power": "Il prezzo rivela se il mercato attribuisce valore reale al prodotto.",
+      "governance": "La governance definisce chi decide e come vengono gestiti conflitti e controllo.",
+      "delegation": "Delegare riduce il controllo diretto ma può aumentare sostenibilità e qualità gestionale.",
+      "reputation_as_asset": "La reputazione è un asset: può aprire capitale e opportunità o distruggerle.",
+      "exit_strategy": "L'exit trasforma valore potenziale in patrimonio liquido, ma chiude o modifica il percorso imprenditoriale.",
+      "growth_vs_sustainability": "Crescere rapidamente può aumentare valore, ma anche fragilità e costi nascosti.",
+      "product_market_fit": "Il product-market fit indica che il mercato vuole davvero il prodotto.",
+      "technical_debt": "Il debito tecnico accelera oggi ma può rallentare o rompere il prodotto domani.",
+      "hiring": "Assumere aumenta capacità operativa ma anche costi, responsabilità e complessità.",
+      "legal_risk": "Ignorare compliance e contratti può generare costi futuri molto superiori al risparmio iniziale.",
+      "cash_flow": "Il cash flow misura se entrano risorse sufficienti a sostenere l'attività.",
+      "failure_learning": "Un fallimento può diventare competenza se viene analizzato invece che nascosto."
+    }
+  },
+  "cards": [
+    {
+      "id": "founder_problem_insight_01",
+      "title": "Un problema reale",
+      "pool": [
+        "startup",
+        "bridge"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "idea",
+      "tags": [
+        "startup",
+        "idea",
+        "market",
+        "validation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed",
+        "founder"
+      ],
+      "requirements": {
+        "minSkills": 1
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "early_founder_intent",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "practical_training",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "chose_high_growth_path",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Noti un problema che molte persone tollerano ogni giorno. Potrebbe essere l'inizio di un prodotto, oppure solo un'ossessione personale.",
+      "choices": [
+        {
+          "id": "validate_problem",
+          "label": "Parli con potenziali utenti",
+          "effects": {
+            "skills": 1,
+            "reputation": 0,
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "problem_validated"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Prima di costruire, capire il problema riduce il rischio di creare qualcosa che nessuno vuole."
+        },
+        {
+          "id": "chase_intuition",
+          "label": "Segui l'intuizione e inizi subito",
+          "effects": {
+            "skills": 0,
+            "reputation": 1,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "trend_chasing"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "L'intuizione può muovere velocemente, ma senza validazione aumenta il rischio di costruire nel vuoto."
+        }
+      ],
+      "educationalConcepts": [
+        "customer_validation",
+        "mvp"
+      ]
+    },
+    {
+      "id": "founder_leave_job_01",
+      "title": "Lasciare la sicurezza",
+      "pool": [
+        "startup",
+        "bridge",
+        "career"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "entry",
+      "tags": [
+        "startup",
+        "career",
+        "risk"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minSkills": 2,
+        "maxAge": 55
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "early_founder_intent",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "problem_validated",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "chose_high_growth_path",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il lavoro paga le bollette, ma l'idea continua a tornare. Per provarci davvero dovresti lasciare una parte della tua sicurezza.",
+      "choices": [
+        {
+          "id": "quit_to_found",
+          "label": "Lasci il lavoro e fondi",
+          "effects": {
+            "patrimony": -8,
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "status": "founder",
+            "patrimony": "down",
+            "skills": "up",
+            "reputation": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "startup_founded",
+            "full_time_founder"
+          ],
+          "trajectoryEffects": {
+            "founder": 4,
+            "corporate": -1
+          },
+          "statusTransition": {
+            "to": "founder"
+          },
+          "educationalFeedback": "Il rischio imprenditoriale non è solo fallire: è rinunciare a un reddito prevedibile."
+        },
+        {
+          "id": "keep_job",
+          "label": "Tieni il lavoro e lavori la sera",
+          "effects": {
+            "patrimony": 2,
+            "skills": 1,
+            "reputation": 0,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "side_project"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "corporate": 1
+          },
+          "educationalFeedback": "Il side project riduce il rischio economico, ma aumenta il rischio di burnout."
+        }
+      ],
+      "educationalConcepts": [
+        "opportunity_cost",
+        "stability_vs_growth"
+      ]
+    },
+    {
+      "id": "founder_mvp_01",
+      "title": "MVP grezzo",
+      "pool": [
+        "startup",
+        "founder"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "mvp",
+      "tags": [
+        "startup",
+        "mvp",
+        "product"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "startup_founded",
+          "side_project",
+          "problem_validated"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "problem_validated",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 3,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi costruire una versione minima del prodotto. Sarà imperfetta, ma abbastanza concreta da mettere l'idea davanti al mercato.",
+      "choices": [
+        {
+          "id": "build_scrappy",
+          "label": "Costruisci un prototipo essenziale",
+          "effects": {
+            "skills": 2,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "has_mvp",
+            "scrappy_mvp"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Un MVP serve a imparare rapidamente, non a sembrare perfetto."
+        },
+        {
+          "id": "build_polished",
+          "label": "Paghi per una versione più curata",
+          "effects": {
+            "skills": 1,
+            "patrimony": -10,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "timeYears": 1.5
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "has_mvp",
+            "outsourced_mvp"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "Un prodotto più bello può aiutare la percezione, ma può consumare cassa prima di validare il mercato."
+        }
+      ],
+      "educationalConcepts": [
+        "mvp",
+        "customer_validation",
+        "runway"
+      ]
+    },
+    {
+      "id": "founder_cofounder_equity_01",
+      "title": "Il co-founder tecnico",
+      "pool": [
+        "startup",
+        "founder",
+        "governance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "team",
+      "tags": [
+        "startup",
+        "cofounder",
+        "equity",
+        "governance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "has_mvp",
+          "problem_validated",
+          "side_project"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "cofounder_start",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "solo_founder",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una persona capace vuole entrare nel progetto, ma chiede una quota significativa. Potrebbe accelerare tutto o creare il primo conflitto di controllo.",
+      "choices": [
+        {
+          "id": "share_equity",
+          "label": "Condividi equity",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "control": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "cofounder_joined",
+            "shared_equity"
+          ],
+          "flagsRemove": [
+            "solo_founder"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "L'equity non è solo denaro futuro: è controllo, incentivo e governance."
+        },
+        {
+          "id": "resti da solo",
+          "label": "Resti da solo",
+          "effects": {
+            "skills": 1,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "control": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "solo_founder"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Tenere tutto il controllo può sembrare sicuro, ma concentra anche tutto il carico su di te."
+        }
+      ],
+      "educationalConcepts": [
+        "equity",
+        "governance",
+        "delegation"
+      ]
+    },
+    {
+      "id": "founder_customer_validation_01",
+      "title": "Parlare con gli utenti",
+      "pool": [
+        "startup",
+        "founder"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "validation",
+      "tags": [
+        "startup",
+        "customer_validation",
+        "market"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "has_mvp",
+          "problem_validated"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "has_mvp",
+          "add": 4
+        },
+        {
+          "type": "notFlag",
+          "flag": "customer_validation",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il prodotto esiste, ma il mercato non ha ancora parlato. Puoi ascoltare utenti reali o inseguire numeri più facili da mostrare.",
+      "choices": [
+        {
+          "id": "interview_users",
+          "label": "Intervisti utenti reali",
+          "effects": {
+            "skills": 2,
+            "reputation": 0,
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "customer_validation"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": 1
+          },
+          "educationalFeedback": "La validazione riduce il rischio di sprecare capitale su bisogni immaginari."
+        },
+        {
+          "id": "buy_attention",
+          "label": "Compri attenzione online",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "vanity_metrics"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "Le metriche di attenzione possono sembrare traction, ma non sempre indicano valore reale."
+        }
+      ],
+      "educationalConcepts": [
+        "customer_validation",
+        "unit_economics"
+      ]
+    },
+    {
+      "id": "founder_first_users_01",
+      "title": "I primi utenti",
+      "pool": [
+        "startup",
+        "founder"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "traction",
+      "tags": [
+        "startup",
+        "traction",
+        "users"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "has_mvp",
+          "customer_validation"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "customer_validation",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "vanity_metrics",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Arrivano i primi utenti. Alcuni sono curiosi, pochi sembrano davvero disposti a pagare.",
+      "choices": [
+        {
+          "id": "learn_from_users",
+          "label": "Iteri sul prodotto",
+          "effects": {
+            "skills": 1,
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "early_users",
+            "product_learning"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "I primi utenti servono soprattutto a imparare, non solo a crescere.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 8,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "customer_validation",
+                "add": 15
+              },
+              {
+                "flag": "has_mvp",
+                "add": 5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 5,
+            "reputation": 1,
+            "flagsAdd": [
+              "traction_signal"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "weak_traction"
+            ]
+          }
+        },
+        {
+          "id": "scale_marketing",
+          "label": "Spingi marketing",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -8,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "paid_growth"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Crescere prima di capire il valore del prodotto può trasformare marketing in spreco di cassa.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 30,
+            "difficulty": 12,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "vanity_metrics",
+                "add": 5
+              },
+              {
+                "flag": "customer_validation",
+                "add": 8
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "flagsAdd": [
+              "growth_signal"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "reputation": -1,
+            "flagsAdd": [
+              "burned_marketing_budget"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "customer_validation",
+        "unit_economics",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_pricing_01",
+      "title": "Il primo prezzo",
+      "pool": [
+        "startup",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "business_model",
+      "tags": [
+        "startup",
+        "pricing",
+        "revenue"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "early_users",
+          "traction_signal",
+          "customer_validation"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "customer_validation",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "early_users",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Gli utenti apprezzano il prodotto, ma apprezzare non significa pagare. Devi decidere se monetizzare ora o inseguire crescita gratuita.",
+      "choices": [
+        {
+          "id": "charge_early",
+          "label": "Fai pagare presto",
+          "effects": {
+            "patrimony": 6,
+            "skills": 1,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "revenue_tested",
+            "pricing_discipline"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Il prezzo è una forma di validazione: rivela quanto il problema vale davvero per il cliente."
+        },
+        {
+          "id": "keep_free_growth",
+          "label": "Tieni tutto gratuito",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "free_growth",
+            "monetization_delayed"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "La crescita gratuita può aumentare visibilità, ma rimanda la prova economica del modello."
+        }
+      ],
+      "educationalConcepts": [
+        "pricing_power",
+        "unit_economics",
+        "cash_flow"
+      ]
+    },
+    {
+      "id": "founder_first_revenue_01",
+      "title": "Entrate vere",
+      "pool": [
+        "startup",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "business_model",
+      "tags": [
+        "startup",
+        "revenue",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "revenue_tested",
+          "pricing_discipline",
+          "traction_signal"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "revenue_tested",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "pricing_discipline",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Per la prima volta il prodotto può generare entrate ricorrenti. Non sono ancora grandi numeri, ma cambiano il modo in cui puoi finanziare la crescita.",
+      "choices": [
+        {
+          "id": "improve_unit_economics",
+          "label": "Ottimizzi margini e retention",
+          "effects": {
+            "skills": 2,
+            "patrimony": 4,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "unit_economics_understood",
+            "cashflow_positive_seed"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Entrate sane danno più libertà rispetto alla dipendenza totale dagli investitori."
+        },
+        {
+          "id": "ignore_revenue_for_growth",
+          "label": "Sacrifichi ricavi per utenti",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "growth_over_revenue"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "La crescita può essere strategica, ma senza modello economico aumenta la dipendenza da capitale esterno."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "unit_economics",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_runway_01",
+      "title": "Sei mesi di cassa",
+      "pool": [
+        "startup",
+        "crisis",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "runway",
+      "tags": [
+        "startup",
+        "runway",
+        "burn_rate",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "startup_founded",
+          "vc_backed",
+          "paid_growth",
+          "growth_over_revenue"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "no_emergency_fund",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "paid_growth",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 2,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "La società ha meno di sei mesi di cassa. Il team parla di crescita, ma tu guardi il conto ogni mattina.",
+      "choices": [
+        {
+          "id": "cut_costs",
+          "label": "Tagli i costi",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "lean_mode"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Ridurre il burn rate allunga la runway, ma può rallentare crescita e reputazione."
+        },
+        {
+          "id": "seek_bridge_round",
+          "label": "Cerchi un round ponte",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -2,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "bridge_round_attempt",
+            "investor_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1,
+            "leverage": 1
+          },
+          "educationalFeedback": "Il capitale ponte compra tempo, ma non risolve un modello economico fragile.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 30,
+            "difficulty": 14,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "traction_signal",
+                "add": 12
+              },
+              {
+                "flag": "unit_economics_understood",
+                "add": 8
+              },
+              {
+                "flag": "vanity_metrics",
+                "add": -6
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "reputation": 1,
+            "flagsAdd": [
+              "bridge_round_secured"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "fundraising_failed"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "runway",
+        "burn_rate",
+        "cash_flow"
+      ]
+    },
+    {
+      "id": "founder_family_bridge_01",
+      "title": "Capitale dalla famiglia",
+      "pool": [
+        "startup",
+        "family",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "runway",
+      "tags": [
+        "startup",
+        "family",
+        "capital",
+        "risk"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "fundraising_failed",
+          "startup_founded",
+          "runway_pressure"
+        ],
+        "maxPatrimony": 35
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_support_given",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "family_tension",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 20,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "La famiglia può aiutarti a tenere viva la startup. Ma mischiare affetti e capitale può cambiare il peso del fallimento.",
+      "choices": [
+        {
+          "id": "accept_family_money",
+          "label": "Accetti l'aiuto",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "family": "risk",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_money_in_startup",
+            "family_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Il capitale familiare può essere paziente, ma trasforma il rischio imprenditoriale in rischio relazionale."
+        },
+        {
+          "id": "refuse_family_money",
+          "label": "Rifiuti e riduci il progetto",
+          "effects": {
+            "patrimony": -3,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "bootstrapped_discipline"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "founder": 1
+          },
+          "educationalFeedback": "Rinunciare a capitale può ridurre velocità, ma protegge autonomia e relazioni."
+        }
+      ],
+      "educationalConcepts": [
+        "runway",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "founder_hire_first_employee_01",
+      "title": "La prima assunzione",
+      "pool": [
+        "startup",
+        "team"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "team",
+      "tags": [
+        "startup",
+        "hiring",
+        "team",
+        "burn_rate"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "minPatrimony": 20,
+        "flagsAny": [
+          "traction_signal",
+          "revenue_tested",
+          "bridge_round_secured",
+          "vc_backed"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "traction_signal",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "vc_backed",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "solo_founder",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Il lavoro supera le tue mani. Assumere può far crescere l'azienda, ma ogni stipendio accorcia la runway.",
+      "choices": [
+        {
+          "id": "hire_senior",
+          "label": "Assumi una persona forte",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -8,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "first_hire",
+            "team_built"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Le assunzioni aumentano capacità, ma trasformano capitale in burn rate ricorrente."
+        },
+        {
+          "id": "stay_lean",
+          "label": "Resti leggero",
+          "effects": {
+            "patrimony": 3,
+            "skills": 1,
+            "mentalHealth": -1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "lean_mode"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Restare lean conserva cassa, ma può rallentare reputazione e velocità di esecuzione."
+        }
+      ],
+      "educationalConcepts": [
+        "hiring",
+        "burn_rate",
+        "delegation"
+      ]
+    },
+    {
+      "id": "founder_pitch_angel_01",
+      "title": "Pitch all'angel investor",
+      "pool": [
+        "startup",
+        "finance",
+        "reputation"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "fundraising",
+      "tags": [
+        "startup",
+        "fundraising",
+        "angel",
+        "equity"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "has_mvp",
+          "traction_signal",
+          "customer_validation"
+        ],
+        "minReputation": 4
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "social_capital",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "traction_signal",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "customer_validation",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un angel investor accetta di ascoltarti. Il pitch potrebbe darti capitale e credibilità, oppure bruciare un contatto importante.",
+      "choices": [
+        {
+          "id": "pitch_clear",
+          "label": "Presenti numeri sobri",
+          "effects": {
+            "skills": 1,
+            "reputation": 0,
+            "patrimony": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "angel_pitch_done"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Raccontare il rischio in modo credibile può valere più dell'ottimismo artificiale.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 10,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "traction_signal",
+                "add": 15
+              },
+              {
+                "flag": "customer_validation",
+                "add": 8
+              },
+              {
+                "flag": "vanity_metrics",
+                "add": -5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 12,
+            "reputation": 1,
+            "flagsAdd": [
+              "angel_investor"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -1,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "angel_rejected"
+            ]
+          }
+        },
+        {
+          "id": "pitch_hype",
+          "label": "Vendi una visione enorme",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "overpromised_metrics"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "L'hype può aprire capitale, ma crea aspettative che poi dovrai sostenere.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 40,
+            "difficulty": 14,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "vanity_metrics",
+                "add": 8
+              },
+              {
+                "flag": "social_capital",
+                "add": 6
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "flagsAdd": [
+              "angel_investor",
+              "investor_pressure"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "credibility_hit"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "venture_capital",
+        "equity",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_term_sheet_01",
+      "title": "Term sheet",
+      "pool": [
+        "startup",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "fundraising",
+      "tags": [
+        "startup",
+        "vc",
+        "equity",
+        "dilution"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "angel_investor",
+          "traction_signal",
+          "growth_signal"
+        ],
+        "minReputation": 5
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "traction_signal",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "growth_signal",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "unit_economics_understood",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un fondo propone capitale in cambio di una quota importante. Il numero è alto, ma da oggi non decideresti più da solo.",
+      "choices": [
+        {
+          "id": "accept_vc",
+          "label": "Accetti il fondo",
+          "effects": {
+            "patrimony": 20,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "control": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "vc_backed",
+            "diluted_equity",
+            "investor_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "Il venture capital accelera la crescita, ma compra anche una parte del controllo futuro."
+        },
+        {
+          "id": "bootstrap",
+          "label": "Rimani indipendente",
+          "effects": {
+            "patrimony": -4,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "bootstrapped_company"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "founder": 1
+          },
+          "educationalFeedback": "Rinunciare al capitale riduce velocità, ma conserva opzioni e controllo."
+        }
+      ],
+      "educationalConcepts": [
+        "venture_capital",
+        "equity",
+        "dilution"
+      ]
+    },
+    {
+      "id": "founder_valuation_hype_01",
+      "title": "Valutazione irreale",
+      "pool": [
+        "startup",
+        "reputation",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "fundraising",
+      "tags": [
+        "startup",
+        "valuation",
+        "hype",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "vc_backed",
+          "overpromised_metrics",
+          "growth_signal"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "overpromised_metrics",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "vc_backed",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "La stampa e gli investitori vogliono una storia più grande dei numeri. Puoi alimentarla o riportare tutti alla realtà.",
+      "choices": [
+        {
+          "id": "feed_hype",
+          "label": "Alimenti la narrativa",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 8,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hype_cycle",
+            "overpromised_metrics"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 2
+          },
+          "educationalFeedback": "Una valutazione può crescere più velocemente dei fondamentali, ma aumenta il rischio di delusione pubblica."
+        },
+        {
+          "id": "reset_expectations",
+          "label": "Ridimensioni le aspettative",
+          "effects": {
+            "reputation": -1,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "credible_reporting"
+          ],
+          "flagsRemove": [
+            "overpromised_metrics"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La credibilità spesso cresce più lentamente dell'hype, ma resiste meglio alle crisi."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset",
+        "venture_capital"
+      ]
+    },
+    {
+      "id": "founder_board_pressure_01",
+      "title": "Board meeting",
+      "pool": [
+        "startup",
+        "governance",
+        "crisis"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "pressure",
+      "tags": [
+        "startup",
+        "board",
+        "vc",
+        "governance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "vc_backed"
+        ],
+        "flagsAny": [
+          "investor_pressure",
+          "growth_over_revenue",
+          "hype_cycle"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "growth_over_revenue",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Il board vuole crescita più aggressiva. Il prodotto non è pronto, ma la narrativa del prossimo round non aspetta.",
+      "choices": [
+        {
+          "id": "follow_board",
+          "label": "Segui il board",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 6,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "growth_pressure",
+            "board_aligned"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Gli investitori possono accelerare l'azienda, ma anche spingerla oltre la sua capacità reale."
+        },
+        {
+          "id": "protect_product",
+          "label": "Proteggi prodotto e team",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "product_integrity"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Resistere alla pressione può costare capitale e status, ma preserva qualità e sostenibilità."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "growth_vs_sustainability",
+        "venture_capital"
+      ]
+    },
+    {
+      "id": "founder_dilution_round_01",
+      "title": "Nuovo round, meno controllo",
+      "pool": [
+        "startup",
+        "finance",
+        "governance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "dilution",
+      "tags": [
+        "startup",
+        "dilution",
+        "equity",
+        "vc"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "vc_backed"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "growth_pressure",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "hype_cycle",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 45,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per scalare serve altro capitale. Il round può aumentare il valore dell'azienda, ma la tua quota personale scenderebbe ancora.",
+      "choices": [
+        {
+          "id": "accept_dilution",
+          "label": "Accetti la diluizione",
+          "effects": {
+            "patrimony": 18,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "control": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heavily_diluted",
+            "scaling_capital"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "Un'azienda più grande non significa automaticamente più ricchezza personale se la tua quota si riduce troppo."
+        },
+        {
+          "id": "defend_control",
+          "label": "Difendi il controllo",
+          "effects": {
+            "patrimony": -5,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "control": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "control_preserved",
+            "cash_constraint"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "founder": 1
+          },
+          "educationalFeedback": "Il controllo ha valore, ma può aumentare il rischio di restare senza cassa."
+        }
+      ],
+      "educationalConcepts": [
+        "dilution",
+        "equity",
+        "venture_capital"
+      ]
+    },
+    {
+      "id": "founder_growth_hack_01",
+      "title": "La metrica proibita",
+      "pool": [
+        "startup",
+        "ethical",
+        "reputation"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "growth",
+      "tags": [
+        "startup",
+        "growth",
+        "ethics",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 5,
+        "flagsAny": [
+          "growth_pressure",
+          "paid_growth",
+          "vc_backed",
+          "free_growth"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "growth_pressure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "vc_backed",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il team propone una feature che aumenta retention, ma sfrutta comportamenti compulsivi. I numeri migliorerebbero subito.",
+      "choices": [
+        {
+          "id": "launch_dark_pattern",
+          "label": "La lanci",
+          "effects": {
+            "patrimony": 12,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "unethical_growth",
+            "dark_pattern"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1,
+            "ethical": -2
+          },
+          "educationalFeedback": "La crescita ottenuta danneggiando fiducia o utenti può trasformarsi in rischio reputazionale."
+        },
+        {
+          "id": "reject_dark_pattern",
+          "label": "La rifiuti",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "trusted_product",
+            "ethical_growth"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "La fiducia può essere più lenta da monetizzare, ma diventa un asset difensivo."
+        }
+      ],
+      "educationalConcepts": [
+        "growth_vs_sustainability",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_public_thread_01",
+      "title": "Il thread virale",
+      "pool": [
+        "startup",
+        "reputation"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "public_image",
+      "tags": [
+        "startup",
+        "personal_brand",
+        "reputation",
+        "media"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "unemployed"
+      ],
+      "requirements": {
+        "any": [
+          {
+            "flagsAny": [
+              "startup_success",
+              "failed_startup",
+              "exit_done",
+              "hype_cycle"
+            ]
+          },
+          {
+            "minReputation": 7
+          }
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "failed_startup",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "hype_cycle",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Un racconto pubblico sulla tua esperienza attira attenzione. Può diventare capitale reputazionale o esposizione pericolosa.",
+      "choices": [
+        {
+          "id": "tell_story",
+          "label": "Racconti tutto",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_founder",
+            "media_attention"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3,
+            "founder": 1
+          },
+          "educationalFeedback": "La reputazione può diventare un asset, ma rende pubblici anche errori e incoerenze."
+        },
+        {
+          "id": "stay_private",
+          "label": "Resti privato",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "private_operator"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Non ogni opportunità di visibilità è un'opportunità di valore."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_burnout_01",
+      "title": "Non dormi da mesi",
+      "pool": [
+        "startup",
+        "crisis",
+        "mental_health"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "burnout",
+      "tags": [
+        "startup",
+        "burnout",
+        "mental_health",
+        "delegation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "maxMentalHealth": 6
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "growth_pressure",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "solo_founder",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "La crescita continua, ma il tuo corpo non la segue. Il team ti guarda come se fossi ancora l'unico motore dell'azienda.",
+      "choices": [
+        {
+          "id": "keep_pushing",
+          "label": "Continui a spingere",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "burnout_risk"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "La crescita non sostenibile consuma capitale umano, anche quando i numeri migliorano."
+        },
+        {
+          "id": "delegate_control",
+          "label": "Deleghi parte del controllo",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": 2,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "control": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delegated_management"
+          ],
+          "flagsRemove": [
+            "solo_founder"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "founder": 1
+          },
+          "educationalFeedback": "Delegare costa controllo, ma aumenta sostenibilità e riduce il rischio di collasso."
+        }
+      ],
+      "educationalConcepts": [
+        "delegation",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_cofounder_conflict_01",
+      "title": "Il co-founder non è più allineato",
+      "pool": [
+        "startup",
+        "team",
+        "governance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "conflict",
+      "tags": [
+        "startup",
+        "cofounder",
+        "governance",
+        "equity"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "cofounder_joined",
+          "cofounder_start",
+          "shared_equity"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "growth_pressure",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Il co-founder non vuole più la stessa azienda che vuoi tu. La quota che gli hai dato ora è anche potere decisionale.",
+      "choices": [
+        {
+          "id": "negotiate_governance",
+          "label": "Rinegozi ruoli e governance",
+          "effects": {
+            "skills": 1,
+            "reputation": 0,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "stability": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "governance_defined"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Gli accordi tra soci non servono solo quando c'è fiducia: servono quando la fiducia si rompe."
+        },
+        {
+          "id": "force_buyout",
+          "label": "Provi a liquidarlo",
+          "effects": {
+            "patrimony": -10,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "control": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "cofounder_bought_out",
+            "legal_tension"
+          ],
+          "flagsRemove": [
+            "cofounder_joined"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Comprare controllo può risolvere un conflitto, ma consuma capitale e può lasciare rischio legale/reputazionale."
+        }
+      ],
+      "educationalConcepts": [
+        "equity",
+        "governance",
+        "legal_risk"
+      ]
+    },
+    {
+      "id": "founder_team_crisis_01",
+      "title": "Il team si incrina",
+      "pool": [
+        "startup",
+        "team",
+        "crisis"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "operations",
+      "tags": [
+        "startup",
+        "team",
+        "hiring",
+        "burnout"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "first_hire",
+          "team_built",
+          "growth_pressure"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "growth_pressure",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "burnout_risk",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il team è stanco. Le persone migliori iniziano a parlare di offerte altrove, proprio mentre l'azienda ha bisogno di loro.",
+      "choices": [
+        {
+          "id": "give_equity",
+          "label": "Offri equity e trasparenza",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "team_retained",
+            "employee_equity"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "L'equity può allineare incentivi, ma diluisce valore e richiede fiducia nella crescita futura."
+        },
+        {
+          "id": "replace_people",
+          "label": "Sostituisci chi protesta",
+          "effects": {
+            "patrimony": -6,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "team_churn",
+            "hard_management"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Il turnover non è solo costo umano: distrugge conoscenza interna e rallenta l'esecuzione."
+        }
+      ],
+      "educationalConcepts": [
+        "hiring",
+        "equity",
+        "delegation"
+      ]
+    },
+    {
+      "id": "founder_product_market_fit_01",
+      "title": "Qualcosa cambia",
+      "pool": [
+        "startup",
+        "product"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "product_market_fit",
+      "tags": [
+        "startup",
+        "product_market_fit",
+        "traction"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "customer_validation",
+          "traction_signal",
+          "unit_economics_understood"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "customer_validation",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "unit_economics_understood",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "growth_over_revenue",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 5,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per la prima volta gli utenti non vanno convinti: chiedono il prodotto, lo condividono, tornano. Potrebbe essere product-market fit.",
+      "choices": [
+        {
+          "id": "scale_after_fit",
+          "label": "Scali dopo aver capito il mercato",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "product_market_fit",
+            "startup_success"
+          ],
+          "trajectoryEffects": {
+            "founder": 3
+          },
+          "statusTransition": {
+            "to": "ceo"
+          },
+          "educationalFeedback": "Scalare dopo la validazione riduce il rischio di trasformare crescita in spreco.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 40,
+            "difficulty": 8,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "unit_economics_understood",
+                "add": 12
+              },
+              {
+                "flag": "customer_validation",
+                "add": 10
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 12,
+            "reputation": 1,
+            "flagsAdd": [
+              "scalable_model"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "premature_scaling_pain"
+            ]
+          }
+        },
+        {
+          "id": "stay_small",
+          "label": "Resti piccolo e profittevole",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "growth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "profitable_small_business"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "founder": 1
+          },
+          "educationalFeedback": "Non ogni azienda deve diventare enorme: profitto e controllo possono essere una strategia."
+        }
+      ],
+      "educationalConcepts": [
+        "product_market_fit",
+        "unit_economics",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_pivot_01",
+      "title": "Pivot doloroso",
+      "pool": [
+        "startup",
+        "crisis",
+        "product"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "pivot",
+      "tags": [
+        "startup",
+        "pivot",
+        "failure",
+        "market"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "weak_traction",
+          "burned_marketing_budget",
+          "trend_chasing",
+          "fundraising_failed"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "weak_traction",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "trend_chasing",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il mercato non risponde. Continuare significherebbe difendere il tuo ego più che il prodotto.",
+      "choices": [
+        {
+          "id": "pivot",
+          "label": "Cambi direzione",
+          "effects": {
+            "skills": 2,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "pivoted",
+            "learned_from_market"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Cambiare idea dopo nuovi dati non è incoerenza: è gestione del rischio."
+        },
+        {
+          "id": "persist",
+          "label": "Insisti ancora",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -8,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "sunk_cost_trap"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Il costo già sostenuto non rende automaticamente sensato continuare a spendere."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning",
+        "opportunity_cost",
+        "customer_validation"
+      ]
+    },
+    {
+      "id": "founder_scaling_01",
+      "title": "La macchina cresce",
+      "pool": [
+        "startup",
+        "ceo",
+        "operations"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "scaling",
+      "tags": [
+        "startup",
+        "scaling",
+        "ceo",
+        "burn_rate"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "product_market_fit",
+          "startup_success",
+          "scaling_capital",
+          "scalable_model"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "product_market_fit",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "scaling_capital",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "vc_backed",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L'azienda non è più un progetto: è una macchina. Ogni decisione ora riguarda persone, processi, capitale e reputazione.",
+      "choices": [
+        {
+          "id": "scale_aggressively",
+          "label": "Scali aggressivamente",
+          "effects": {
+            "patrimony": 18,
+            "reputation": 2,
+            "mentalHealth": -3,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "risk": "up2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "hypergrowth",
+            "scaling_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "reputation": 1
+          },
+          "statusTransition": {
+            "to": "ceo"
+          },
+          "educationalFeedback": "La crescita aumenta valore, ma rende ogni errore più costoso e visibile."
+        },
+        {
+          "id": "scale_controlled",
+          "label": "Cresci in modo controllato",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "skills": "up2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "controlled_growth"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "founder": 2
+          },
+          "statusTransition": {
+            "to": "ceo"
+          },
+          "educationalFeedback": "Una crescita più lenta può aumentare qualità gestionale e ridurre rischio sistemico."
+        }
+      ],
+      "educationalConcepts": [
+        "growth_vs_sustainability",
+        "delegation",
+        "burn_rate"
+      ]
+    },
+    {
+      "id": "founder_legal_compliance_01",
+      "title": "La clausola ignorata",
+      "pool": [
+        "startup",
+        "legal",
+        "risk"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "compliance",
+      "tags": [
+        "startup",
+        "legal",
+        "compliance",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "hypergrowth",
+          "unethical_growth",
+          "team_churn",
+          "hype_cycle",
+          "vc_backed"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "unethical_growth",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "hypergrowth",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "team_churn",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un consulente segnala un problema legale nei dati, nei contratti o nelle promesse commerciali. Sistemarlo costa, ignorarlo è più comodo.",
+      "choices": [
+        {
+          "id": "fix_compliance",
+          "label": "Sistema tutto ora",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "skills": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "compliance_fixed"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La compliance sembra un costo finché non evita un costo molto più grande."
+        },
+        {
+          "id": "ignore_issue",
+          "label": "Rimandi",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "legal_risk_open"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Rimandare rischi legali può migliorare il breve periodo e distruggere il lungo periodo."
+        }
+      ],
+      "educationalConcepts": [
+        "legal_risk",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_scandal_ex_employee_01",
+      "title": "L'ex dipendente parla",
+      "pool": [
+        "startup",
+        "crisis",
+        "reputation"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "scandal",
+      "tags": [
+        "startup",
+        "scandal",
+        "reputation",
+        "team"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "team_churn",
+          "unethical_growth",
+          "legal_risk_open",
+          "overpromised_metrics",
+          "hard_management"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "unethical_growth",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "legal_risk_open",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "team_churn",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un ex dipendente racconta pubblicamente come hai costruito la crescita. La storia è parziale, ma abbastanza vera da fare male.",
+      "choices": [
+        {
+          "id": "public_apology",
+          "label": "Scuse pubbliche e correzioni",
+          "effects": {
+            "reputation": -1,
+            "patrimony": -6,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "down",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_apology",
+            "reputation_repair_started"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Riparare reputazione costa capitale e status, ma può salvare fiducia futura."
+        },
+        {
+          "id": "legal_attack",
+          "label": "Attacchi legalmente",
+          "effects": {
+            "patrimony": -10,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "unknown",
+            "mentalHealth": "down",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "aggressive_legal_strategy",
+            "media_war"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "reputation": -1
+          },
+          "educationalFeedback": "Usare forza legale contro una crisi reputazionale può contenere danni o amplificarli.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 16,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "credible_reporting",
+                "add": 8
+              },
+              {
+                "flag": "legal_risk_open",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1,
+            "flagsAdd": [
+              "scandal_contained"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -3,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "public_scandal"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset",
+        "legal_risk"
+      ]
+    },
+    {
+      "id": "founder_acquisition_offer_01",
+      "title": "Offerta di acquisizione",
+      "pool": [
+        "startup",
+        "exit",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "exit",
+      "tags": [
+        "startup",
+        "exit",
+        "liquidity",
+        "wealth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "any": [
+          {
+            "flagsAny": [
+              "product_market_fit",
+              "startup_success",
+              "scalable_model"
+            ]
+          },
+          {
+            "minPatrimony": 50,
+            "minReputation": 7
+          }
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "product_market_fit",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "vc_backed",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "heavily_diluted",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una grande azienda vuole comprare tutto. Vendere trasformerebbe anni di rischio in patrimonio liquido, ma chiuderebbe una parte della tua identità.",
+      "choices": [
+        {
+          "id": "sell_company",
+          "label": "Vendi",
+          "effects": {
+            "patrimony": 35,
+            "reputation": 2,
+            "mentalHealth": 2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "exit_done",
+            "liquidity_event",
+            "startup_success"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "reputation": 1
+          },
+          "statusTransition": {
+            "to": "investor"
+          },
+          "educationalFeedback": "L'exit rende liquido valore che prima era solo potenziale. Da qui inizia un altro gioco: gestire il patrimonio."
+        },
+        {
+          "id": "keep_scaling",
+          "label": "Continui a scalare",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "risk": "up2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "refused_exit",
+            "scaling_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 3
+          },
+          "statusTransition": {
+            "to": "ceo"
+          },
+          "educationalFeedback": "Rifiutare un'exit conserva upside, ma aumenta esposizione a mercato, concorrenza e tempo.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 18,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "product_market_fit",
+                "add": 12
+              },
+              {
+                "flag": "controlled_growth",
+                "add": 8
+              },
+              {
+                "flag": "hype_cycle",
+                "add": -5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 25,
+            "reputation": 2,
+            "flagsAdd": [
+              "category_leader"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -20,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "missed_exit_regret"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "exit_strategy",
+        "liquidity",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_failed_startup_01",
+      "title": "Chiudere la startup",
+      "pool": [
+        "startup",
+        "failure",
+        "crisis"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "failure",
+      "tags": [
+        "startup",
+        "failure",
+        "learning",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "any": [
+          {
+            "flagsAny": [
+              "fundraising_failed",
+              "weak_traction",
+              "sunk_cost_trap",
+              "missed_exit_regret"
+            ]
+          },
+          {
+            "maxPatrimony": 12
+          }
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "fundraising_failed",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "sunk_cost_trap",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 12,
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "I conti non reggono più. Puoi chiudere prima che diventi una rovina o continuare a raccontarti che manca solo un altro mese.",
+      "choices": [
+        {
+          "id": "shut_down_clean",
+          "label": "Chiudi con ordine",
+          "effects": {
+            "patrimony": -5,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "skills": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "failed_startup",
+            "learned_from_failure"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "statusTransition": {
+            "to": "unemployed"
+          },
+          "educationalFeedback": "Chiudere bene limita danni e trasforma il fallimento in competenza riutilizzabile."
+        },
+        {
+          "id": "hide_failure",
+          "label": "Nascondi il fallimento",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 0,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "failed_startup",
+            "hidden_failure"
+          ],
+          "trajectoryEffects": {
+            "reputation": -1
+          },
+          "statusTransition": {
+            "to": "unemployed"
+          },
+          "educationalFeedback": "Nascondere un fallimento protegge l'immagine nel breve periodo, ma consuma lucidità e fiducia futura."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_ipo_dream_01",
+      "title": "La borsa ti guarda",
+      "pool": [
+        "startup",
+        "exit",
+        "high_wealth"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "ipo",
+      "tags": [
+        "startup",
+        "ipo",
+        "public_markets",
+        "reputation"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 70,
+        "minReputation": 7,
+        "flagsAny": [
+          "category_leader",
+          "product_market_fit",
+          "scalable_model"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "credible_reporting",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "hype_cycle",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "legal_risk_open",
+          "add": -4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Banche e media parlano di quotazione. Diventare pubblici può moltiplicare il patrimonio, ma ogni metrica sarà giudicata dal mercato.",
+      "choices": [
+        {
+          "id": "go_public",
+          "label": "Prepari l'IPO",
+          "effects": {
+            "patrimony": 20,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "ipo_path",
+            "public_company_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "reputation": 2
+          },
+          "educationalFeedback": "I mercati pubblici amplificano valore e controllo: ciò che era privato diventa giudicato continuamente.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 20,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "credible_reporting",
+                "add": 10
+              },
+              {
+                "flag": "compliance_fixed",
+                "add": 8
+              },
+              {
+                "flag": "hype_cycle",
+                "add": -4
+              },
+              {
+                "flag": "legal_risk_open",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 25,
+            "reputation": 2,
+            "flagsAdd": [
+              "public_company_success"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -20,
+            "reputation": -3,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "ipo_failed"
+            ]
+          }
+        },
+        {
+          "id": "stay_private",
+          "label": "Resti privato",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "stayed_private"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Restare privati può ridurre pressione, ma limita liquidità e visibilità."
+        }
+      ],
+      "educationalConcepts": [
+        "exit_strategy",
+        "reputation_as_asset",
+        "governance"
+      ]
+    },
+    {
+      "id": "founder_post_exit_wealth_01",
+      "title": "Dopo l'exit",
+      "pool": [
+        "startup",
+        "finance",
+        "bridge"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "post_exit",
+      "tags": [
+        "exit",
+        "wealth_management",
+        "investor",
+        "liquidity"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "exit_done",
+          "liquidity_event",
+          "public_company_success"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "liquidity_event",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 60,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per anni hai imparato a creare valore in una società. Ora hai liquidità personale. Gestirla richiede una competenza diversa.",
+      "choices": [
+        {
+          "id": "diversify_after_exit",
+          "label": "Diversifichi il patrimonio",
+          "effects": {
+            "patrimony": 4,
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "diversified",
+            "wealth_planning"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La ricchezza concentrata crea grandi salti. La diversificazione serve a non perderli in un solo evento."
+        },
+        {
+          "id": "next_company",
+          "label": "Rimetti tutto nella prossima azienda",
+          "effects": {
+            "patrimony": -12,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "second_startup_intent",
+            "concentrated_wealth"
+          ],
+          "trajectoryEffects": {
+            "founder": 4,
+            "leverage": 1
+          },
+          "statusTransition": {
+            "to": "founder"
+          },
+          "educationalFeedback": "Reinvestire tutto può creare una nuova crescita, ma concentra di nuovo il rischio sullo stesso tipo di scommessa."
+        }
+      ],
+      "educationalConcepts": [
+        "exit_strategy",
+        "liquidity",
+        "concentration_risk"
+      ]
+    },
+    {
+      "id": "founder_second_startup_01",
+      "title": "La seconda volta",
+      "pool": [
+        "startup",
+        "bridge"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "repeat_founder",
+      "tags": [
+        "startup",
+        "second_time",
+        "learning",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "failed_startup",
+          "exit_done",
+          "learned_from_failure",
+          "second_startup_intent"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "learned_from_failure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "exit_done",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 5,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Hai già visto cosa succede quando un'idea incontra il mercato. La seconda volta puoi essere più lucido, o solo più arrogante.",
+      "choices": [
+        {
+          "id": "apply_lessons",
+          "label": "Applichi ciò che hai imparato",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "second_time_founder",
+            "disciplined_founder"
+          ],
+          "trajectoryEffects": {
+            "founder": 3
+          },
+          "statusTransition": {
+            "to": "founder"
+          },
+          "educationalFeedback": "L'esperienza riduce alcuni rischi, ma non elimina l'incertezza del mercato."
+        },
+        {
+          "id": "repeat_old_pattern",
+          "label": "Ripeti la vecchia scommessa",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -10,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "repeat_mistakes",
+            "hype_cycle"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "reputation": 1
+          },
+          "statusTransition": {
+            "to": "founder"
+          },
+          "educationalFeedback": "Il successo passato può diventare competenza o eccesso di fiducia."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_key_client_dependency_01",
+      "title": "Il cliente gigante",
+      "pool": [
+        "startup",
+        "sales",
+        "finance"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "sales",
+      "tags": [
+        "startup",
+        "cash_flow",
+        "client_dependency",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "revenue_tested",
+          "unit_economics_understood",
+          "product_market_fit"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "cashflow_positive_seed",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 35,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un grande cliente vuole comprare molto, ma chiede personalizzazioni pesanti. Il contratto cambierebbe i conti, e forse anche il prodotto.",
+      "choices": [
+        {
+          "id": "accept_big_client",
+          "label": "Accetti il contratto",
+          "effects": {
+            "patrimony": 14,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "key_client_dependency",
+            "custom_workload"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Un grande cliente migliora cash flow, ma può creare dipendenza e deviare il prodotto."
+        },
+        {
+          "id": "protect_product_focus",
+          "label": "Rifiuti la personalizzazione",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "focus": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "product_focus_preserved"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Non tutti i ricavi sono uguali: alcuni comprano cassa, ma vendono focus."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "unit_economics",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "founder_technical_debt_01",
+      "title": "Debito tecnico",
+      "pool": [
+        "startup",
+        "product",
+        "crisis"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "operations",
+      "tags": [
+        "startup",
+        "technical_debt",
+        "product",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "scrappy_mvp",
+          "hypergrowth",
+          "outsourced_mvp",
+          "custom_workload"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "hypergrowth",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "scrappy_mvp",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "custom_workload",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Il prodotto regge, ma sotto la superficie si accumulano scorciatoie. Ogni nuova feature è più lenta della precedente.",
+      "choices": [
+        {
+          "id": "refactor",
+          "label": "Rallenti e sistemi le fondamenta",
+          "effects": {
+            "patrimony": -5,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "skills": "up2",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "technical_debt_reduced"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ripagare debito tecnico costa velocità oggi, ma riduce fragilità futura."
+        },
+        {
+          "id": "ship_more",
+          "label": "Continui a spedire feature",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "technical_debt_high"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Il debito tecnico è una forma di prestito: prendi velocità oggi, paghi complessità domani."
+        }
+      ],
+      "educationalConcepts": [
+        "technical_debt",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_data_privacy_choice_01",
+      "title": "Dati sensibili",
+      "pool": [
+        "startup",
+        "ethical",
+        "legal"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "ethics",
+      "tags": [
+        "startup",
+        "privacy",
+        "legal",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "early_users",
+          "growth_signal",
+          "product_market_fit",
+          "unethical_growth"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "unethical_growth",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "hypergrowth",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "I dati degli utenti potrebbero migliorare il prodotto e attirare partner. Ma usarli in modo aggressivo può diventare una bomba reputazionale.",
+      "choices": [
+        {
+          "id": "privacy_first",
+          "label": "Scegli privacy forte",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": -4,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "risk": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "privacy_first",
+            "trusted_product"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Proteggere dati può rallentare monetizzazione, ma aumenta fiducia e riduce rischio legale."
+        },
+        {
+          "id": "exploit_data",
+          "label": "Sfrutti i dati per crescere",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "up2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "data_exploitation",
+            "legal_risk_open"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -2
+          },
+          "educationalFeedback": "Monetizzare dati può aumentare valore a breve, ma crea rischio legale e reputazionale cumulativo."
+        }
+      ],
+      "educationalConcepts": [
+        "legal_risk",
+        "reputation_as_asset",
+        "growth_vs_sustainability"
+      ]
+    },
+    {
+      "id": "founder_press_profile_01",
+      "title": "Profilo su una rivista",
+      "pool": [
+        "startup",
+        "reputation",
+        "media"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "public_image",
+      "tags": [
+        "startup",
+        "media",
+        "reputation",
+        "personal_brand"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "flagsAny": [
+          "traction_signal",
+          "vc_backed",
+          "product_market_fit",
+          "hype_cycle"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "hype_cycle",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "product_market_fit",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "public_founder",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "C",
+      "text": "Una rivista vuole raccontarti come volto della nuova imprenditoria. Può aiutare fundraising, recruiting e status. Può anche renderti un bersaglio.",
+      "choices": [
+        {
+          "id": "accept_profile",
+          "label": "Accetti il profilo",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "visibility": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "media_profile",
+            "media_attention"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3,
+            "founder": 1
+          },
+          "educationalFeedback": "La visibilità può diventare accesso a capitale e talento, ma aumenta il costo pubblico degli errori."
+        },
+        {
+          "id": "decline_profile",
+          "label": "Rifiuti la celebrazione",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "patrimony": 0,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "low_profile_founder"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Rimanere sotto traccia riduce opportunità reputazionali, ma protegge concentrazione e privacy."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "founder_competitor_copies_01",
+      "title": "Il concorrente copia tutto",
+      "pool": [
+        "startup",
+        "competition"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "competition",
+      "tags": [
+        "startup",
+        "competition",
+        "strategy",
+        "moat"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "product_market_fit",
+          "traction_signal",
+          "trusted_product",
+          "growth_signal"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "product_market_fit",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 40,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un concorrente più finanziato copia il prodotto e compra visibilità. La tua difesa non può essere solo indignazione.",
+      "choices": [
+        {
+          "id": "compete_on_quality",
+          "label": "Punti su qualità e fiducia",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "quality_moat"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Un vantaggio competitivo può nascere da prodotto, fiducia e competenza, non solo da capitale."
+        },
+        {
+          "id": "outspend_competitor",
+          "label": "Rispondi con spesa aggressiva",
+          "effects": {
+            "patrimony": -12,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "marketing_war"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "leverage": 1
+          },
+          "educationalFeedback": "Spendere più del concorrente funziona solo se la base economica regge la guerra di capitale.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 15,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "vc_backed",
+                "add": 10
+              },
+              {
+                "flag": "unit_economics_understood",
+                "add": 8
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "reputation": 1,
+            "flagsAdd": [
+              "market_leader"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -10,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "cash_burn_spike"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "growth_vs_sustainability",
+        "unit_economics"
+      ]
+    },
+    {
+      "id": "founder_acquihire_offer_01",
+      "title": "Acquihire",
+      "pool": [
+        "startup",
+        "exit",
+        "failure"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "soft_landing",
+      "tags": [
+        "startup",
+        "exit",
+        "team",
+        "failure"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "weak_traction",
+          "fundraising_failed",
+          "team_built",
+          "first_hire"
+        ],
+        "maxPatrimony": 45
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "team_built",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "fundraising_failed",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una società più grande non vuole il prodotto, ma vuole assumere il team. Non è la vittoria che immaginavi, ma potrebbe evitare un fallimento duro.",
+      "choices": [
+        {
+          "id": "accept_acquihire",
+          "label": "Accetti l'acquihire",
+          "effects": {
+            "patrimony": 12,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "acquihire_done",
+            "failed_startup_soft_landing"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "founder": 1
+          },
+          "statusTransition": {
+            "to": "employee"
+          },
+          "educationalFeedback": "Una soft landing può salvare capitale umano e reputazione anche quando il prodotto non vince."
+        },
+        {
+          "id": "refuse_soft_landing",
+          "label": "Rifiuti e provi ancora",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 0,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "refused_acquihire",
+            "sunk_cost_trap"
+          ],
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "Rifiutare un'uscita modesta mantiene upside, ma può trasformare un errore gestibile in rovina."
+        }
+      ],
+      "educationalConcepts": [
+        "exit_strategy",
+        "failure_learning"
+      ]
+    },
+    {
+      "id": "founder_culture_deck_01",
+      "title": "La cultura aziendale",
+      "pool": [
+        "startup",
+        "team",
+        "ethical"
+      ],
+      "storyline": "founder_obsessive",
+      "beat": "operations",
+      "tags": [
+        "startup",
+        "culture",
+        "team",
+        "management"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "team_built",
+          "first_hire",
+          "hypergrowth",
+          "controlled_growth"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "hypergrowth",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "team_churn",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "controlled_growth",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "La cultura dell'azienda non è più implicita. Le persone copiano quello che premi, non quello che dici nei documenti.",
+      "choices": [
+        {
+          "id": "reward_sustainable",
+          "label": "Premi comportamenti sostenibili",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -4,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "healthy_company_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La cultura è un sistema di incentivi: ciò che premi diventa il comportamento reale."
+        },
+        {
+          "id": "reward_output_only",
+          "label": "Premi solo risultati estremi",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "toxic_company_culture",
+            "burnout_risk"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -1
+          },
+          "educationalFeedback": "Incentivi estremi possono aumentare output nel breve periodo e generare fragilità nel lungo."
+        }
+      ],
+      "educationalConcepts": [
+        "delegation",
+        "growth_vs_sustainability"
+      ]
+    }
+  ]
+}

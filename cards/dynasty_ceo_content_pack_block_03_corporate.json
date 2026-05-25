@@ -1,0 +1,3961 @@
+{
+  "contentPackId": "dynasty_ceo_block_03_corporate",
+  "schemaVersion": "1.0.0",
+  "language": "it",
+  "title": "Blocco 3 — Scalatore Corporate",
+  "description": "Content pack per la traiettoria corporate: lavoro stabile, carriera, promozioni, management, stock option, politica interna, golden handcuffs, CEO professionista e transizioni verso founder/investor.",
+  "designNotes": {
+    "role": "Percorso alternativo al founder: meno volatile, più stabile, ma con crescita più lenta e rischio di intrappolamento.",
+    "coreTension": "Sicurezza e carriera vs libertà, tempo, salute mentale e upside imprenditoriale.",
+    "educationalFocus": [
+      "capitale di carriera",
+      "stipendio vs equity",
+      "stock option",
+      "vesting",
+      "politica interna",
+      "negoziazione",
+      "golden handcuffs",
+      "rischio licenziamento",
+      "opportunity cost",
+      "management",
+      "work-life balance"
+    ]
+  },
+  "taxonomies": {
+    "stats": {
+      "mentalHealth": {
+        "label": "Salute mentale",
+        "min": 0,
+        "max": 10,
+        "initial": 5
+      },
+      "patrimony": {
+        "label": "Patrimonio",
+        "min": 0,
+        "max": 100,
+        "initial": 10
+      },
+      "reputation": {
+        "label": "Reputazione",
+        "min": 0,
+        "max": 10,
+        "initial": 5
+      },
+      "skills": {
+        "label": "Skills",
+        "min": 0,
+        "max": 10,
+        "initial": 0
+      }
+    },
+    "lifePhases": {
+      "dynastic_childhood": {
+        "ageMin": 0,
+        "ageMax": 13,
+        "label": "Fase dinastica"
+      },
+      "adolescence": {
+        "ageMin": 14,
+        "ageMax": 18,
+        "label": "Adolescenza"
+      },
+      "formation": {
+        "ageMin": 19,
+        "ageMax": 25,
+        "label": "Formazione"
+      },
+      "building": {
+        "ageMin": 26,
+        "ageMax": 40,
+        "label": "Costruzione"
+      },
+      "consolidation": {
+        "ageMin": 41,
+        "ageMax": 65,
+        "label": "Consolidamento"
+      },
+      "legacy": {
+        "ageMin": 66,
+        "ageMax": 80,
+        "label": "Legacy"
+      },
+      "decline": {
+        "ageMin": 81,
+        "ageMax": 100,
+        "label": "Declino"
+      }
+    },
+    "statuses": {
+      "child": "Personaggio in fase 0-13; agency familiare/dinastica.",
+      "student": "Studente o persona in formazione.",
+      "unemployed": "Senza lavoro stabile; fase di fragilità/opportunità.",
+      "employee": "Lavoratore dipendente.",
+      "manager": "Ruolo corporate avanzato.",
+      "founder": "Ha avviato una startup o un progetto imprenditoriale.",
+      "ceo": "Guida un'azienda strutturata.",
+      "investor": "Gestisce capitale/investimenti come attività principale.",
+      "retired": "Fase di ritiro/legacy."
+    },
+    "trajectoryScores": [
+      "founder",
+      "corporate",
+      "leverage",
+      "reputation",
+      "ethical",
+      "heir"
+    ],
+    "educationalConcepts": {
+      "mvp": "Un MVP è una versione minima del prodotto usata per imparare dal mercato.",
+      "customer_validation": "La validazione serve a capire se le persone hanno davvero il problema e sono disposte a pagare.",
+      "runway": "La runway indica per quanto tempo un progetto può sopravvivere prima di finire la liquidità.",
+      "burn_rate": "Il burn rate è la velocità con cui un'azienda consuma cassa.",
+      "equity": "L'equity rappresenta quote di proprietà dell'azienda.",
+      "dilution": "La diluizione riduce la percentuale di proprietà quando entrano nuovi investitori.",
+      "venture_capital": "Il capitale di rischio accelera la crescita ma aumenta aspettative e pressione.",
+      "unit_economics": "Le unit economics misurano se ogni cliente crea valore o brucia denaro.",
+      "pricing_power": "Il prezzo rivela se il mercato attribuisce valore reale al prodotto.",
+      "governance": "La governance definisce chi decide e come vengono gestiti conflitti e controllo.",
+      "delegation": "Delegare riduce il controllo diretto ma può aumentare sostenibilità e qualità gestionale.",
+      "reputation_as_asset": "La reputazione è un asset: può aprire capitale e opportunità o distruggerle.",
+      "exit_strategy": "L'exit trasforma valore potenziale in patrimonio liquido, ma chiude o modifica il percorso imprenditoriale.",
+      "growth_vs_sustainability": "Crescere rapidamente può aumentare valore, ma anche fragilità e costi nascosti.",
+      "product_market_fit": "Il product-market fit indica che il mercato vuole davvero il prodotto.",
+      "technical_debt": "Il debito tecnico accelera oggi ma può rallentare o rompere il prodotto domani.",
+      "hiring": "Assumere aumenta capacità operativa ma anche costi, responsabilità e complessità.",
+      "legal_risk": "Ignorare compliance e contratti può generare costi futuri molto superiori al risparmio iniziale.",
+      "cash_flow": "Il cash flow misura se entrano risorse sufficienti a sostenere l'attività.",
+      "failure_learning": "Un fallimento può diventare competenza se viene analizzato invece che nascosto.",
+      "career_capital": "Il capitale di carriera è l’insieme di competenze, credibilità e relazioni che aumenta il valore professionale nel tempo.",
+      "salary_vs_equity": "Stipendio ed equity hanno profili diversi: il primo riduce incertezza, la seconda aumenta potenziale e rischio.",
+      "stock_options": "Le stock option possono creare ricchezza futura, ma dipendono da vesting, liquidità e valore reale dell’azienda.",
+      "vesting": "Il vesting distribuisce il diritto alle quote nel tempo: lasciare troppo presto può far perdere valore accumulato.",
+      "corporate_politics": "Nelle organizzazioni grandi non basta produrre valore: conta anche navigare incentivi, alleanze e visibilità.",
+      "opportunity_cost": "Ogni scelta consuma tempo e rende più costoso inseguire alternative future.",
+      "golden_handcuffs": "La sicurezza economica può diventare una gabbia quando rende troppo costoso cambiare percorso.",
+      "management": "Gestire persone significa trasformare competenza individuale in risultati collettivi, ma aumenta pressione e responsabilità.",
+      "work_life_balance": "La sostenibilità personale è parte della produttività: ignorarla può distruggere carriera e salute mentale.",
+      "reputation_at_work": "La reputazione interna ed esterna influenza promozioni, fiducia, accesso a progetti e negoziazione.",
+      "negotiation": "Negoziare aumenta il valore catturato, ma può avere costi reputazionali se gestito male.",
+      "intrapreneurship": "Innovare dentro un’azienda riduce il rischio personale, ma limita proprietà e controllo.",
+      "layoff_risk": "Anche il lavoro stabile contiene rischio: dipende dal mercato, dal ruolo e dalla salute dell’organizzazione.",
+      "career_optionalities": "Costruire opzioni rende più facile cambiare percorso senza collassare economicamente.",
+      "pension_planning": "La pianificazione di lungo periodo trasforma reddito corrente in sicurezza futura."
+    }
+  },
+  "cards": [
+    {
+      "id": "corporate_first_offer_01",
+      "title": "Contratto stabile",
+      "pool": [
+        "career",
+        "corporate",
+        "bridge"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "entry",
+      "tags": [
+        "career",
+        "stability",
+        "income"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed"
+      ],
+      "requirements": {
+        "minSkills": 1
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "has_degree",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "practical_training",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una grande azienda ti offre un contratto vero. Non è libertà, ma per la prima volta puoi prevedere il mese prossimo.",
+      "choices": [
+        {
+          "id": "accept",
+          "label": "Accetti il contratto",
+          "effects": {
+            "patrimony": 10,
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "corporate_job",
+            "stable_income"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3
+          },
+          "educationalFeedback": "Il reddito stabile riduce fragilità e aumenta capacità di pianificazione.",
+          "statusTransition": "employee"
+        },
+        {
+          "id": "refuse",
+          "label": "Rifiuti e cerchi altro",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delayed_stability"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "corporate": -1
+          },
+          "educationalFeedback": "Rifiutare stabilità può preservare opzioni, ma aumenta pressione economica.",
+          "statusTransition": "unemployed"
+        }
+      ],
+      "educationalConcepts": [
+        "career_capital",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_probation_period_01",
+      "title": "Periodo di prova",
+      "pool": [
+        "career",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "entry",
+      "tags": [
+        "career",
+        "skills",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "employee"
+      ],
+      "requirements": {},
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "I primi mesi decidono come verrai percepito. Puoi puntare tutto sulla performance o costruire alleanze interne.",
+      "choices": [
+        {
+          "id": "overdeliver",
+          "label": "Fai più del richiesto",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "overdelivered_early"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "La performance costruisce capitale di carriera, ma può creare aspettative difficili da sostenere."
+        },
+        {
+          "id": "build_relations",
+          "label": "Costruisci relazioni",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "internal_network"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "Nelle organizzazioni, il capitale relazionale può valere quanto la performance tecnica."
+        }
+      ],
+      "educationalConcepts": [
+        "career_capital",
+        "corporate_politics"
+      ]
+    },
+    {
+      "id": "corporate_bad_manager_01",
+      "title": "Il capo tossico",
+      "pool": [
+        "career",
+        "corporate",
+        "mental_health"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "pressure",
+      "tags": [
+        "career",
+        "mental_health",
+        "management"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "overdelivered_early",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il tuo responsabile pretende risultati impossibili e si prende il merito del lavoro. Restare insegna, ma consuma.",
+      "choices": [
+        {
+          "id": "endure",
+          "label": "Resisti per il curriculum",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "toxic_boss_endured"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Alcuni ambienti aumentano competenze e reputazione, ma bruciano salute mentale."
+        },
+        {
+          "id": "move_team",
+          "label": "Cerchi un cambio team",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "requested_team_change"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Proteggere sostenibilità può avere un costo reputazionale nel breve periodo."
+        }
+      ],
+      "educationalConcepts": [
+        "work_life_balance",
+        "reputation_at_work"
+      ]
+    },
+    {
+      "id": "corporate_first_promotion_01",
+      "title": "Prima promozione",
+      "pool": [
+        "career",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "promotion",
+      "tags": [
+        "career",
+        "promotion",
+        "management"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee"
+      ],
+      "requirements": {
+        "minSkills": 2
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "internal_network",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "overdelivered_early",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il tuo nome entra nella lista delle promozioni. Devi decidere se giocare pulito o renderti indispensabile politicamente.",
+      "choices": [
+        {
+          "id": "merit",
+          "label": "Punti sui risultati",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "patrimony": 5,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "merit_track"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "La promozione trasforma competenza in reddito e reputazione, ma aumenta responsabilità.",
+          "statusTransition": "manager"
+        },
+        {
+          "id": "politics",
+          "label": "Costruisci alleanze",
+          "effects": {
+            "reputation": 2,
+            "skills": 0,
+            "mentalHealth": -1,
+            "patrimony": 5,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "political_operator",
+            "internal_network"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "La politica interna può accelerare carriera, ma crea dipendenza da alleanze instabili.",
+          "statusTransition": "manager"
+        }
+      ],
+      "educationalConcepts": [
+        "corporate_politics",
+        "management",
+        "career_capital"
+      ]
+    },
+    {
+      "id": "corporate_salary_negotiation_01",
+      "title": "Negoziare lo stipendio",
+      "pool": [
+        "career",
+        "finance",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "compensation",
+      "tags": [
+        "salary",
+        "negotiation",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "merit_track",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "political_operator",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 3,
+      "priority": "B",
+      "text": "L’azienda ti vuole tenere. Puoi accettare l’aumento standard o negoziare in modo aggressivo.",
+      "choices": [
+        {
+          "id": "standard_raise",
+          "label": "Accetti l’aumento standard",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "safe_compensation"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Stabilità e prevedibilità riducono stress, anche se limitano upside."
+        },
+        {
+          "id": "negotiate",
+          "label": "Negozi forte",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "negotiated_salary"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Negoziare può aumentare il valore catturato, ma va gestito senza bruciare fiducia."
+        }
+      ],
+      "educationalConcepts": [
+        "negotiation",
+        "salary_vs_equity"
+      ]
+    },
+    {
+      "id": "corporate_stock_options_01",
+      "title": "Stock option",
+      "pool": [
+        "career",
+        "finance",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "compensation",
+      "tags": [
+        "equity",
+        "stock_options",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "first_job",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "La società ti offre meno stipendio immediato, ma più stock option. Il valore futuro potrebbe essere enorme, o nullo.",
+      "choices": [
+        {
+          "id": "take_options",
+          "label": "Accetti più stock option",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "stock_options",
+            "equity_compensation"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "leverage": 1
+          },
+          "educationalFeedback": "L’equity aumenta potenziale ma sposta il rischio dal datore al lavoratore."
+        },
+        {
+          "id": "take_salary",
+          "label": "Chiedi stipendio fisso",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "salary_first"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Lo stipendio fisso riduce incertezza e rende più semplice pianificare."
+        }
+      ],
+      "educationalConcepts": [
+        "stock_options",
+        "salary_vs_equity",
+        "risk"
+      ]
+    },
+    {
+      "id": "corporate_vesting_cliff_01",
+      "title": "Il vesting cliff",
+      "pool": [
+        "career",
+        "finance",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "compensation",
+      "tags": [
+        "vesting",
+        "equity",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "stock_options",
+          "equity_compensation"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stock_options",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Tra un anno maturerà una parte importante delle tue stock option. Proprio ora arriva un’altra opportunità.",
+      "choices": [
+        {
+          "id": "stay_until_vest",
+          "label": "Resti fino al vesting",
+          "effects": {
+            "patrimony": 10,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "vested_equity"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Il vesting premia la permanenza, ma può trattenerti anche quando vorresti cambiare."
+        },
+        {
+          "id": "leave_now",
+          "label": "Lasci subito",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "left_before_vesting"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "corporate": -1
+          },
+          "educationalFeedback": "Uscire prima può costare capitale già quasi maturato, ma preserva libertà e tempo."
+        }
+      ],
+      "educationalConcepts": [
+        "vesting",
+        "golden_handcuffs",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_mba_offer_01",
+      "title": "MBA serale",
+      "pool": [
+        "education",
+        "corporate",
+        "career"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "skill_building",
+      "tags": [
+        "mba",
+        "skills",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minPatrimony": 15
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "has_degree",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": "<=",
+          "value": 5,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un MBA serale potrebbe aprirti ruoli migliori. Per due anni, però, lavorerai di giorno e studierai di notte.",
+      "choices": [
+        {
+          "id": "enroll_mba",
+          "label": "Ti iscrivi",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "patrimony": -10,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "mba"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3
+          },
+          "educationalFeedback": "Investire sul capitale umano può aumentare reddito futuro, ma consuma tempo, denaro ed energia."
+        },
+        {
+          "id": "skip_mba",
+          "label": "Rimandi",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 3,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mba_skipped"
+          ],
+          "trajectoryEffects": {
+            "corporate": -1
+          },
+          "educationalFeedback": "Rimandare formazione protegge il presente, ma può limitare opzioni future."
+        }
+      ],
+      "educationalConcepts": [
+        "self_investment",
+        "opportunity_cost",
+        "career_capital"
+      ]
+    },
+    {
+      "id": "corporate_high_visibility_project_01",
+      "title": "Progetto visibile",
+      "pool": [
+        "career",
+        "corporate",
+        "reputation"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "visibility",
+      "tags": [
+        "career",
+        "reputation",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "status",
+          "status": "manager",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "internal_network",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un progetto strategico è in cerca di qualcuno che si esponga. Se riesce, tutti sapranno il tuo nome. Se fallisce, anche.",
+      "choices": [
+        {
+          "id": "take_project",
+          "label": "Ti esponi",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "visible_project"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Visibilità aumenta upside e downside: reputazione e rischio crescono insieme.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 8,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 2,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "internal_network",
+                "add": 8
+              },
+              {
+                "flag": "merit_track",
+                "add": 8
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 2,
+            "patrimony": 5,
+            "flagsAdd": [
+              "project_success"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "project_failure"
+            ]
+          }
+        },
+        {
+          "id": "support_role",
+          "label": "Resti dietro le quinte",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "behind_the_scenes"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Non ogni opportunità deve essere massimizzata: anche proteggere stabilità è una strategia."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_at_work",
+        "risk"
+      ]
+    },
+    {
+      "id": "corporate_reorg_01",
+      "title": "Riorganizzazione",
+      "pool": [
+        "career",
+        "corporate",
+        "crisis_light"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "instability",
+      "tags": [
+        "career",
+        "layoff",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "salary_first",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "layoff_risk",
+          "add": 6
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "La società annuncia una riorganizzazione. Nessuno dice la parola licenziamenti, ma tutti la pensano.",
+      "choices": [
+        {
+          "id": "make_indispensable",
+          "label": "Ti rendi indispensabile",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "survived_reorg_attempt"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "La sicurezza del lavoro non è assoluta: dipende da valore percepito e contesto.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 40,
+            "difficulty": 10,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 3,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "internal_network",
+                "add": 10
+              },
+              {
+                "flag": "visible_project",
+                "add": 5
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1,
+            "patrimony": 3,
+            "flagsAdd": [
+              "survived_reorg"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -1,
+            "patrimony": -5,
+            "flagsAdd": [
+              "layoff_risk"
+            ]
+          }
+        },
+        {
+          "id": "prepare_exit",
+          "label": "Prepari un piano B",
+          "effects": {
+            "skills": 1,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "career_optionalities"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "founder": 1
+          },
+          "educationalFeedback": "Costruire opzioni riduce la dipendenza da una sola fonte di reddito."
+        }
+      ],
+      "educationalConcepts": [
+        "layoff_risk",
+        "career_optionalities"
+      ]
+    },
+    {
+      "id": "corporate_layoff_01",
+      "title": "Taglio del personale",
+      "pool": [
+        "career",
+        "corporate",
+        "crisis"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "instability",
+      "tags": [
+        "layoff",
+        "crisis",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "layoff_risk",
+          "survived_reorg_attempt",
+          "project_failure"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "layoff_risk",
+          "add": 8
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Arriva la mail. Alcuni ruoli vengono eliminati. Il tuo è tra quelli a rischio.",
+      "choices": [
+        {
+          "id": "accept_severance",
+          "label": "Accetti la buonuscita",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "severance_package"
+          ],
+          "trajectoryEffects": {
+            "corporate": -1
+          },
+          "educationalFeedback": "Una buonuscita è liquidità temporanea, non una nuova fonte di reddito.",
+          "statusTransition": "unemployed"
+        },
+        {
+          "id": "fight_for_role",
+          "label": "Combatti per restare",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "fought_layoff"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "In crisi aziendale, reputazione e network possono proteggere, ma non garantire.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 25,
+            "difficulty": 10,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 4,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "survived_reorg",
+                "add": 15
+              },
+              {
+                "flag": "internal_network",
+                "add": 10
+              },
+              {
+                "flag": "project_failure",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1,
+            "patrimony": 3,
+            "flagsAdd": [
+              "retained_after_layoff"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "laid_off"
+            ],
+            "statusTransition": "unemployed"
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "layoff_risk",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "corporate_internal_politics_01",
+      "title": "Riunione senza di te",
+      "pool": [
+        "career",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "politics",
+      "tags": [
+        "politics",
+        "reputation",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "status",
+          "status": "manager",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "project_failure",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": "<=",
+          "value": 5,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Scopri che decisioni importanti vengono prese in riunioni a cui non sei invitato. Il lavoro non basta più.",
+      "choices": [
+        {
+          "id": "enter_politics",
+          "label": "Entri nel gioco politico",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "political_operator",
+            "internal_network"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "La politica interna può aumentare accesso, ma richiede energia e compromessi."
+        },
+        {
+          "id": "stay_technical",
+          "label": "Resti sulla competenza",
+          "effects": {
+            "skills": 2,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "technical_specialist"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Essere bravo non basta sempre per avanzare, ma costruisce capitale tecnico trasferibile."
+        }
+      ],
+      "educationalConcepts": [
+        "corporate_politics",
+        "career_capital"
+      ]
+    },
+    {
+      "id": "corporate_transfer_abroad_01",
+      "title": "Trasferimento internazionale",
+      "pool": [
+        "career",
+        "corporate",
+        "reputation"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "mobility",
+      "tags": [
+        "career",
+        "mobility",
+        "family"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "internal_network",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Ti propongono un trasferimento internazionale. È una porta verso ruoli più alti, ma taglia legami e stabilità.",
+      "choices": [
+        {
+          "id": "move_abroad",
+          "label": "Accetti il trasferimento",
+          "effects": {
+            "skills": 1,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "patrimony": 5,
+            "timeYears": 3
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "international_experience"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "La mobilità può aumentare capitale di carriera, ma ha costi personali e familiari."
+        },
+        {
+          "id": "stay_home",
+          "label": "Resti vicino alla famiglia",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "patrimony": 2,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "rooted_life"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Rinunciare a un’opportunità può proteggere relazioni e sostenibilità."
+        }
+      ],
+      "educationalConcepts": [
+        "opportunity_cost",
+        "career_capital"
+      ]
+    },
+    {
+      "id": "corporate_team_lead_01",
+      "title": "Il tuo primo team",
+      "pool": [
+        "career",
+        "corporate",
+        "management"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "management",
+      "tags": [
+        "management",
+        "leadership",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "merit_track",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Non devi più solo produrre risultati. Ora devi far produrre risultati agli altri.",
+      "choices": [
+        {
+          "id": "micromanage",
+          "label": "Controlli ogni dettaglio",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "micromanager"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Il controllo diretto funziona nel breve, ma non scala e consuma lucidità."
+        },
+        {
+          "id": "delegate",
+          "label": "Impari a delegare",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delegated_management"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "ethical": 1
+          },
+          "educationalFeedback": "Delegare trasforma competenza individuale in sistema."
+        }
+      ],
+      "educationalConcepts": [
+        "management",
+        "delegation"
+      ]
+    },
+    {
+      "id": "corporate_bonus_season_01",
+      "title": "Bonus annuale",
+      "pool": [
+        "career",
+        "finance",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "compensation",
+      "tags": [
+        "bonus",
+        "finance",
+        "lifestyle"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 20,
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "negotiated_salary",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 3,
+      "priority": "B",
+      "text": "Arriva un bonus importante. Puoi usarlo per respirare, per mostrarti arrivato, o per creare opzioni future.",
+      "choices": [
+        {
+          "id": "spend_status",
+          "label": "Aumenti il tenore di vita",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": -3,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "lifestyle_inflation"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Aumentare spese quando aumenta reddito può impedire al patrimonio di crescere."
+        },
+        {
+          "id": "save_bonus",
+          "label": "Lo investi in riserva",
+          "effects": {
+            "patrimony": 6,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "emergency_fund"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Trasformare reddito extra in riserva aumenta resilienza futura."
+        },
+        {
+          "id": "skill_bonus",
+          "label": "Lo usi per formazione",
+          "effects": {
+            "skills": 1,
+            "patrimony": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "career_reinvestment"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Reinvestire su competenze può avere rendimento superiore al consumo immediato."
+        }
+      ],
+      "educationalConcepts": [
+        "lifestyle_inflation",
+        "liquidity",
+        "self_investment"
+      ]
+    },
+    {
+      "id": "corporate_golden_handcuffs_01",
+      "title": "Gabbia dorata",
+      "pool": [
+        "career",
+        "corporate",
+        "bridge"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "trap",
+      "tags": [
+        "golden_handcuffs",
+        "opportunity_cost",
+        "startup"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "stock_options",
+          "vested_equity",
+          "negotiated_salary",
+          "manager_track"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stock_options",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "vested_equity",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 40,
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il reddito è buono, le stock option maturano, il ruolo è rispettato. Proprio per questo andarsene sembra impossibile.",
+      "choices": [
+        {
+          "id": "stay_safe",
+          "label": "Resti nel sistema",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "golden_handcuffs"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3
+          },
+          "educationalFeedback": "La sicurezza può diventare vincolo quando il costo di cambiare cresce ogni anno."
+        },
+        {
+          "id": "break_out",
+          "label": "Lasci per costruire qualcosa",
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "late_founder",
+            "corporate_to_founder"
+          ],
+          "trajectoryEffects": {
+            "founder": 4,
+            "corporate": -2
+          },
+          "educationalFeedback": "Cambiare percorso tardi aumenta il costo opportunità, ma può liberare upside imprenditoriale.",
+          "statusTransition": "founder"
+        }
+      ],
+      "educationalConcepts": [
+        "golden_handcuffs",
+        "opportunity_cost",
+        "career_optionalities"
+      ]
+    },
+    {
+      "id": "corporate_intrapreneur_project_01",
+      "title": "Startup interna",
+      "pool": [
+        "career",
+        "corporate",
+        "startup"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "intrapreneurship",
+      "tags": [
+        "intrapreneurship",
+        "startup",
+        "control"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minSkills": 3,
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "visible_project",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "technical_specialist",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "L’azienda finanzia un progetto interno. Puoi guidarlo come fosse una startup, ma il prodotto non sarà davvero tuo.",
+      "choices": [
+        {
+          "id": "lead_internal_startup",
+          "label": "Guidi il progetto",
+          "effects": {
+            "skills": 2,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "patrimony": 3,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "intrapreneur_project"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "founder": 1
+          },
+          "educationalFeedback": "Innovare dentro una struttura riduce rischio personale, ma limita proprietà e controllo.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 10,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 3,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "internal_network",
+                "add": 8
+              },
+              {
+                "flag": "delegated_management",
+                "add": 6
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 2,
+            "patrimony": 5,
+            "flagsAdd": [
+              "intrapreneur_success"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -1,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "intrapreneur_failure"
+            ]
+          }
+        },
+        {
+          "id": "stay_core_role",
+          "label": "Rimani nel ruolo centrale",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "core_role_focus"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Restare nel core business può essere meno eccitante, ma più prevedibile."
+        }
+      ],
+      "educationalConcepts": [
+        "intrapreneurship",
+        "salary_vs_equity"
+      ]
+    },
+    {
+      "id": "corporate_ex_colleague_startup_01",
+      "title": "L’ex collega fonda",
+      "pool": [
+        "bridge",
+        "corporate",
+        "startup"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "bridge_to_founder",
+      "tags": [
+        "startup",
+        "bridge",
+        "opportunity"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minSkills": 3
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "career_optionalities",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "golden_handcuffs",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un ex collega lascia l’azienda e ti propone di unirti come co-founder. Hai competenze, network e molto da perdere.",
+      "choices": [
+        {
+          "id": "join_startup",
+          "label": "Ti unisci",
+          "effects": {
+            "patrimony": -8,
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "corporate_to_founder",
+            "startup_founded",
+            "cofounder_start"
+          ],
+          "trajectoryEffects": {
+            "founder": 4,
+            "corporate": -2
+          },
+          "educationalFeedback": "Il capitale di carriera può essere convertito in rischio imprenditoriale.",
+          "statusTransition": "founder"
+        },
+        {
+          "id": "advise_only",
+          "label": "Lo aiuti da fuori",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "startup_advisor"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "corporate": 1
+          },
+          "educationalFeedback": "Supportare da fuori crea opzioni senza bruciare sicurezza."
+        },
+        {
+          "id": "decline_startup",
+          "label": "Rifiuti",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "rejected_startup_from_corporate"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Proteggere stabilità può significare rinunciare a un upside non ripetibile."
+        }
+      ],
+      "educationalConcepts": [
+        "career_optionalities",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_executive_sponsor_01",
+      "title": "Sponsor interno",
+      "pool": [
+        "career",
+        "corporate",
+        "reputation"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "politics",
+      "tags": [
+        "sponsor",
+        "network",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 5
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "visible_project",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "political_operator",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un dirigente senior nota il tuo lavoro. Potrebbe diventare uno sponsor, ma vorrà lealtà.",
+      "choices": [
+        {
+          "id": "align_sponsor",
+          "label": "Ti allinei",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "executive_sponsor"
+          ],
+          "trajectoryEffects": {
+            "corporate": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "Uno sponsor può accelerare carriera, ma crea dipendenza politica."
+        },
+        {
+          "id": "stay_independent",
+          "label": "Resti indipendente",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "independent_operator"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "corporate": -1
+          },
+          "educationalFeedback": "L’indipendenza riduce vincoli, ma può rallentare accesso a decisioni importanti."
+        }
+      ],
+      "educationalConcepts": [
+        "corporate_politics",
+        "reputation_at_work"
+      ]
+    },
+    {
+      "id": "corporate_sponsor_falls_01",
+      "title": "Lo sponsor cade",
+      "pool": [
+        "career",
+        "corporate",
+        "crisis_light"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "politics",
+      "tags": [
+        "sponsor",
+        "politics",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "executive_sponsor"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "executive_sponsor",
+          "add": 6
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Il dirigente che ti protegge viene rimosso. All’improvviso, la tua posizione sembra meno solida.",
+      "choices": [
+        {
+          "id": "distance",
+          "label": "Prendi le distanze",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "distanced_from_sponsor"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Dipendere da una sola alleanza politica crea rischio concentrato."
+        },
+        {
+          "id": "defend",
+          "label": "Lo difendi pubblicamente",
+          "effects": {
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "loyal_to_fallen_sponsor"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La lealtà può rafforzare reputazione morale o bruciare capitale politico.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 25,
+            "difficulty": 8,
+            "statModifiers": {
+              "reputation": 3,
+              "skills": 2,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "internal_network",
+                "add": 8
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 2,
+            "flagsAdd": [
+              "loyalty_respected"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "flagsAdd": [
+              "political_damage"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "corporate_politics",
+        "concentration_risk"
+      ]
+    },
+    {
+      "id": "corporate_burnout_office_01",
+      "title": "Burnout da ufficio",
+      "pool": [
+        "career",
+        "corporate",
+        "crisis"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "pressure",
+      "tags": [
+        "burnout",
+        "mental_health",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 7
+        },
+        {
+          "type": "flag",
+          "flag": "bad_manager_01",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "golden_handcuffs",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "micromanager",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Non è il caos di una startup. È peggio: un logoramento lento, ordinato, perfettamente calendarizzato.",
+      "choices": [
+        {
+          "id": "push_through",
+          "label": "Stringi i denti",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "office_burnout_risk"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Il reddito ottenuto sacrificando salute mentale può diventare un costo futuro."
+        },
+        {
+          "id": "set_boundaries",
+          "label": "Metti confini",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "work_boundaries"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Difendere confini può ridurre crescita immediata ma aumenta sostenibilità."
+        }
+      ],
+      "educationalConcepts": [
+        "work_life_balance",
+        "burnout"
+      ]
+    },
+    {
+      "id": "corporate_compliance_issue_01",
+      "title": "Scorciatoia contabile",
+      "pool": [
+        "career",
+        "corporate",
+        "ethical"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "ethics",
+      "tags": [
+        "ethics",
+        "reputation",
+        "compliance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "political_operator",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Il tuo reparto può raggiungere il target spostando alcune voci nel trimestre giusto. È legale? Dipende da chi lo chiede.",
+      "choices": [
+        {
+          "id": "approve_shift",
+          "label": "Approvi la manovra",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "corporate_gray_area"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Ottimizzare numeri può produrre bonus oggi e rischio reputazionale domani."
+        },
+        {
+          "id": "refuse_shift",
+          "label": "Ti opponi",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": 1,
+            "patrimony": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "ethical_stand_corporate"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "L’etica può costare carriera nel breve, ma protegge reputazione di lungo periodo."
+        }
+      ],
+      "educationalConcepts": [
+        "ethics",
+        "reputation_as_asset",
+        "legal_risk"
+      ]
+    },
+    {
+      "id": "corporate_performance_review_01",
+      "title": "Performance review",
+      "pool": [
+        "career",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "assessment",
+      "tags": [
+        "career",
+        "negotiation",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "visible_project",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "project_success",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "understated_impact",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 4,
+      "priority": "B",
+      "text": "Arriva la valutazione annuale. Quello che hai fatto conta, ma conta anche come viene raccontato.",
+      "choices": [
+        {
+          "id": "document_results",
+          "label": "Documenti i risultati",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "documented_impact"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Misurare e comunicare impatto aumenta potere negoziale."
+        },
+        {
+          "id": "stay_modest",
+          "label": "Rimani modesto",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "understated_impact"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Fare bene senza rendere visibile il valore può ridurre opportunità future."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_at_work",
+        "negotiation"
+      ]
+    },
+    {
+      "id": "corporate_headhunter_01",
+      "title": "Chiamata dell’headhunter",
+      "pool": [
+        "career",
+        "corporate",
+        "bridge"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "mobility",
+      "tags": [
+        "career",
+        "optionalities",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 5
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "documented_impact",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 5,
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "golden_handcuffs",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Un headhunter ti contatta per un ruolo migliore. Non sai se è un salto reale o solo una distrazione ben vestita.",
+      "choices": [
+        {
+          "id": "take_interview",
+          "label": "Fai il colloquio",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "market_tested"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Testare il mercato aumenta informazioni sul proprio valore reale.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 8,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 3,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "documented_impact",
+                "add": 10
+              },
+              {
+                "flag": "executive_sponsor",
+                "add": 5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "flagsAdd": [
+              "external_offer"
+            ]
+          },
+          "failureEffects": {
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "market_rejection"
+            ]
+          }
+        },
+        {
+          "id": "ignore",
+          "label": "Ignori la chiamata",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "stayed_put"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Non ogni opportunità merita attenzione: anche il focus ha valore."
+        }
+      ],
+      "educationalConcepts": [
+        "career_optionalities",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_take_external_offer_01",
+      "title": "Offerta esterna",
+      "pool": [
+        "career",
+        "corporate",
+        "bridge"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "mobility",
+      "tags": [
+        "career",
+        "salary",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "external_offer"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "external_offer",
+          "add": 10
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’offerta arriva davvero. Più soldi, titolo migliore, cultura ignota. Restare è sicuro. Muoversi può cambiare traiettoria.",
+      "choices": [
+        {
+          "id": "accept_offer",
+          "label": "Accetti l’offerta",
+          "effects": {
+            "patrimony": 12,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "changed_company",
+            "market_value_up"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Cambiare azienda spesso accelera reddito e titolo più della progressione interna."
+        },
+        {
+          "id": "counter_offer",
+          "label": "Usi l’offerta per negoziare",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "counter_offer"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Una controfferta aumenta reddito, ma può cambiare la percezione di lealtà."
+        },
+        {
+          "id": "stay_loyal",
+          "label": "Resti",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "loyal_employee"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "La lealtà può costruire fiducia, ma non sempre massimizza valore economico."
+        }
+      ],
+      "educationalConcepts": [
+        "negotiation",
+        "career_optionalities",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_family_tradeoff_01",
+      "title": "La cena saltata",
+      "pool": [
+        "career",
+        "family",
+        "mental_health"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "family_tradeoff",
+      "tags": [
+        "family",
+        "career",
+        "mental_health"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_pressure",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "has_heir",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 3,
+      "maxOccurrences": 4,
+      "priority": "B",
+      "text": "Una cena importante in famiglia cade la stessa sera di una presentazione decisiva. Nessuna delle due parti capirà del tutto l’altra.",
+      "choices": [
+        {
+          "id": "choose_work",
+          "label": "Scegli il lavoro",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_neglected"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "La carriera può crescere anche consumando capitale relazionale."
+        },
+        {
+          "id": "choose_family",
+          "label": "Scegli la famiglia",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "patrimony": -2,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_prioritized"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Le relazioni non sono fuori dal sistema: influenzano salute mentale e successione."
+        }
+      ],
+      "educationalConcepts": [
+        "work_life_balance",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_become_executive_01",
+      "title": "Comitato esecutivo",
+      "pool": [
+        "career",
+        "corporate",
+        "ceo"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "executive",
+      "tags": [
+        "executive",
+        "leadership",
+        "reputation"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager"
+      ],
+      "requirements": {
+        "minSkills": 5,
+        "minReputation": 6
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "executive_sponsor",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "project_success",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "mba",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il comitato esecutivo valuta il tuo ingresso. Non sarai più solo un manager: diventerai parte della macchina che decide.",
+      "choices": [
+        {
+          "id": "accept_exec",
+          "label": "Accetti il ruolo",
+          "effects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "executive_role",
+            "manager_track"
+          ],
+          "trajectoryEffects": {
+            "corporate": 4,
+            "reputation": 1
+          },
+          "educationalFeedback": "Più potere organizzativo significa più reddito e reputazione, ma anche più pressione sistemica.",
+          "statusTransition": "manager"
+        },
+        {
+          "id": "decline_exec",
+          "label": "Rinunci al salto",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "patrimony": 3,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "declined_executive_role"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Non ogni promozione aumenta qualità di vita: responsabilità e compenso crescono insieme."
+        }
+      ],
+      "educationalConcepts": [
+        "management",
+        "work_life_balance",
+        "career_capital"
+      ]
+    },
+    {
+      "id": "corporate_professional_ceo_offer_01",
+      "title": "CEO assunto",
+      "pool": [
+        "career",
+        "corporate",
+        "ceo"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "executive",
+      "tags": [
+        "ceo",
+        "leadership",
+        "career"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager"
+      ],
+      "requirements": {
+        "minSkills": 6,
+        "minReputation": 7
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "executive_role",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "turnaround_success",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una società in crisi cerca un CEO professionista. Non sarai founder, ma potresti guidare un’azienda vera.",
+      "choices": [
+        {
+          "id": "take_ceo_role",
+          "label": "Accetti il ruolo",
+          "effects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "skills": 1,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "professional_ceo",
+            "turnaround_mandate"
+          ],
+          "trajectoryEffects": {
+            "corporate": 4,
+            "reputation": 1
+          },
+          "educationalFeedback": "Essere CEO professionista richiede gestione, reputazione e capacità di sopportare pressione senza controllo proprietario.",
+          "statusTransition": "ceo",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 30,
+            "difficulty": 12,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 3,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "delegated_management",
+                "add": 8
+              },
+              {
+                "flag": "executive_role",
+                "add": 10
+              },
+              {
+                "flag": "political_operator",
+                "add": 5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "flagsAdd": [
+              "turnaround_success"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "turnaround_failure"
+            ]
+          }
+        },
+        {
+          "id": "stay_executive",
+          "label": "Resti dirigente",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "safe_executive_path"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "A volte il percorso con minore upside ha probabilità molto più alta di successo."
+        }
+      ],
+      "educationalConcepts": [
+        "management",
+        "reputation_at_work",
+        "risk"
+      ]
+    },
+    {
+      "id": "corporate_turnaround_pressure_01",
+      "title": "Azienda in crisi",
+      "pool": [
+        "career",
+        "ceo",
+        "crisis"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "turnaround",
+      "tags": [
+        "ceo",
+        "crisis",
+        "management"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "professional_ceo",
+          "turnaround_mandate"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "turnaround_mandate",
+          "add": 8
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’azienda che guidi brucia margini e fiducia. Puoi tagliare subito o tentare una trasformazione più lenta.",
+      "choices": [
+        {
+          "id": "cut_costs",
+          "label": "Tagli duramente",
+          "effects": {
+            "patrimony": 10,
+            "reputation": -1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hard_restructuring"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Tagliare costi salva cassa, ma può distruggere fiducia e cultura."
+        },
+        {
+          "id": "transform",
+          "label": "Investi nella trasformazione",
+          "effects": {
+            "skills": 1,
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "long_turnaround"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "corporate": 1
+          },
+          "educationalFeedback": "Le trasformazioni richiedono capitale, tempo e fiducia: non basta una visione.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 30,
+            "difficulty": 12,
+            "statModifiers": {
+              "skills": 5,
+              "reputation": 3,
+              "socialClass": 2
+            },
+            "flagModifiers": [
+              {
+                "flag": "delegated_management",
+                "add": 8
+              },
+              {
+                "flag": "turnaround_mandate",
+                "add": 5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "flagsAdd": [
+              "turnaround_success"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -10,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "turnaround_failure"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "management",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "corporate_pension_plan_01",
+      "title": "Piano pensionistico",
+      "pool": [
+        "finance",
+        "corporate",
+        "legacy"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "long_term",
+      "tags": [
+        "pension",
+        "finance",
+        "legacy"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "ceo"
+      ],
+      "requirements": {},
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "status",
+          "status": "employee",
+          "add": 2
+        },
+        {
+          "type": "status",
+          "status": "manager",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 30,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "C",
+      "text": "Il consulente HR ti mostra il piano pensionistico aziendale. Non è eccitante, ma il tempo potrebbe fare la parte più difficile.",
+      "choices": [
+        {
+          "id": "contribute",
+          "label": "Contribuisci regolarmente",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "pension_planning"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "La pianificazione di lungo periodo trasforma reddito ricorrente in sicurezza futura."
+        },
+        {
+          "id": "ignore_pension",
+          "label": "Rimandi ancora",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "pension_ignored"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Rimandare sembra indolore, ma riduce il tempo disponibile per comporre valore."
+        }
+      ],
+      "educationalConcepts": [
+        "pension_planning",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "corporate_buy_company_shares_01",
+      "title": "Azioni dell’azienda",
+      "pool": [
+        "finance",
+        "corporate",
+        "investment"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "compensation",
+      "tags": [
+        "stock",
+        "concentration_risk",
+        "finance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 20
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stock_options",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Puoi comprare azioni dell’azienda per cui lavori. Conosci il business, ma il tuo stipendio dipende già da quella società.",
+      "choices": [
+        {
+          "id": "buy_company_stock",
+          "label": "Compri molte azioni",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "company_stock_concentration"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1
+          },
+          "educationalFeedback": "Investire dove lavori aumenta concentrazione: reddito e patrimonio dipendono dallo stesso rischio.",
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 8,
+            "statModifiers": {
+              "skills": 3,
+              "reputation": 1,
+              "socialClass": 1
+            },
+            "flagModifiers": [
+              {
+                "flag": "project_success",
+                "add": 5
+              },
+              {
+                "flag": "turnaround_success",
+                "add": 8
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "flagsAdd": [
+              "company_stock_gain"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -10,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "company_stock_loss"
+            ]
+          }
+        },
+        {
+          "id": "diversify_elsewhere",
+          "label": "Diversifichi fuori",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "diversified"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Diversificare riduce il rischio che un singolo evento colpisca insieme lavoro e patrimonio."
+        }
+      ],
+      "educationalConcepts": [
+        "diversification",
+        "concentration_risk",
+        "salary_vs_equity"
+      ]
+    },
+    {
+      "id": "corporate_public_speaking_01",
+      "title": "Conferenza di settore",
+      "pool": [
+        "career",
+        "reputation",
+        "corporate"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "visibility",
+      "tags": [
+        "reputation",
+        "personal_brand",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "visible_project",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "professional_ceo",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": ">=",
+          "value": 5,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 3,
+      "priority": "B",
+      "text": "Ti invitano a parlare a una conferenza. Puoi restare tecnico o trasformarti in volto pubblico del settore.",
+      "choices": [
+        {
+          "id": "technical_talk",
+          "label": "Fai un intervento tecnico",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "industry_talk"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "Condividere competenza aumenta reputazione trasferibile oltre l’azienda."
+        },
+        {
+          "id": "personal_brand",
+          "label": "Costruisci il tuo brand",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "personal_brand_seed",
+            "public_operator"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3
+          },
+          "educationalFeedback": "La visibilità può diventare patrimonio, ma aumenta esposizione al giudizio pubblico."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset",
+        "career_optionalities"
+      ]
+    },
+    {
+      "id": "corporate_exit_to_investor_01",
+      "title": "Da dirigente a investitore",
+      "pool": [
+        "career",
+        "finance",
+        "bridge"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "bridge_to_investor",
+      "tags": [
+        "investor",
+        "wealth",
+        "career"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "minSkills": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "vested_equity",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "turnaround_success",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 45,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Dopo anni di redditi alti, puoi ridurre l’operatività e iniziare a gestire capitale. Guadagnare e allocare sono due mestieri diversi.",
+      "choices": [
+        {
+          "id": "become_investor",
+          "label": "Diventi investitore attivo",
+          "effects": {
+            "skills": 1,
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "investor_transition",
+            "capital_allocator"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "Passare da reddito da lavoro a gestione capitale richiede competenze diverse.",
+          "statusTransition": "investor"
+        },
+        {
+          "id": "stay_operator",
+          "label": "Resti operativo",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "operator_identity"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Continuare a lavorare può aumentare patrimonio, ma riduce tempo per strutturarlo."
+        }
+      ],
+      "educationalConcepts": [
+        "capital_allocation",
+        "opportunity_cost",
+        "career_optionalities"
+      ]
+    },
+    {
+      "id": "corporate_late_regret_01",
+      "title": "La vita in riunione",
+      "pool": [
+        "career",
+        "legacy",
+        "mental_health"
+      ],
+      "storyline": "corporate_climber",
+      "beat": "reflection",
+      "tags": [
+        "legacy",
+        "mental_health",
+        "career"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "ceo",
+        "employee"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 55,
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "golden_handcuffs",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Guardando indietro, molti anni sono finiti in riunioni. Il patrimonio è cresciuto, ma non tutto quello che cresce resta tuo.",
+      "choices": [
+        {
+          "id": "double_down",
+          "label": "Continui fino alla fine",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "career_lifer"
+          ],
+          "trajectoryEffects": {
+            "corporate": 2
+          },
+          "educationalFeedback": "Massimizzare reddito tardi nella vita può costare salute e tempo non recuperabile."
+        },
+        {
+          "id": "rebalance_life",
+          "label": "Ribilanci la vita",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "patrimony": -3,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "late_life_rebalance"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "heir": 1
+          },
+          "educationalFeedback": "Ridurre ambizione può essere una scelta patrimoniale se protegge lucidità e successione."
+        }
+      ],
+      "educationalConcepts": [
+        "work_life_balance",
+        "opportunity_cost",
+        "legacy"
+      ]
+    }
+  ]
+}

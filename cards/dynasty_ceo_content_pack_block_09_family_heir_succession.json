@@ -1,0 +1,4057 @@
+{
+  "contentPackId": "block_09_family_heir_succession",
+  "schemaVersion": "0.1.0",
+  "language": "it",
+  "title": "Blocco 9 — Famiglia, Erede e Successione",
+  "description": "Content pack trasversale per figli, partner, educazione dell erede, età reale dell erede, conflitti familiari, testamento, governance, successione pianificata o caotica e continuita dinastica.",
+  "designNotes": [
+    "Questo blocco rende la dinastia una meccanica attiva, non solo una condizione di game over.",
+    "Le carte devono pesare di piu quando il personaggio invecchia, quando non ha eredi o quando il patrimonio diventa elevato.",
+    "Le scelte familiari devono sempre costare tempo, patrimonio, reputazione o controllo.",
+    "I flag prodotti influenzano la successione e i blocchi wealthy heir, reputation, ethical builder e crisis."
+  ],
+  "taxonomies": {
+    "storyline": "family_heir_succession",
+    "mainBeats": [
+      "partner",
+      "heir_decision",
+      "early_childcare",
+      "heir_education",
+      "heir_rebellion",
+      "governance",
+      "will",
+      "succession_planning",
+      "decline_preparation",
+      "heir_takeover",
+      "continuity"
+    ],
+    "keyFlags": [
+      "has_heir",
+      "late_heir",
+      "heir_prepared",
+      "spoiled_heir",
+      "family_neglected",
+      "succession_planned",
+      "succession_structured",
+      "family_governance",
+      "dynasty_charter",
+      "successor_named",
+      "smooth_transition",
+      "dynasty_institutionalized"
+    ],
+    "educationalConcepts": [
+      "succession_planning",
+      "human_capital",
+      "family_governance",
+      "liquidity",
+      "inheritance",
+      "legacy",
+      "key_person_risk",
+      "stewardship",
+      "emotional_succession"
+    ]
+  },
+  "cards": [
+    {
+      "id": "family_partner_crossroads_01",
+      "title": "Una relazione seria",
+      "pool": [
+        "family",
+        "heir",
+        "life_choice"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "partner",
+      "tags": [
+        "family",
+        "partner",
+        "heir",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_neglected",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una relazione diventa abbastanza importante da cambiare il tuo futuro. Per la prima volta la tua vita non sembra più solo una sequenza di obiettivi personali.",
+      "choices": [
+        {
+          "id": "commit",
+          "label": "Costruisci qualcosa di stabile",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "stable_partner"
+          ],
+          "educationalFeedback": "Le relazioni stabili possono ridurre fragilità mentale e aumentare continuità dinastica, ma richiedono tempo e risorse."
+        },
+        {
+          "id": "keep_focus",
+          "label": "Tieni il focus sulla carriera",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "career_first_relationship"
+          ],
+          "flagsRemove": {
+            "founder": 1,
+            "corporate": 1
+          },
+          "trajectoryEffects": "Rimandare la vita familiare può accelerare la carriera, ma aumenta rischio dinastico futuro."
+        }
+      ]
+    },
+    {
+      "id": "family_child_question_01",
+      "title": "Un figlio ora?",
+      "pool": [
+        "family",
+        "heir",
+        "bridge"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_decision",
+      "tags": [
+        "family",
+        "heir",
+        "succession",
+        "time"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": false,
+        "minAge": 24,
+        "maxAge": 55
+      },
+      "weightBase": 9,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 35,
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "career_first_relationship",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "La tua carriera sta accelerando, ma la possibilità di avere un erede non resterà aperta per sempre. Il tempo inizia a essere una variabile concreta.",
+      "choices": [
+        {
+          "id": "have_child",
+          "label": "Costruisci una famiglia",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "has_heir",
+            "heir_born",
+            "family_responsibility"
+          ],
+          "educationalFeedback": "Un erede protegge la continuità della dinastia, ma consuma risorse nel presente."
+        },
+        {
+          "id": "postpone_child",
+          "label": "Rimanda",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_postponed",
+            "career_before_heir"
+          ],
+          "flagsRemove": {
+            "founder": 1,
+            "corporate": 1
+          },
+          "trajectoryEffects": "Rimandare aumenta efficienza personale, ma riduce le finestre future per una successione solida."
+        }
+      ]
+    },
+    {
+      "id": "family_late_parenthood_01",
+      "title": "L’ultima finestra",
+      "pool": [
+        "family",
+        "heir",
+        "risk"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "late_heir",
+      "tags": [
+        "family",
+        "heir",
+        "aging",
+        "risk"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": false,
+        "minAge": 45,
+        "maxAge": 70
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 55,
+          "add": 8
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il tempo non è più teorico. Avere un erede ora è ancora possibile, ma l’età renderà la successione più fragile.",
+      "choices": [
+        {
+          "id": "late_heir",
+          "label": "Accetti il rischio",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "has_heir",
+            "late_heir",
+            "family_responsibility"
+          ],
+          "educationalFeedback": "Un erede nato tardi protegge la stirpe, ma potrebbe iniziare la successione troppo giovane o impreparato."
+        },
+        {
+          "id": "no_heir_focus",
+          "label": "Rinunci e proteggi il patrimonio",
+          "effects": {
+            "patrimony": 6,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "no_heir_by_choice"
+          ],
+          "educationalFeedback": "Senza erede, ogni uscita del personaggio diventa rischio di game over dinastico."
+        }
+      ]
+    },
+    {
+      "id": "family_parental_leave_01",
+      "title": "Il primo anno dell’erede",
+      "pool": [
+        "family",
+        "heir",
+        "mental_health"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "early_childcare",
+      "tags": [
+        "family",
+        "heir",
+        "time",
+        "mental_health"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "has_heir",
+          "heir_born"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "founder_burnout",
+          "add": 2
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’erede è nato, ma la carriera non si ferma. Il primo anno richiede presenza, denaro e lucidità.",
+      "choices": [
+        {
+          "id": "be_present",
+          "label": "Ti rendi presente",
+          "effects": {
+            "patrimony": -4,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "present_parent",
+            "heir_attached"
+          ],
+          "educationalFeedback": "Investire tempo nella famiglia può ridurre rendimento professionale immediato, ma aumenta stabilità dinastica."
+        },
+        {
+          "id": "delegate_home",
+          "label": "Delegi quasi tutto",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_neglected",
+            "heir_distance"
+          ],
+          "flagsRemove": {
+            "founder": 1,
+            "corporate": 1
+          },
+          "trajectoryEffects": "Delegare la vita familiare preserva carriera e reputazione esterna, ma può indebolire il legame con l’erede."
+        }
+      ]
+    },
+    {
+      "id": "family_education_heir_01",
+      "title": "Educare l’erede",
+      "pool": [
+        "family",
+        "heir",
+        "education"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_education",
+      "tags": [
+        "heir",
+        "education",
+        "human_capital",
+        "succession"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": true
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 50,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’erede cresce. Puoi trattarlo come una persona da formare o come un simbolo da esibire.",
+      "choices": [
+        {
+          "id": "educate_heir",
+          "label": "Investi nella formazione",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 3
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "heir": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "heir_prepared",
+            "heir_education_invested"
+          ],
+          "educationalFeedback": "Il capitale umano dell’erede è parte del patrimonio dinastico."
+        },
+        {
+          "id": "status_heir",
+          "label": "Lo esponi allo status",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 2,
+            "mentalHealth": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_as_symbol",
+            "spoiled_heir"
+          ],
+          "flagsRemove": {
+            "reputation": 1
+          },
+          "trajectoryEffects": "Usare l’erede come simbolo può aumentare status, ma non costruisce competenza."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_business_shadow_01",
+      "title": "L’erede ti osserva lavorare",
+      "pool": [
+        "family",
+        "heir",
+        "career"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_exposure",
+      "tags": [
+        "heir",
+        "skills",
+        "career",
+        "succession"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "hasHeir": true
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Tuo figlio inizia a osservare il modo in cui prendi decisioni. Non stai solo gestendo un’azienda: stai insegnando un modello.",
+      "choices": [
+        {
+          "id": "explain_choices",
+          "label": "Spieghi anche i compromessi",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "heir": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_learns_tradeoffs",
+            "succession_culture"
+          ],
+          "educationalFeedback": "Trasmettere il ragionamento dietro le decisioni è più utile che mostrare solo il risultato."
+        },
+        {
+          "id": "show_only_power",
+          "label": "Mostri solo il successo",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_learns_status",
+            "spoiled_heir"
+          ],
+          "educationalFeedback": "Mostrare solo il potere può generare aspettative senza competenza."
+        }
+      ]
+    },
+    {
+      "id": "family_partner_neglected_01",
+      "title": "Il partner trascurato",
+      "pool": [
+        "family",
+        "mental_health",
+        "crisis_light"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "relationship_strain",
+      "tags": [
+        "family",
+        "partner",
+        "mental_health",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "stable_partner",
+          "has_heir",
+          "career_before_heir"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_neglected",
+          "add": 7
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il partner ti dice che la famiglia è diventata un reparto secondario della tua vita. Non chiede denaro, chiede presenza.",
+      "choices": [
+        {
+          "id": "repair",
+          "label": "Ti fermi e ricostruisci",
+          "effects": {
+            "patrimony": -5,
+            "reputation": -1,
+            "mentalHealth": 2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "relationship_repaired",
+            "family_stability"
+          ],
+          "educationalFeedback": "La stabilità familiare può ridurre rischio psicologico e successorio, ma costa tempo produttivo."
+        },
+        {
+          "id": "ignore_partner",
+          "label": "Rimandi ancora",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_neglected",
+            "partner_resentment"
+          ],
+          "flagsRemove": {
+            "founder": 1
+          },
+          "trajectoryEffects": "Trascurare relazioni chiave può creare costi futuri maggiori del beneficio immediato."
+        }
+      ]
+    },
+    {
+      "id": "family_divorce_cost_01",
+      "title": "Separazione costosa",
+      "pool": [
+        "family",
+        "finance",
+        "crisis"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "family_break",
+      "tags": [
+        "family",
+        "divorce",
+        "patrimony",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "partner_resentment",
+          "family_neglected"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "partner_resentment",
+          "add": 8
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La relazione si spezza. Non è solo una ferita privata: contratti, quote, casa, immagine pubblica e futuro dell’erede entrano nella stessa stanza.",
+      "choices": [
+        {
+          "id": "fair_settlement",
+          "label": "Chiudi in modo corretto",
+          "effects": {
+            "patrimony": -12,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "fair_separation",
+            "co_parenting_possible"
+          ],
+          "educationalFeedback": "Un accordo ordinato può costare molto, ma limita danni reputazionali e successori."
+        },
+        {
+          "id": "fight_everything",
+          "label": "Combatti su tutto",
+          "effects": {
+            "patrimony": -6,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_conflict",
+            "heir_resentment"
+          ],
+          "educationalFeedback": "Proteggere capitale nel breve può distruggere reputazione e stabilità familiare."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_rebellion_01",
+      "title": "L’erede rifiuta il percorso",
+      "pool": [
+        "family",
+        "heir",
+        "identity"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_rebellion",
+      "tags": [
+        "heir",
+        "identity",
+        "succession",
+        "mental_health"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "flagsAny": [
+          "heir_as_symbol",
+          "family_neglected",
+          "spoiled_heir",
+          "heir_distance"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "spoiled_heir",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": -3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’erede ti dice che non vuole diventare una copia di te. Quello che per te è eredità, per lui sembra una gabbia.",
+      "choices": [
+        {
+          "id": "force_path",
+          "label": "Forzi il percorso",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_resentment",
+            "forced_heir_path"
+          ],
+          "educationalFeedback": "Forzare una successione può preservare il controllo apparente, ma aumenta rischio di rottura futura."
+        },
+        {
+          "id": "negotiate_path",
+          "label": "Negozia un ruolo diverso",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "heir": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_independent_path",
+            "succession_flexible"
+          ],
+          "educationalFeedback": "Una successione flessibile può mantenere continuità anche se l’erede non replica il fondatore."
+        }
+      ]
+    },
+    {
+      "id": "family_second_child_01",
+      "title": "Un secondo erede",
+      "pool": [
+        "family",
+        "heir",
+        "succession"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "multiple_heirs",
+      "tags": [
+        "family",
+        "heir",
+        "succession",
+        "conflict"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 28,
+        "maxAge": 50
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 50,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La possibilità di un secondo figlio cambia la geometria della dinastia. Più sicurezza, ma anche più complessità futura.",
+      "choices": [
+        {
+          "id": "second_heir",
+          "label": "Allarga la famiglia",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "multiple_heirs",
+            "succession_complexity"
+          ],
+          "educationalFeedback": "Più eredi riducono rischio di estinzione, ma possono aumentare conflitti successori."
+        },
+        {
+          "id": "one_line",
+          "label": "Mantieni una linea semplice",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "single_heir_focus"
+          ],
+          "educationalFeedback": "Una successione semplice è più gestibile, ma meno resiliente agli imprevisti."
+        }
+      ]
+    },
+    {
+      "id": "family_sibling_rivalry_01",
+      "title": "Fratelli in competizione",
+      "pool": [
+        "family",
+        "succession",
+        "crisis_light"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "sibling_conflict",
+      "tags": [
+        "family",
+        "heir",
+        "conflict",
+        "governance"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "multiple_heirs",
+          "succession_complexity"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_complexity",
+          "add": 6
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Gli eredi iniziano a competere per attenzione, ruolo e quote. Il patrimonio sembra grande finché non deve essere diviso.",
+      "choices": [
+        {
+          "id": "clear_roles",
+          "label": "Definisci ruoli chiari",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_roles_defined",
+            "succession_culture"
+          ],
+          "educationalFeedback": "La governance familiare riduce conflitti prima che diventino crisi patrimoniali."
+        },
+        {
+          "id": "avoid_conflict",
+          "label": "Eviti il conflitto",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "sibling_rivalry",
+            "succession_conflict_risk"
+          ],
+          "educationalFeedback": "Rimandare conflitti familiari può trasformarli in costi di successione."
+        }
+      ]
+    },
+    {
+      "id": "family_will_first_draft_01",
+      "title": "Il primo testamento",
+      "pool": [
+        "family",
+        "legacy",
+        "succession"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "will",
+      "tags": [
+        "succession",
+        "legacy",
+        "planning"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired",
+        "manager"
+      ],
+      "requirements": {
+        "minAge": 50,
+        "hasHeir": true
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 60,
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 65,
+          "add": 8
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per la prima volta scrivere il futuro sembra meno astratto. Il patrimonio può sopravviverti solo se qualcuno sa cosa farne.",
+      "choices": [
+        {
+          "id": "write_will",
+          "label": "Prepari un testamento",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "will_prepared",
+            "succession_planned"
+          ],
+          "educationalFeedback": "Pianificare la successione riduce incertezza e dispersione di valore."
+        },
+        {
+          "id": "delay_will",
+          "label": "Rimandi",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_ignored"
+          ],
+          "educationalFeedback": "Rimandare non elimina il problema: lo trasferisce agli eredi."
+        }
+      ]
+    },
+    {
+      "id": "family_succession_planning_01",
+      "title": "Architettura della successione",
+      "pool": [
+        "family",
+        "legacy",
+        "finance"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "succession_planning",
+      "tags": [
+        "succession",
+        "tax",
+        "liquidity",
+        "governance"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 60,
+        "hasHeir": true,
+        "minPatrimony": 40
+      },
+      "weightBase": 9,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "will_prepared",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "succession_ignored",
+          "add": 7
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Commercialisti, avvocati e familiari siedono allo stesso tavolo. Per una volta la domanda non è come crescere, ma come trasferire senza distruggere.",
+      "choices": [
+        {
+          "id": "structured_plan",
+          "label": "Strutturi il passaggio",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "succession": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "succession_structured",
+            "succession_cost_reduced",
+            "family_governance"
+          ],
+          "educationalFeedback": "Una successione pianificata costa oggi, ma può ridurre perdite e conflitti domani."
+        },
+        {
+          "id": "informal_plan",
+          "label": "Ti affidi alla fiducia familiare",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "informal_succession",
+            "succession_conflict_risk"
+          ],
+          "educationalFeedback": "La fiducia è utile, ma senza regole può diventare ambiguità costosa."
+        }
+      ]
+    },
+    {
+      "id": "family_liquidity_for_heir_01",
+      "title": "Liquidità per l’erede",
+      "pool": [
+        "family",
+        "finance",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "succession_liquidity",
+      "tags": [
+        "liquidity",
+        "succession",
+        "asset_allocation"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 50
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "wealth_concentrated",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "succession_structured",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il patrimonio è grande, ma non tutto è facilmente trasferibile. L’erede potrebbe ereditare valore sulla carta e problemi di cassa nella realtà.",
+      "choices": [
+        {
+          "id": "create_liquidity",
+          "label": "Crei liquidità",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "succession": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_liquidity_ready",
+            "liquidity_buffer"
+          ],
+          "educationalFeedback": "La liquidità successoria evita vendite forzate nel momento peggiore."
+        },
+        {
+          "id": "keep_assets_locked",
+          "label": "Mantieni asset illiquidi",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "illiquid_inheritance",
+            "wealth_concentrated"
+          ],
+          "educationalFeedback": "Gli asset illiquidi possono conservare valore, ma complicano passaggi generazionali e crisi."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_apprenticeship_01",
+      "title": "Apprendistato dell’erede",
+      "pool": [
+        "family",
+        "heir",
+        "skills"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_training",
+      "tags": [
+        "heir",
+        "skills",
+        "management",
+        "succession"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 45
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "spoiled_heir",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’erede può iniziare un apprendistato reale nella tua organizzazione. Non sarà simbolico: dovrà sbagliare dove gli errori costano.",
+      "choices": [
+        {
+          "id": "real_responsibility",
+          "label": "Gli dai responsabilità vere",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_operational_training",
+            "heir_prepared"
+          ],
+          "educationalFeedback": "Le competenze si sviluppano con responsabilità reali, non solo con titoli ereditati."
+        },
+        {
+          "id": "protect_heir",
+          "label": "Lo proteggi dagli errori",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_sheltered",
+            "spoiled_heir"
+          ],
+          "educationalFeedback": "Proteggere troppo l’erede riduce errori immediati, ma aumenta fragilità futura."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_public_role_01",
+      "title": "L’erede diventa pubblico",
+      "pool": [
+        "family",
+        "reputation",
+        "heir"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "public_heir",
+      "tags": [
+        "heir",
+        "reputation",
+        "public_life"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minReputation": 6
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "public_founder",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 8,
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "I media iniziano a interessarsi all’erede. Puoi presentarlo come continuità della famiglia o lasciarlo crescere lontano dai riflettori.",
+      "choices": [
+        {
+          "id": "public_introduction",
+          "label": "Lo presenti pubblicamente",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_heir",
+            "dynastic_brand_visible"
+          ],
+          "flagsRemove": {
+            "reputation": 1
+          },
+          "trajectoryEffects": "Esporre l’erede può aumentare capitale reputazionale, ma lo rende vulnerabile prima che sia pronto."
+        },
+        {
+          "id": "private_growth",
+          "label": "Lo tieni privato",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "heir": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_private_growth"
+          ],
+          "educationalFeedback": "Crescere lontano dal pubblico può preservare autonomia e ridurre rischio reputazionale."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_scandal_01",
+      "title": "L’erede sbaglia in pubblico",
+      "pool": [
+        "family",
+        "heir",
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_scandal",
+      "tags": [
+        "heir",
+        "reputation",
+        "scandal",
+        "crisis"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "flagsAny": [
+          "public_heir",
+          "spoiled_heir",
+          "heir_as_symbol"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "spoiled_heir",
+          "add": 7
+        },
+        {
+          "type": "flag",
+          "flag": "public_heir",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’erede commette un errore pubblico. Per molti non è un individuo: è il riflesso del tuo cognome.",
+      "choices": [
+        {
+          "id": "protect_publicly",
+          "label": "Lo proteggi pubblicamente",
+          "effects": {
+            "patrimony": -5,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_protected_after_scandal",
+            "family_name_exposed"
+          ],
+          "educationalFeedback": "Proteggere il nome può contenere il danno, ma rischia di non generare apprendimento."
+        },
+        {
+          "id": "accountability",
+          "label": "Gli fai assumere responsabilità",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "stable",
+            "patrimony": "down",
+            "heir": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_accountability",
+            "heir_matures"
+          ],
+          "educationalFeedback": "La reputazione dinastica si preserva anche mostrando responsabilità, non solo negando problemi."
+        }
+      ]
+    },
+    {
+      "id": "family_dynasty_council_01",
+      "title": "Consiglio di famiglia",
+      "pool": [
+        "family",
+        "governance",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "governance",
+      "tags": [
+        "family_governance",
+        "succession",
+        "wealth_preservation"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 60
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "multiple_heirs",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "succession_conflict_risk",
+          "add": 6
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il patrimonio non è più una questione privata. Serve un luogo dove famiglia, ruoli e capitale possano essere discussi senza esplodere.",
+      "choices": [
+        {
+          "id": "create_council",
+          "label": "Crei un consiglio di famiglia",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "succession": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_council",
+            "family_governance",
+            "succession_culture"
+          ],
+          "educationalFeedback": "La governance familiare trasforma relazioni emotive in processi più gestibili."
+        },
+        {
+          "id": "keep_control",
+          "label": "Mantieni controllo personale",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "centralized_family_control"
+          ],
+          "educationalFeedback": "Centralizzare è efficiente nel breve, ma rende la successione dipendente da una sola persona."
+        }
+      ]
+    },
+    {
+      "id": "family_power_of_attorney_01",
+      "title": "Deleghe prima del declino",
+      "pool": [
+        "family",
+        "legacy",
+        "decline"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "decline_preparation",
+      "tags": [
+        "legacy",
+        "health",
+        "succession",
+        "risk"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 65,
+        "hasHeir": true
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 80,
+          "add": 8
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La lucidità oggi è ancora tua. Ma se domani non lo fosse? Qualcuno dovrà poter agire senza distruggere il patrimonio.",
+      "choices": [
+        {
+          "id": "prepare_delegations",
+          "label": "Prepari deleghe chiare",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delegations_prepared",
+            "decline_prepared"
+          ],
+          "educationalFeedback": "Preparare deleghe riduce il rischio che una crisi personale diventi crisi patrimoniale."
+        },
+        {
+          "id": "trust_yourself",
+          "label": "Ti fidi della tua lucidità",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "decline_unprepared"
+          ],
+          "educationalFeedback": "Ignorare il declino è una forma di rischio operativo."
+        }
+      ]
+    },
+    {
+      "id": "family_health_succession_alarm_01",
+      "title": "Allarme medico",
+      "pool": [
+        "family",
+        "legacy",
+        "crisis"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "succession_alarm",
+      "tags": [
+        "health",
+        "succession",
+        "mortality"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 60
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "succession_ignored",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un problema medico rende improvvisamente concreta la domanda che hai rimandato: cosa succede alla famiglia se domani non puoi decidere?",
+      "choices": [
+        {
+          "id": "accelerate_succession",
+          "label": "Acceleri il passaggio",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "succession": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_accelerated",
+            "heir_in_charge_test"
+          ],
+          "educationalFeedback": "Una successione testata prima della morte riduce incertezza e shock."
+        },
+        {
+          "id": "return_to_work",
+          "label": "Torni a lavorare come prima",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_ignored",
+            "health_warning_ignored"
+          ],
+          "educationalFeedback": "Continuare può massimizzare il presente, ma aumenta il rischio di un passaggio improvviso e caotico."
+        }
+      ]
+    },
+    {
+      "id": "family_unprepared_heir_test_01",
+      "title": "Test dell’erede",
+      "pool": [
+        "family",
+        "heir",
+        "skills"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_test",
+      "tags": [
+        "heir",
+        "skills",
+        "governance",
+        "risk"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 50
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_sheltered",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "heir_operational_training",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Decidi di lasciare all’erede una decisione reale. Non basta più parlare di futuro: deve scegliere sotto pressione.",
+      "choices": [
+        {
+          "id": "let_heir_decide",
+          "label": "Lasci decidere a lui",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "heir": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_tested"
+          ],
+          "educationalFeedback": "Testare l’erede prima della successione rivela fragilità quando sono ancora correggibili."
+        },
+        {
+          "id": "take_back_control",
+          "label": "Riprendi il controllo",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_not_trusted",
+            "centralized_family_control"
+          ],
+          "educationalFeedback": "Risolvere tutto personalmente può preservare il risultato, ma indebolisce la generazione successiva."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_test_outcome_01",
+      "title": "L’esito del test",
+      "pool": [
+        "family",
+        "heir",
+        "outcome"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_test_outcome",
+      "tags": [
+        "heir",
+        "skills",
+        "succession"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "heir_tested"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_sheltered",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La decisione dell’erede produce conseguenze. Non è solo un episodio: è un’anteprima della prossima generazione.",
+      "choices": [
+        {
+          "id": "accept_mistake",
+          "label": "Accetti l’errore e lo analizzi",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "heir": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_learned_from_error",
+            "heir_matures"
+          ],
+          "educationalFeedback": "Gli errori controllati sono costosi, ma meno costosi degli errori dopo la successione."
+        },
+        {
+          "id": "punish_mistake",
+          "label": "Lo punisci pubblicamente",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_resentment",
+            "family_conflict"
+          ],
+          "educationalFeedback": "Punire protegge autorità immediata, ma può danneggiare fiducia e continuità."
+        }
+      ]
+    },
+    {
+      "id": "family_inheritance_conversation_01",
+      "title": "Conversazione sull’eredità",
+      "pool": [
+        "family",
+        "legacy",
+        "education"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "inheritance_conversation",
+      "tags": [
+        "succession",
+        "education",
+        "financial_literacy"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired",
+        "manager"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 30
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 55,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Parlare di eredità sembra di cattivo gusto, finché non diventa necessario. L’erede conosce davvero il patrimonio che riceverà?",
+      "choices": [
+        {
+          "id": "explain_wealth",
+          "label": "Spieghi struttura, rischi e limiti",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "heir": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_understands_wealth",
+            "financial_literacy_transfer"
+          ],
+          "educationalFeedback": "Un’eredità spiegata è più gestibile di un’eredità semplicemente ricevuta."
+        },
+        {
+          "id": "avoid_topic",
+          "label": "Eviti l’argomento",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_blind_inheritance"
+          ],
+          "educationalFeedback": "Il silenzio protegge il comfort presente, ma aumenta rischio di gestione incompetente."
+        }
+      ]
+    },
+    {
+      "id": "family_dynastic_name_01",
+      "title": "Il cognome pesa",
+      "pool": [
+        "family",
+        "reputation",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "dynastic_name",
+      "tags": [
+        "reputation",
+        "legacy",
+        "family_name"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "minPatrimony": 40
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "public_founder",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "dynasty_respected",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il tuo cognome inizia ad aprire alcune porte. La domanda è se usarlo come scorciatoia o proteggerlo come asset di lungo periodo.",
+      "choices": [
+        {
+          "id": "use_name",
+          "label": "Lo usi per accelerare",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_name_leveraged"
+          ],
+          "flagsRemove": {
+            "reputation": 1
+          },
+          "trajectoryEffects": "Usare il nome accelera accesso e opportunità, ma aumenta esposizione reputazionale."
+        },
+        {
+          "id": "protect_name",
+          "label": "Lo proteggi con prudenza",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_name_protected",
+            "dynasty_respected"
+          ],
+          "educationalFeedback": "Un cognome rispettato può diventare capitale sociale trasferibile."
+        }
+      ]
+    },
+    {
+      "id": "family_secret_debt_01",
+      "title": "Debito nascosto in famiglia",
+      "pool": [
+        "family",
+        "debt",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "hidden_liability",
+      "tags": [
+        "debt",
+        "family",
+        "succession",
+        "risk"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "overleveraged",
+          "family_guarantee",
+          "debt_backed_growth",
+          "illiquid_inheritance"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_guarantee",
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "succession_ignored",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una vecchia garanzia familiare riemerge. Non compare nelle foto di famiglia, ma compare nei documenti.",
+      "choices": [
+        {
+          "id": "settle_quietly",
+          "label": "Chiudi la questione in silenzio",
+          "effects": {
+            "patrimony": -10,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hidden_debt_settled"
+          ],
+          "educationalFeedback": "Le passività nascoste riducono valore trasferibile più di quanto sembri."
+        },
+        {
+          "id": "disclose_and_restructure",
+          "label": "Rendi tutto trasparente",
+          "effects": {
+            "patrimony": -6,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_liabilities_disclosed",
+            "succession_cleaned"
+          ],
+          "educationalFeedback": "La trasparenza può costare reputazione, ma riduce rischi successori futuri."
+        }
+      ]
+    },
+    {
+      "id": "family_legacy_project_01",
+      "title": "Progetto di legacy",
+      "pool": [
+        "family",
+        "legacy",
+        "reputation"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "legacy_project",
+      "tags": [
+        "legacy",
+        "reputation",
+        "patrimony",
+        "meaning"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 60,
+        "minPatrimony": 60
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "ethical_builder",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "dynasty_respected",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi usare parte del patrimonio per lasciare un segno: fondazione, scuola, fondo, archivio, progetto pubblico. Non genera rendimento immediato.",
+      "choices": [
+        {
+          "id": "fund_legacy",
+          "label": "Finanzi il progetto",
+          "effects": {
+            "patrimony": -10,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "legacy_project",
+            "dynasty_respected"
+          ],
+          "flagsRemove": {
+            "ethical": 1,
+            "reputation": 1
+          },
+          "trajectoryEffects": "Convertire capitale economico in capitale reputazionale può rafforzare la dinastia nel lungo periodo."
+        },
+        {
+          "id": "preserve_capital",
+          "label": "Conservi il capitale",
+          "effects": {
+            "patrimony": 6,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "capital_over_legacy"
+          ],
+          "educationalFeedback": "Preservare capitale aumenta sicurezza, ma può ridurre significato e reputazione dinastica."
+        }
+      ]
+    },
+    {
+      "id": "family_succession_rehearsal_01",
+      "title": "Prova generale",
+      "pool": [
+        "family",
+        "succession",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "succession_rehearsal",
+      "tags": [
+        "succession",
+        "heir",
+        "governance"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 60,
+        "flagsAny": [
+          "heir_prepared",
+          "succession_planned",
+          "family_governance"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_structured",
+          "add": 6
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per sei mesi l’erede gestirà una parte reale del patrimonio. Tu potrai intervenire, ma non subito.",
+      "choices": [
+        {
+          "id": "run_rehearsal",
+          "label": "Fai la prova",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "heir": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_rehearsed",
+            "heir_tested"
+          ],
+          "educationalFeedback": "Una prova generale riduce il rischio di scoprire i problemi solo dopo la successione."
+        },
+        {
+          "id": "skip_rehearsal",
+          "label": "Eviti instabilità",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_not_rehearsed"
+          ],
+          "educationalFeedback": "Evitare il test protegge il presente, ma lascia ignoto il comportamento dell’erede."
+        }
+      ]
+    },
+    {
+      "id": "family_chaotic_succession_warning_01",
+      "title": "Segnali di successione caotica",
+      "pool": [
+        "family",
+        "succession",
+        "crisis_light"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "succession_warning",
+      "tags": [
+        "succession",
+        "conflict",
+        "risk"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 65,
+        "hasHeir": true,
+        "flagsAny": [
+          "succession_ignored",
+          "informal_succession",
+          "multiple_heirs",
+          "sibling_rivalry"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_ignored",
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "multiple_heirs",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Avvocati, eredi e collaboratori iniziano a muoversi come se il dopo fosse già iniziato. Nessuno lo dice apertamente, ma tutti fanno calcoli.",
+      "choices": [
+        {
+          "id": "call_family_meeting",
+          "label": "Convoca tutti",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_meeting_called",
+            "succession_conflict_reduced"
+          ],
+          "educationalFeedback": "Portare il conflitto alla luce può essere faticoso, ma riduce comportamenti opportunistici."
+        },
+        {
+          "id": "pretend_control",
+          "label": "Fingi controllo assoluto",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 0,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "succession_conflict_risk",
+            "centralized_family_control"
+          ],
+          "educationalFeedback": "Negare tensioni successorie può farle esplodere quando il controllo scompare."
+        }
+      ]
+    },
+    {
+      "id": "family_premature_death_with_young_heir_01",
+      "title": "Erede troppo giovane",
+      "pool": [
+        "family",
+        "succession",
+        "crisis"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "young_heir_risk",
+      "tags": [
+        "heir",
+        "succession",
+        "risk",
+        "guardianship"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "flagsAny": [
+          "late_heir",
+          "heir_born"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "late_heir",
+          "add": 8
+        },
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 60,
+          "add": 5
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un evento improvviso rende chiaro che l’erede potrebbe non essere pronto. Se uscissi oggi dalla simulazione, chi proteggerebbe davvero la dinastia?",
+      "choices": [
+        {
+          "id": "appoint_guardian",
+          "label": "Nomini un tutore patrimoniale",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "succession": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "guardian_appointed",
+            "young_heir_protected"
+          ],
+          "educationalFeedback": "Un tutore o fiduciario riduce rischio quando l’erede non ha ancora età o competenza sufficienti."
+        },
+        {
+          "id": "trust_family",
+          "label": "Ti affidi alla famiglia allargata",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "young_heir_unprotected",
+            "succession_conflict_risk"
+          ],
+          "educationalFeedback": "Affidarsi solo alla buona volontà può essere fragile quando il patrimonio è grande."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_named_successor_01",
+      "title": "Nomina del successore",
+      "pool": [
+        "family",
+        "succession",
+        "reputation"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "successor_named",
+      "tags": [
+        "heir",
+        "succession",
+        "reputation",
+        "governance"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 60,
+        "flagsAny": [
+          "heir_prepared",
+          "succession_planned",
+          "family_governance"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "heir_resentment",
+          "add": -4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il mercato, la famiglia e il team vogliono sapere chi verrà dopo di te. Il silenzio protegge flessibilità, ma alimenta incertezza.",
+      "choices": [
+        {
+          "id": "name_successor",
+          "label": "Nomini l’erede",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "successor_named",
+            "succession_public"
+          ],
+          "educationalFeedback": "Una successione dichiarata riduce incertezza esterna e aumenta fiducia degli stakeholder."
+        },
+        {
+          "id": "keep_unclear",
+          "label": "Mantieni ambiguità",
+          "effects": {
+            "patrimony": 3,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "successor_unclear",
+            "succession_conflict_risk"
+          ],
+          "educationalFeedback": "L’ambiguità può preservare potere personale, ma trasferisce rischio alla dinastia."
+        }
+      ]
+    },
+    {
+      "id": "family_transfer_while_alive_01",
+      "title": "Trasferire prima di morire",
+      "pool": [
+        "family",
+        "finance",
+        "succession"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "early_transfer",
+      "tags": [
+        "succession",
+        "tax",
+        "control",
+        "patrimony"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 60,
+        "minAge": 60
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_governance",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi trasferire una parte del patrimonio mentre sei ancora vivo. Riduce il controllo personale, ma rende il passaggio meno traumatico.",
+      "choices": [
+        {
+          "id": "early_transfer",
+          "label": "Trasferisci gradualmente",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "succession": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "gradual_transfer",
+            "succession_cost_reduced"
+          ],
+          "educationalFeedback": "Trasferire gradualmente può ridurre shock successori, ma richiede fiducia e perdita di controllo."
+        },
+        {
+          "id": "hold_everything",
+          "label": "Tieni tutto fino alla fine",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "control_until_death",
+            "succession_cost_risk"
+          ],
+          "educationalFeedback": "Mantenere tutto massimizza controllo, ma può aumentare costi e conflitti alla successione."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_spouse_01",
+      "title": "Il partner dell’erede",
+      "pool": [
+        "family",
+        "heir",
+        "reputation"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_partner",
+      "tags": [
+        "family",
+        "heir",
+        "marriage",
+        "succession"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 45
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_resentment",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_governance",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’erede porta nella famiglia una persona che potrebbe diventare parte della dinastia. Non stai scegliendo tu, ma il patrimonio sentirà comunque le conseguenze.",
+      "choices": [
+        {
+          "id": "welcome_partner",
+          "label": "Accogli e chiarisci regole",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_partner_integrated",
+            "family_rules_clear"
+          ],
+          "educationalFeedback": "Regole chiare proteggono relazioni e patrimonio senza trasformare la famiglia in una guerra preventiva."
+        },
+        {
+          "id": "control_partner",
+          "label": "Provi a controllare la scelta",
+          "effects": {
+            "patrimony": 2,
+            "reputation": -1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_partner_conflict",
+            "heir_resentment"
+          ],
+          "educationalFeedback": "Controllare le relazioni dell’erede può preservare capitale, ma distrugge fiducia."
+        }
+      ]
+    },
+    {
+      "id": "family_dynasty_charter_01",
+      "title": "Carta della dinastia",
+      "pool": [
+        "family",
+        "governance",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "dynasty_charter",
+      "tags": [
+        "governance",
+        "values",
+        "succession",
+        "legacy"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 70,
+        "flagsAny": [
+          "family_governance",
+          "family_council",
+          "dynasty_respected"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_governance",
+          "add": 6
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La famiglia può scrivere principi comuni: come investire, cosa non fare, come trattare eredi, partner e patrimonio. Sembra astratto, finché non arriva la crisi.",
+      "choices": [
+        {
+          "id": "write_charter",
+          "label": "Scrivi la carta",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "succession": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "dynasty_charter",
+            "succession_culture",
+            "dynasty_respected"
+          ],
+          "flagsRemove": {
+            "ethical": 1
+          },
+          "trajectoryEffects": "Una cultura dinastica esplicita riduce decisioni impulsive tra generazioni."
+        },
+        {
+          "id": "avoid_formal_values",
+          "label": "Eviti formalismi",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 0,
+            "mentalHealth": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "values_unwritten"
+          ],
+          "educationalFeedback": "Valori non scritti possono funzionare finché tutti li interpretano allo stesso modo."
+        }
+      ]
+    },
+    {
+      "id": "family_heir_takes_over_01",
+      "title": "L’erede prende il controllo",
+      "pool": [
+        "family",
+        "succession",
+        "transition"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "heir_takeover",
+      "tags": [
+        "heir",
+        "succession",
+        "transition"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 65,
+        "flagsAny": [
+          "heir_prepared",
+          "successor_named",
+          "succession_rehearsed"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "shadow_control",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Arriva il momento in cui l’erede può prendere il controllo operativo. Tu puoi restare come ombra o farti davvero da parte.",
+      "choices": [
+        {
+          "id": "step_back",
+          "label": "Ti fai da parte",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 1,
+            "mentalHealth": 2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_in_control",
+            "smooth_transition"
+          ],
+          "educationalFeedback": "Una transizione reale richiede perdita di controllo, ma aumenta autonomia della generazione successiva."
+        },
+        {
+          "id": "shadow_control",
+          "label": "Resti nell’ombra",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "shadow_control",
+            "heir_not_autonomous"
+          ],
+          "educationalFeedback": "Il controllo informale mantiene efficienza, ma impedisce all’erede di diventare davvero responsabile."
+        }
+      ]
+    },
+    {
+      "id": "family_succession_ceremony_01",
+      "title": "Cerimonia di passaggio",
+      "pool": [
+        "family",
+        "reputation",
+        "succession"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "ceremony",
+      "tags": [
+        "succession",
+        "reputation",
+        "legacy"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "flagsAny": [
+          "successor_named",
+          "smooth_transition",
+          "succession_structured"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 5
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi trasformare il passaggio in un evento pubblico. Non cambia i documenti, ma cambia il modo in cui il mondo percepisce la continuità.",
+      "choices": [
+        {
+          "id": "public_ceremony",
+          "label": "Organizzi la cerimonia",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_succession",
+            "dynasty_continuity_visible"
+          ],
+          "educationalFeedback": "Il capitale reputazionale può stabilizzare una transizione se sostenuto da sostanza reale."
+        },
+        {
+          "id": "private_transition",
+          "label": "Transizione privata",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "private_succession"
+          ],
+          "educationalFeedback": "La discrezione riduce costi e esposizione, ma non costruisce reputazione pubblica."
+        }
+      ]
+    },
+    {
+      "id": "family_succession_aftermath_01",
+      "title": "Dopo il passaggio",
+      "pool": [
+        "family",
+        "succession",
+        "outcome"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "aftermath",
+      "tags": [
+        "succession",
+        "legacy",
+        "outcome"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAny": [
+          "heir_in_control",
+          "smooth_transition",
+          "public_succession"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "shadow_control",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Dopo anni passati a costruire, osservi il sistema funzionare senza di te. È una vittoria strana: il segno che sei diventato sostituibile.",
+      "choices": [
+        {
+          "id": "accept_legacy",
+          "label": "Accetti di essere sostituibile",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 2,
+            "mentalHealth": 2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up2",
+            "succession": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "legacy_accepted",
+            "dynasty_respected"
+          ],
+          "educationalFeedback": "Una dinastia funziona quando il sistema sopravvive al suo fondatore."
+        },
+        {
+          "id": "return_control",
+          "label": "Provi a rientrare",
+          "effects": {
+            "patrimony": 4,
+            "reputation": -1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "founder_returns",
+            "heir_confidence_damaged"
+          ],
+          "educationalFeedback": "Riprendere controllo può salvare un risultato immediato, ma danneggia la legittimità dell’erede."
+        }
+      ]
+    },
+    {
+      "id": "family_gameover_warning_no_heir_01",
+      "title": "Nessuno dopo di te",
+      "pool": [
+        "family",
+        "heir",
+        "warning"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "no_heir_warning",
+      "tags": [
+        "heir",
+        "mortality",
+        "game_over_risk"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": false,
+        "minAge": 45
+      },
+      "weightBase": 9,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 65,
+          "add": 10
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Per la prima volta il pensiero è netto: se uscissi dalla simulazione ora, il cognome finirebbe con te.",
+      "choices": [
+        {
+          "id": "search_heir_path",
+          "label": "Cerchi una soluzione familiare",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_search_active"
+          ],
+          "educationalFeedback": "Quando manca un erede, il rischio dinastico diventa prioritario rispetto all’efficienza personale."
+        },
+        {
+          "id": "accept_extinction_risk",
+          "label": "Accetti il rischio",
+          "effects": {
+            "patrimony": 5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "extinction_risk_accepted"
+          ],
+          "educationalFeedback": "Massimizzare la vita individuale può lasciare la dinastia senza continuità."
+        }
+      ]
+    },
+    {
+      "id": "family_adoption_successor_01",
+      "title": "Un successore non biologico",
+      "pool": [
+        "family",
+        "heir",
+        "bridge"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "non_biological_heir",
+      "tags": [
+        "heir",
+        "succession",
+        "legacy"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "hasHeir": false,
+        "minAge": 45,
+        "minReputation": 5
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "heir_search_active",
+          "add": 8
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Non ogni eredità passa per il sangue. Puoi scegliere una persona da preparare come successore, ma la società potrebbe non considerarla “vera dinastia”.",
+      "choices": [
+        {
+          "id": "adopt_successor",
+          "label": "Lo prepari come erede",
+          "effects": {
+            "patrimony": -8,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 3
+          },
+          "preview": {
+            "heir": "up",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "reputation": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "has_heir",
+            "chosen_successor",
+            "non_biological_heir"
+          ],
+          "educationalFeedback": "La continuità può essere costruita anche fuori dalla biologia, ma richiede legittimazione."
+        },
+        {
+          "id": "keep_bloodline_only",
+          "label": "Mantieni la linea biologica come vincolo",
+          "effects": {
+            "patrimony": 3,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "bloodline_rigidity"
+          ],
+          "educationalFeedback": "Vincoli identitari rigidi possono proteggere reputazione tradizionale, ma aumentano rischio di estinzione."
+        }
+      ]
+    },
+    {
+      "id": "family_orphaned_heir_support_01",
+      "title": "Erede senza guida",
+      "pool": [
+        "family",
+        "heir",
+        "crisis"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "orphaned_heir_support",
+      "tags": [
+        "heir",
+        "succession",
+        "support"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 60
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "late_heir",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "heir_blind_inheritance",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Capisci che l’erede potrebbe ricevere molto quando tu non sarai più in grado di spiegare nulla. Serve una rete, non solo un testamento.",
+      "choices": [
+        {
+          "id": "build_support_network",
+          "label": "Costruisci una rete di supporto",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_support_network",
+            "guardian_appointed"
+          ],
+          "educationalFeedback": "Una rete di supporto riduce il rischio che l’erede affronti patrimonio e potere da solo."
+        },
+        {
+          "id": "leave_documents",
+          "label": "Lasci solo documenti",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "paper_succession_only"
+          ],
+          "educationalFeedback": "I documenti sono necessari, ma non sempre sufficienti a trasferire competenza."
+        }
+      ]
+    },
+    {
+      "id": "family_successor_confidence_01",
+      "title": "Fiducia del successore",
+      "pool": [
+        "family",
+        "heir",
+        "mental_health"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "successor_confidence",
+      "tags": [
+        "heir",
+        "mental_health",
+        "succession"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired",
+        "manager"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "flagsAny": [
+          "heir_prepared",
+          "heir_operational_training",
+          "heir_tested"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_pressure",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "L’erede ha competenze, ma non fiducia. Crescere all’ombra di un cognome potente può rendere ogni decisione una prova pubblica.",
+      "choices": [
+        {
+          "id": "mentor_without_crushing",
+          "label": "Lo affianchi senza schiacciarlo",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "heir": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_confidence_built",
+            "heir_prepared"
+          ],
+          "educationalFeedback": "La fiducia decisionale è capitale umano: non si eredita, si costruisce."
+        },
+        {
+          "id": "demand_results",
+          "label": "Pretendi risultati subito",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_pressure",
+            "heir_anxiety"
+          ],
+          "educationalFeedback": "La pressione può accelerare performance apparente, ma riduce autonomia e resilienza."
+        }
+      ]
+    },
+    {
+      "id": "family_final_letters_01",
+      "title": "Lettere per dopo",
+      "pool": [
+        "family",
+        "legacy",
+        "emotional"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "final_letters",
+      "tags": [
+        "legacy",
+        "heir",
+        "mental_health"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 65
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "age",
+          "operator": ">=",
+          "value": 80,
+          "add": 6
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi lasciare all’erede non solo istruzioni, ma anche ragioni: errori, paure, compromessi, cose che i numeri non raccontano.",
+      "choices": [
+        {
+          "id": "write_letters",
+          "label": "Scrivi le lettere",
+          "effects": {
+            "patrimony": 0,
+            "reputation": 1,
+            "mentalHealth": 2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "heir": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "final_letters",
+            "emotional_succession"
+          ],
+          "educationalFeedback": "Non tutto il patrimonio è finanziario: memoria e contesto riducono errori della generazione successiva."
+        },
+        {
+          "id": "stay_practical",
+          "label": "Lasci solo istruzioni operative",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "operational_succession_only"
+          ],
+          "educationalFeedback": "Le istruzioni operative aiutano, ma senza contesto possono essere interpretate male."
+        }
+      ]
+    },
+    {
+      "id": "family_dynasty_continuity_01",
+      "title": "Continuità dinastica",
+      "pool": [
+        "family",
+        "victory",
+        "legacy"
+      ],
+      "storyline": "family_heir_succession",
+      "beat": "continuity",
+      "tags": [
+        "succession",
+        "victory",
+        "legacy",
+        "dynasty"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 80,
+        "minReputation": 7,
+        "flagsAny": [
+          "succession_structured",
+          "family_governance",
+          "heir_prepared",
+          "dynasty_respected"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_governance",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per la prima volta la famiglia sembra più forte della persona che la guida. Il patrimonio, il nome e l’erede iniziano a funzionare come un sistema.",
+      "choices": [
+        {
+          "id": "institutionalize",
+          "label": "Istituzionalizzi la dinastia",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "succession": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "dynasty_institutionalized",
+            "victory_path_ready"
+          ],
+          "educationalFeedback": "Il massimo potere dinastico nasce quando capitale, reputazione e successione diventano sistemi, non decisioni individuali."
+        },
+        {
+          "id": "keep_personal_empire",
+          "label": "Resta il tuo impero personale",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "personal_empire",
+            "key_person_risk"
+          ],
+          "educationalFeedback": "Un impero personale può essere enorme, ma resta fragile se dipende da una sola persona."
+        }
+      ]
+    }
+  ]
+}

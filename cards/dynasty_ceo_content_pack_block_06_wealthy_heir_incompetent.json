@@ -1,0 +1,4318 @@
+{
+  "contentPackId": "dynasty_ceo_block_06_wealthy_heir_incompetent",
+  "schemaVersion": "1.0.0",
+  "language": "it",
+  "title": "Blocco 6 — Erede Ricco ma Incompetente",
+  "description": "Storyline modulare su patrimonio ereditato, privilegio, skills basse, consulenti aggressivi, illiquidità, decadenza e trasformazione in steward del capitale familiare.",
+  "designNotes": [
+    "Questo blocco non è una modalità selezionabile: emerge quando un erede parte con patrimonio alto e skills basse.",
+    "La storyline deve insegnare che capitale ereditato, reputazione e accesso sociale non sostituiscono competenza, disciplina e governance.",
+    "Le carte usano requisiti larghi e pesi morbidi per evitare combinazioni rigide.",
+    "Molte carte possono contaminarsi con blocchi Debito, Reputazione, Founder e Successione."
+  ],
+  "taxonomies": {
+    "storyline": "wealthy_heir_incompetent",
+    "trajectoryScores": [
+      "founder",
+      "corporate",
+      "leverage",
+      "reputation",
+      "ethical",
+      "heir"
+    ],
+    "educationalConcepts": {
+      "inherited_wealth": "Il patrimonio ereditato fornisce vantaggi, ma non competenze automatiche.",
+      "financial_literacy": "Capire strumenti, rischi e flussi è essenziale per non dipendere dagli altri.",
+      "illiquidity": "Un patrimonio alto può essere difficile da usare se è bloccato in asset illiquidi.",
+      "wealth_structure": "La composizione del patrimonio conta quanto il suo valore totale.",
+      "lifestyle_inflation": "L’aumento del tenore di vita può consumare capitale senza creare valore.",
+      "cashflow": "La sostenibilità dipende dai flussi ricorrenti, non solo dal valore degli asset.",
+      "advisor_risk": "Delegare a consulenti senza capire crea rischio di dipendenza e conflitto d’interessi.",
+      "governance": "Regole, ruoli e controlli aiutano il patrimonio a sopravvivere al singolo individuo.",
+      "human_capital": "La competenza personale è una componente del capitale familiare.",
+      "stewardship": "Gestire un patrimonio come custode significa proteggerlo e migliorarlo per la generazione successiva.",
+      "status_consumption": "Lo status può sembrare investimento sociale, ma spesso è consumo ricorrente.",
+      "liquidity": "Liquidità e riserve proteggono da shock e vendite forzate.",
+      "concentration_risk": "Concentrare il patrimonio aumenta potenziale e rischio di rovina.",
+      "diversification": "Diversificare riduce vulnerabilità e dipendenza da un solo asset.",
+      "family_capital": "Il capitale familiare include denaro, reputazione, relazioni e simboli identitari.",
+      "family_governance": "Una famiglia patrimoniale ha bisogno di regole per evitare conflitti distruttivi.",
+      "succession_conflict": "Senza governance, la successione può trasformare ricchezza in conflitto.",
+      "reputation_as_asset": "Il cognome può generare opportunità, ma anche aspettative e scrutinio.",
+      "inheritance": "L’eredità trasferisce risorse, vincoli e narrazioni.",
+      "privilege_trap": "Il privilegio può ridurre urgenza e ostacolare lo sviluppo di competenze.",
+      "failure_learning": "Un errore diventa utile solo se viene elaborato e incorporato in nuove regole.",
+      "tax_planning": "Costi e tasse non pianificati possono ridurre capitale disponibile.",
+      "social_capital": "Relazioni e network possono generare accesso, ma hanno costi e aspettative.",
+      "legal_risk": "Conflitti privati e societari possono diventare costi economici e reputazionali.",
+      "validation": "Il capitale non sostituisce la validazione reale di un prodotto o mercato.",
+      "privilege": "Il vantaggio iniziale va riconosciuto e gestito, non semplicemente consumato.",
+      "wealth_preservation": "Preservare capitale richiede disciplina, liquidità, diversificazione e governance.",
+      "risk_management": "Gestire rischio significa scegliere quanto potenziale sacrificare per aumentare sopravvivenza.",
+      "debt": "Il debito garantito dal patrimonio accelera ma aumenta fragilità.",
+      "collateral": "Usare il cognome o asset familiari come garanzia trasferisce rischio alla dinastia.",
+      "institutional_reputation": "Un nome può diventare istituzione solo se sostenuto da coerenza e struttura.",
+      "philanthropy": "La filantropia può essere impatto reale o strumento reputazionale.",
+      "succession_planning": "Preparare la generazione successiva riduce perdita di valore nel passaggio.",
+      "capital_allocation": "Allocare capitale significa scegliere dove rischiare, proteggere e crescere."
+    }
+  },
+  "cards": [
+    {
+      "id": "heir_inheritance_shock_01",
+      "title": "Il capitale arriva prima delle competenze",
+      "pool": [
+        "heir",
+        "legacy",
+        "wealth"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "entry",
+      "tags": [
+        "inheritance",
+        "privilege",
+        "skills"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "maxSkills": 2
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_recent",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": ">=",
+          "value": 80,
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ti ritrovi con un patrimonio che non hai costruito. Tutti ti trattano come adulto, ma nessuno ti ha spiegato davvero cosa possiedi.",
+      "choices": [
+        {
+          "id": "act_like_owner",
+          "label": "Ti comporti subito da proprietario",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "wealthy_heir_identity",
+            "unearned_confidence"
+          ],
+          "trajectoryEffects": {
+            "heir": 3
+          },
+          "educationalFeedback": "Il controllo formale di un patrimonio non equivale alla capacità di gestirlo."
+        },
+        {
+          "id": "ask_for_map",
+          "label": "Chiedi una mappa completa del patrimonio",
+          "effects": {
+            "skills": 1,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "asset_map_requested",
+            "humble_heir"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "Capire cosa possiedi è il primo passo per non distruggerlo."
+        }
+      ],
+      "educationalConcepts": [
+        "inherited_wealth",
+        "financial_literacy"
+      ]
+    },
+    {
+      "id": "heir_asset_map_01",
+      "title": "La mappa del patrimonio",
+      "pool": [
+        "heir",
+        "wealth_management"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "orientation",
+      "tags": [
+        "assets",
+        "liquidity",
+        "illiquidity"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "requiredFlagsAny": [
+          "asset_map_requested",
+          "wealthy_heir_identity"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "asset_map_requested",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": "<=",
+          "value": 2,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Scopri che la famiglia è ricca, ma non tutta la ricchezza è disponibile: immobili, quote, società, debiti, vincoli.",
+      "choices": [
+        {
+          "id": "study_structure",
+          "label": "Studi la struttura prima di muoverti",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "understands_asset_structure"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "La ricchezza illiquida può sembrare sicurezza, ma non paga spese urgenti."
+        },
+        {
+          "id": "focus_number",
+          "label": "Guardiamo solo il totale",
+          "effects": {
+            "reputation": 1,
+            "skills": -1,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "down",
+            "mentalHealth": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "headline_wealth_focus"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Guardare solo il patrimonio totale nasconde liquidità, debiti e rischi."
+        }
+      ],
+      "educationalConcepts": [
+        "illiquidity",
+        "wealth_structure"
+      ]
+    },
+    {
+      "id": "heir_living_off_capital_01",
+      "title": "Vivere di rendita",
+      "pool": [
+        "heir",
+        "lifestyle"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "comfort",
+      "tags": [
+        "lifestyle",
+        "privilege",
+        "cashflow"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "maxSkills": 4
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "wealthy_heir_identity",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "headline_wealth_focus",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il patrimonio produce abbastanza da non farti sentire urgenza. Per la prima volta puoi scegliere di non fare nulla.",
+      "choices": [
+        {
+          "id": "enjoy_rent",
+          "label": "Ti godi la rendita",
+          "effects": {
+            "mentalHealth": 2,
+            "patrimony": -6,
+            "skills": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "patrimony": "down",
+            "skills": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "passive_heir",
+            "lifestyle_inflation"
+          ],
+          "trajectoryEffects": {
+            "heir": 3
+          },
+          "educationalFeedback": "Vivere di patrimonio senza disciplina può trasformare il capitale in consumo."
+        },
+        {
+          "id": "set_allowance",
+          "label": "Ti imponi un budget personale",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": -1,
+            "patrimony": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "personal_budget",
+            "stewardship_mindset"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "Un budget non limita la ricchezza: protegge la libertà futura."
+        }
+      ],
+      "educationalConcepts": [
+        "lifestyle_inflation",
+        "cashflow"
+      ]
+    },
+    {
+      "id": "heir_elite_education_01",
+      "title": "Educazione d’élite tardiva",
+      "pool": [
+        "heir",
+        "education"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "formation",
+      "tags": [
+        "education",
+        "class",
+        "skills"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "maxSkills": 4
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "humble_heir",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi entrare in un programma riservato a eredi, manager e giovani proprietari. Costa molto, ma ti mette davanti a persone che parlano la lingua del capitale.",
+      "choices": [
+        {
+          "id": "attend_program",
+          "label": "Frequenta il programma",
+          "effects": {
+            "skills": 3,
+            "reputation": 1,
+            "patrimony": -10,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "elite_wealth_education",
+            "financially_literate"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "corporate": 1
+          },
+          "educationalFeedback": "Il capitale umano è una forma di protezione patrimoniale."
+        },
+        {
+          "id": "skip_school",
+          "label": "Rifiuti: non vuoi tornare studente",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "skills": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "skills": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "education_avoided",
+            "unprepared_successor"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Rimandare la formazione può rendere più costosi gli errori futuri."
+        }
+      ],
+      "educationalConcepts": [
+        "human_capital",
+        "financial_literacy"
+      ]
+    },
+    {
+      "id": "heir_family_advisor_01",
+      "title": "Il consulente storico",
+      "pool": [
+        "heir",
+        "advisors"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "orientation",
+      "tags": [
+        "advisor",
+        "trust",
+        "governance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_recent",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "asset_map_requested",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Il consulente che seguiva la famiglia da anni ti offre continuità. Sa tutto del patrimonio, forse anche troppo.",
+      "choices": [
+        {
+          "id": "keep_advisor",
+          "label": "Lo confermi",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "legacy_advisor_kept"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "La continuità riduce il caos, ma può nascondere dipendenze e costi non discussi."
+        },
+        {
+          "id": "audit_advisor",
+          "label": "Chiedi una verifica indipendente",
+          "effects": {
+            "skills": 1,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "advisor_audited"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La fiducia non esclude il controllo: una verifica può prevenire conflitti d’interesse."
+        }
+      ],
+      "educationalConcepts": [
+        "advisor_risk",
+        "governance"
+      ]
+    },
+    {
+      "id": "heir_expensive_friends_01",
+      "title": "Amici costosi",
+      "pool": [
+        "heir",
+        "lifestyle",
+        "reputation"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "comfort",
+      "tags": [
+        "status_consumption",
+        "social_capital"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "lifestyle_inflation",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Il tuo nuovo giro considera normale spendere molto per essere nel posto giusto. La reputazione cresce, ma il conto si svuota.",
+      "choices": [
+        {
+          "id": "follow_circle",
+          "label": "Segui il ritmo",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 1,
+            "patrimony": -8,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "status_circle",
+            "status_consumption"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "heir": 2
+          },
+          "educationalFeedback": "Lo status può sembrare investimento sociale, ma spesso è consumo mascherato."
+        },
+        {
+          "id": "set_boundaries",
+          "label": "Metti dei limiti",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": -1,
+            "reputation": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "reputation": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "social_boundaries"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Proteggere il capitale può costare appartenenza sociale."
+        }
+      ],
+      "educationalConcepts": [
+        "status_consumption",
+        "social_capital"
+      ]
+    },
+    {
+      "id": "heir_illiquid_rich_01",
+      "title": "Ricco sulla carta",
+      "pool": [
+        "heir",
+        "finance",
+        "crisis_light"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "liquidity",
+      "tags": [
+        "illiquidity",
+        "cashflow",
+        "wealth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 70
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "headline_wealth_focus",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "wealth_concentrated",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "passive_heir",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il patrimonio familiare è alto, ma una spesa urgente rivela un problema: possiedi molto, hai poca liquidità.",
+      "choices": [
+        {
+          "id": "sell_quickly",
+          "label": "Vendi un asset in fretta",
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "forced_asset_sale"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "Vendere in fretta trasforma l’illiquidità in perdita."
+        },
+        {
+          "id": "build_liquidity_plan",
+          "label": "Costruisci un piano di liquidità",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": -1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "liquidity_plan"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La liquidità pianificata costa meno della liquidità cercata in emergenza."
+        }
+      ],
+      "educationalConcepts": [
+        "illiquidity",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "heir_trust_restrictions_01",
+      "title": "Il patrimonio non è tutto tuo",
+      "pool": [
+        "heir",
+        "governance"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "constraints",
+      "tags": [
+        "trust",
+        "governance",
+        "inheritance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 60
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_recent",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_office",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Scopri che parte del patrimonio è vincolata da patti familiari. Puoi usarlo, ma non liberamente.",
+      "choices": [
+        {
+          "id": "respect_rules",
+          "label": "Rispetti i vincoli",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "respects_family_governance"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "I vincoli possono sembrare limiti, ma proteggono il patrimonio da decisioni impulsive."
+        },
+        {
+          "id": "challenge_rules",
+          "label": "Provi a forzarli",
+          "effects": {
+            "patrimony": 2,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "governance_conflict"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Rendere liquido il capitale può danneggiare fiducia e governance familiare."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "inheritance"
+      ]
+    },
+    {
+      "id": "heir_first_investment_choice_01",
+      "title": "La prima decisione d’investimento",
+      "pool": [
+        "heir",
+        "investment"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "first_decisions",
+      "tags": [
+        "risk",
+        "financial_literacy",
+        "advisor"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 40
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "financially_literate",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "unprepared_successor",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Devi decidere dove allocare una parte del capitale. Per la prima volta il rischio non è teorico.",
+      "choices": [
+        {
+          "id": "simple_portfolio",
+          "label": "Scegli strumenti semplici e diversificati",
+          "effects": {
+            "skills": 1,
+            "patrimony": 3,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "up",
+            "risk": "low",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "simple_diversified_portfolio",
+            "diversified"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La semplicità spesso batte la sofisticazione quando le competenze sono ancora basse."
+        },
+        {
+          "id": "complex_deal",
+          "label": "Scegli l’investimento più sofisticato",
+          "effects": {
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "complex_investment_attempt"
+          ],
+          "trajectoryEffects": {
+            "heir": 2,
+            "leverage": 1
+          },
+          "successCheck": {
+            "baseChance": 25,
+            "difficulty": 20,
+            "skillMultiplier": 5,
+            "reputationMultiplier": 2,
+            "socialClassMultiplier": 2
+          },
+          "successEffects": {
+            "patrimony": 12,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -12,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "burned_by_complexity"
+            ]
+          },
+          "educationalFeedback": "Complessità e rendimento promesso non sono la stessa cosa."
+        }
+      ],
+      "educationalConcepts": [
+        "diversification",
+        "financial_literacy"
+      ]
+    },
+    {
+      "id": "heir_aggressive_advisor_01",
+      "title": "Il gestore brillante",
+      "pool": [
+        "heir",
+        "advisors",
+        "investment"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "advisor_risk",
+      "tags": [
+        "advisor",
+        "risk",
+        "complexity"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "maxSkills": 5
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "complex_investment_attempt",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "unprepared_successor",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un gestore patrimoniale ti propone un prodotto esclusivo. Usa parole tecniche, rendimenti passati e accesso limitato.",
+      "choices": [
+        {
+          "id": "sign_private_deal",
+          "label": "Firmi",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "mentalHealth": "up",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "advisor_dependent",
+            "opaque_product"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "successCheck": {
+            "baseChance": 30,
+            "difficulty": 25,
+            "skillMultiplier": 5,
+            "reputationMultiplier": 1,
+            "socialClassMultiplier": 2
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -18,
+            "reputation": -1,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "advisor_loss"
+            ]
+          },
+          "educationalFeedback": "Delegare senza capire può trasformare il consulente nel vero proprietario del rischio."
+        },
+        {
+          "id": "ask_for_plain_terms",
+          "label": "Chiedi spiegazioni semplici",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "demands_plain_terms"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Se un investimento non può essere spiegato chiaramente, il rischio probabilmente non è chiaro neanche a te."
+        }
+      ],
+      "educationalConcepts": [
+        "advisor_risk",
+        "complexity_risk"
+      ]
+    },
+    {
+      "id": "heir_private_tutor_01",
+      "title": "Mentore severo",
+      "pool": [
+        "heir",
+        "education",
+        "governance"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "formation",
+      "tags": [
+        "mentor",
+        "skills",
+        "discipline"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "humble_heir",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "burned_by_complexity",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "advisor_loss",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un vecchio imprenditore di famiglia accetta di farti da mentore, ma non ha intenzione di trattarti come speciale.",
+      "choices": [
+        {
+          "id": "accept_mentor",
+          "label": "Accetti disciplina e umiliazione",
+          "effects": {
+            "skills": 3,
+            "mentalHealth": -2,
+            "reputation": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down2",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "strict_mentor",
+            "earned_competence"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "corporate": 1
+          },
+          "educationalFeedback": "Il capitale più difficile da ereditare è la disciplina."
+        },
+        {
+          "id": "reject_mentor",
+          "label": "Rifiuti: non devi dimostrare nulla",
+          "effects": {
+            "mentalHealth": 2,
+            "skills": -1,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "rejects_discipline",
+            "entitlement_risk"
+          ],
+          "trajectoryEffects": {
+            "heir": 3
+          },
+          "educationalFeedback": "Evitare feedback duri protegge l’ego, ma può lasciare intatta l’incompetenza."
+        }
+      ],
+      "educationalConcepts": [
+        "human_capital",
+        "stewardship"
+      ]
+    },
+    {
+      "id": "heir_family_board_01",
+      "title": "Il consiglio di famiglia",
+      "pool": [
+        "heir",
+        "governance",
+        "family"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "governance",
+      "tags": [
+        "family_governance",
+        "succession",
+        "conflict"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 70
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "governance_conflict",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "succession_recent",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "family_office",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La famiglia propone un consiglio per decidere investimenti, distribuzioni e regole. Perderesti libertà, ma guadagneresti struttura.",
+      "choices": [
+        {
+          "id": "create_family_board",
+          "label": "Accetti il consiglio",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_board",
+            "governance_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "La governance riduce arbitrio individuale e aumenta continuità."
+        },
+        {
+          "id": "keep_control",
+          "label": "Mantieni controllo personale",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "centralized_heir_control"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Il controllo totale accelera decisioni e concentra errori."
+        }
+      ],
+      "educationalConcepts": [
+        "family_governance",
+        "stewardship"
+      ]
+    },
+    {
+      "id": "heir_lifestyle_inflation_01",
+      "title": "La casa giusta",
+      "pool": [
+        "heir",
+        "lifestyle"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "comfort",
+      "tags": [
+        "lifestyle_inflation",
+        "status_consumption"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "status_circle",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "passive_heir",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Comprare una casa simbolica ti metterebbe finalmente allo stesso livello degli altri. È un asset, certo. Ma soprattutto è un messaggio.",
+      "choices": [
+        {
+          "id": "buy_status_home",
+          "label": "Comprala",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 1,
+            "patrimony": -10,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "status_home",
+            "lifestyle_inflation"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "heir": 2
+          },
+          "educationalFeedback": "Non ogni acquisto grande è investimento: a volte è consumo di status travestito da asset."
+        },
+        {
+          "id": "avoid_status_purchase",
+          "label": "Rimani liquido",
+          "effects": {
+            "patrimony": 3,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "status_purchase_avoided",
+            "liquidity_plan"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Rinunciare allo status può aumentare opzioni future."
+        }
+      ],
+      "educationalConcepts": [
+        "lifestyle_inflation",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "heir_concentrated_company_01",
+      "title": "Tutto nell’azienda di famiglia",
+      "pool": [
+        "heir",
+        "wealth_management",
+        "risk"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "concentration",
+      "tags": [
+        "concentration",
+        "family_business",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "ceo",
+        "founder"
+      ],
+      "requirements": {
+        "minPatrimony": 70
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "wealth_concentrated",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "headline_wealth_focus",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "family_business_inherited",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Gran parte del patrimonio dipende da una sola azienda. Finché va bene sembri invincibile. Se cade, cade tutto.",
+      "choices": [
+        {
+          "id": "diversify_family_wealth",
+          "label": "Vendi una quota e diversifichi",
+          "effects": {
+            "patrimony": -4,
+            "reputation": -1,
+            "skills": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "diversified",
+            "reduced_concentration"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Diversificare può sembrare rinunciare a potenziale, ma protegge la sopravvivenza."
+        },
+        {
+          "id": "double_down_family_business",
+          "label": "Raddoppi sull’azienda",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "wealth_concentrated",
+            "family_business_bet"
+          ],
+          "trajectoryEffects": {
+            "heir": 2,
+            "founder": 1
+          },
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 20,
+            "skillMultiplier": 5,
+            "reputationMultiplier": 2,
+            "socialClassMultiplier": 2
+          },
+          "successEffects": {
+            "patrimony": 18,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -22,
+            "mentalHealth": -2,
+            "reputation": -2,
+            "flagsAdd": [
+              "concentration_loss"
+            ]
+          },
+          "educationalFeedback": "La concentrazione può creare dinastie, ma anche distruggerle."
+        }
+      ],
+      "educationalConcepts": [
+        "concentration_risk",
+        "diversification"
+      ]
+    },
+    {
+      "id": "heir_status_maintenance_01",
+      "title": "Mantenere il tenore di famiglia",
+      "pool": [
+        "heir",
+        "lifestyle",
+        "family"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "comfort",
+      "tags": [
+        "family_expectations",
+        "lifestyle",
+        "cashflow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_pressure",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "lifestyle_inflation",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "status_home",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "La famiglia si aspetta vacanze, scuole, eventi, donazioni e abitudini da classe alta. Nessuno le chiama spese: le chiamano tradizione.",
+      "choices": [
+        {
+          "id": "maintain_lifestyle",
+          "label": "Mantieni tutto",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -8,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "expensive_traditions"
+          ],
+          "trajectoryEffects": {
+            "heir": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Le spese ricorrenti di status possono diventare obblighi invisibili."
+        },
+        {
+          "id": "cut_traditions",
+          "label": "Tagli le tradizioni costose",
+          "effects": {
+            "patrimony": 4,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "traditions_cut"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ridurre costi fissi protegge capitale, ma può ferire identità e reputazione."
+        }
+      ],
+      "educationalConcepts": [
+        "cashflow",
+        "status_consumption"
+      ]
+    },
+    {
+      "id": "heir_sell_sentimental_asset_01",
+      "title": "L’asset sentimentale",
+      "pool": [
+        "heir",
+        "family",
+        "liquidity"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "liquidity",
+      "tags": [
+        "illiquidity",
+        "family",
+        "sentiment"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 40,
+        "requiredFlagsAny": [
+          "liquidity_plan",
+          "forced_asset_sale",
+          "cashflow_pressure",
+          "headline_wealth_focus"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "forced_asset_sale",
+          "add": 5
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 50,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 7,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Una proprietà storica della famiglia potrebbe essere venduta. Libererebbe capitale, ma per alcuni sarebbe un tradimento.",
+      "choices": [
+        {
+          "id": "sell_asset",
+          "label": "La vendi",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "sentimental_asset_sold"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "La liquidità può salvare una dinastia, ma non ogni asset ha solo valore economico."
+        },
+        {
+          "id": "keep_asset",
+          "label": "La tieni",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -4,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "sentimental_asset_kept"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Mantenere asset illiquidi protegge identità, ma può ridurre flessibilità finanziaria."
+        }
+      ],
+      "educationalConcepts": [
+        "illiquidity",
+        "family_capital"
+      ]
+    },
+    {
+      "id": "heir_dynastic_emergency_liquidity_01",
+      "title": "Riserva dinastica",
+      "pool": [
+        "heir",
+        "finance",
+        "risk_management"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "liquidity",
+      "tags": [
+        "emergency_fund",
+        "liquidity",
+        "governance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "liquidity_plan",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_board",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "emergency_fund",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Puoi destinare parte del patrimonio a una riserva intoccabile per crisi familiari, tasse, cause e transizioni.",
+      "choices": [
+        {
+          "id": "create_reserve",
+          "label": "Crea la riserva",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": 2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "dynastic_reserve",
+            "emergency_fund"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Una riserva riduce rendimento immediato, ma aumenta sopravvivenza intergenerazionale."
+        },
+        {
+          "id": "keep_all_invested",
+          "label": "Tieni tutto investito",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "no_dynastic_reserve"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "leverage": 1
+          },
+          "educationalFeedback": "Restare sempre investiti massimizza rendimento atteso, ma riduce capacità di assorbire shock."
+        }
+      ],
+      "educationalConcepts": [
+        "liquidity",
+        "emergency_fund"
+      ]
+    },
+    {
+      "id": "heir_family_office_seed_01",
+      "title": "Il family office embrionale",
+      "pool": [
+        "heir",
+        "governance",
+        "wealth_management"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "governance",
+      "tags": [
+        "family_office",
+        "governance",
+        "wealth_structure"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "founder",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 80,
+        "minSkills": 4
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_board",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "earned_competence",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "diversified",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il patrimonio è abbastanza grande da richiedere una struttura. Non basta più decidere bene: serve un sistema che decida bene anche senza di te.",
+      "choices": [
+        {
+          "id": "create_family_office",
+          "label": "Crei un family office",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_office",
+            "institutionalized_wealth"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "La ricchezza estrema richiede processi, non solo intuito individuale."
+        },
+        {
+          "id": "stay_personal_control",
+          "label": "Continui a gestire personalmente",
+          "effects": {
+            "mentalHealth": -2,
+            "patrimony": 3,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "key_person_wealth_risk"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Quando tutto dipende da una sola persona, la successione resta fragile."
+        }
+      ],
+      "educationalConcepts": [
+        "family_office",
+        "governance",
+        "key_person_risk"
+      ]
+    },
+    {
+      "id": "heir_public_expectation_01",
+      "title": "L’erede sul palco",
+      "pool": [
+        "heir",
+        "reputation",
+        "public"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "identity",
+      "tags": [
+        "reputation",
+        "inheritance",
+        "public_role"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "investor",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "dynasty_respected",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_name_damaged",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "public_founder",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Ti invitano a parlare non per ciò che hai fatto, ma per il cognome che porti. Può essere un trampolino o una trappola.",
+      "choices": [
+        {
+          "id": "accept_stage",
+          "label": "Accetti il palco",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_public_role"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2,
+            "heir": 1
+          },
+          "educationalFeedback": "La reputazione ereditata può aprire porte, ma espone alla domanda: cosa hai fatto tu?"
+        },
+        {
+          "id": "decline_stage",
+          "label": "Rifiuti finché non hai risultati tuoi",
+          "effects": {
+            "skills": 1,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "private_competence_building"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Rinunciare alla visibilità può proteggere credibilità futura."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset",
+        "inheritance"
+      ]
+    },
+    {
+      "id": "heir_work_contempt_01",
+      "title": "Il lavoro sembra opzionale",
+      "pool": [
+        "heir",
+        "identity",
+        "career"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "identity",
+      "tags": [
+        "privilege_trap",
+        "work",
+        "skills"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "maxSkills": 3
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "passive_heir",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "rejects_discipline",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Quando il denaro non manca, il lavoro può sembrare una scelta da persone meno fortunate. Ma senza lavoro, le competenze non crescono.",
+      "choices": [
+        {
+          "id": "avoid_work",
+          "label": "Eviti lavori ordinari",
+          "effects": {
+            "mentalHealth": 1,
+            "skills": -1,
+            "reputation": -1,
+            "patrimony": -3,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "skills": "down",
+            "reputation": "down",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "work_avoidance",
+            "privilege_trap"
+          ],
+          "trajectoryEffects": {
+            "heir": 3
+          },
+          "educationalFeedback": "Il privilegio può proteggerti dal bisogno, ma anche dalla crescita."
+        },
+        {
+          "id": "take_real_role",
+          "label": "Accetti un ruolo reale",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "earned_role"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Assumere responsabilità trasforma capitale ereditato in competenza."
+        }
+      ],
+      "educationalConcepts": [
+        "privilege_trap",
+        "human_capital"
+      ]
+    },
+    {
+      "id": "heir_first_big_mistake_01",
+      "title": "Il primo errore grosso",
+      "pool": [
+        "heir",
+        "crisis_light",
+        "investment"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "mistake",
+      "tags": [
+        "failure",
+        "learning",
+        "wealth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 40,
+        "requiredFlagsAny": [
+          "complex_investment_attempt",
+          "advisor_dependent",
+          "passive_heir",
+          "unearned_confidence"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "advisor_dependent",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "passive_heir",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "unprepared_successor",
+          "add": 4
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una decisione presa con troppa sicurezza produce una perdita che non puoi più ignorare.",
+      "choices": [
+        {
+          "id": "admit_mistake",
+          "label": "Ammetti l’errore e studi",
+          "effects": {
+            "skills": 2,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "learned_from_wealth_mistake"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Una perdita può diventare competenza solo se viene studiata."
+        },
+        {
+          "id": "hide_loss",
+          "label": "Nascondi la perdita alla famiglia",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": -2,
+            "patrimony": -4,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "patrimony": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hidden_wealth_loss"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Nascondere perdite protegge l’immagine nel breve, ma aumenta fragilità futura."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning",
+        "governance"
+      ]
+    },
+    {
+      "id": "heir_recovery_study_01",
+      "title": "Ricostruire l’autorità",
+      "pool": [
+        "heir",
+        "education",
+        "recovery"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "recovery",
+      "tags": [
+        "learning",
+        "credibility",
+        "stewardship"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "unemployed"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "learned_from_wealth_mistake",
+          "advisor_loss",
+          "concentration_loss",
+          "hidden_wealth_loss"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "learned_from_wealth_mistake",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "hidden_wealth_loss",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Dopo l’errore, puoi fingere che sia stato un incidente o costruire davvero la competenza che ti mancava.",
+      "choices": [
+        {
+          "id": "structured_learning",
+          "label": "Segui un percorso strutturato",
+          "effects": {
+            "skills": 3,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "financially_literate",
+            "earned_competence"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La competenza finanziaria riduce dipendenza da fortuna e consulenti."
+        },
+        {
+          "id": "move_on_fast",
+          "label": "Vai avanti senza pensarci",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "unprocessed_wealth_mistake"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Non elaborare un errore aumenta la probabilità di ripeterlo."
+        }
+      ],
+      "educationalConcepts": [
+        "financial_literacy",
+        "failure_learning"
+      ]
+    },
+    {
+      "id": "heir_tax_bill_01",
+      "title": "La tassa dimenticata",
+      "pool": [
+        "heir",
+        "finance",
+        "crisis_light"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "hidden_costs",
+      "tags": [
+        "taxes",
+        "liquidity",
+        "inheritance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "headline_wealth_focus",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "no_dynastic_reserve",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "succession_recent",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Una tassa o un costo successorio arriva quando pensavi che il passaggio fosse chiuso. La ricchezza lorda non era ricchezza disponibile.",
+      "choices": [
+        {
+          "id": "pay_from_reserve",
+          "label": "Usi la riserva",
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "tax_handled"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Le riserve esistono per evitare vendite forzate nei momenti peggiori."
+        },
+        {
+          "id": "sell_under_pressure",
+          "label": "Vendi in fretta",
+          "effects": {
+            "patrimony": -8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "forced_asset_sale"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "I costi non pianificati trasformano patrimoni illiquidi in perdite reali."
+        }
+      ],
+      "educationalConcepts": [
+        "tax_planning",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "heir_inheritance_dispute_01",
+      "title": "Eredità contesa",
+      "pool": [
+        "heir",
+        "family",
+        "governance",
+        "crisis"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "conflict",
+      "tags": [
+        "inheritance",
+        "family_conflict",
+        "governance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 60
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "succession_ignored",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "governance_conflict",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "centralized_heir_control",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 12,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un ramo della famiglia contesta la gestione. Non è solo una disputa legale: è una lotta per definire chi possiede il futuro.",
+      "choices": [
+        {
+          "id": "mediate_family",
+          "label": "Medi con concessioni",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_conflict_mediated"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Conflitti familiari risolti presto costano, ma proteggono continuità."
+        },
+        {
+          "id": "fight_in_court",
+          "label": "Vai allo scontro legale",
+          "effects": {
+            "patrimony": -4,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "family_legal_war"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "La ricchezza senza governance può essere consumata dalla famiglia stessa."
+        }
+      ],
+      "educationalConcepts": [
+        "succession_conflict",
+        "governance"
+      ]
+    },
+    {
+      "id": "heir_strategic_marriage_01",
+      "title": "Matrimonio strategico",
+      "pool": [
+        "heir",
+        "family",
+        "reputation"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "alliances",
+      "tags": [
+        "marriage",
+        "social_capital",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "minReputation": 5
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "status_circle",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "social_capital",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 7,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 12,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Una relazione entra anche nelle conversazioni di famiglia. Non è solo amore: è network, patrimonio, reputazione.",
+      "choices": [
+        {
+          "id": "strategic_match",
+          "label": "Accetti la logica dell’alleanza",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 4,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "strategic_marriage"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "Le alleanze sociali possono aumentare capitale, ma trasformano vita privata in infrastruttura dinastica."
+        },
+        {
+          "id": "keep_personal_life_private",
+          "label": "Proteggi la scelta personale",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "private_family_choice"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Separare vita privata e capitale protegge salute mentale ma riduce vantaggi sociali."
+        }
+      ],
+      "educationalConcepts": [
+        "social_capital",
+        "family_capital"
+      ]
+    },
+    {
+      "id": "heir_divorce_cost_01",
+      "title": "Separazione costosa",
+      "pool": [
+        "heir",
+        "family",
+        "crisis_light"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "conflict",
+      "tags": [
+        "divorce",
+        "legal_risk",
+        "wealth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "strategic_marriage",
+          "private_family_choice"
+        ],
+        "minPatrimony": 40
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "strategic_marriage",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_neglected",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 15,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "La relazione si rompe. Ora sentimenti, reputazione e patrimonio entrano nello stesso fascicolo.",
+      "choices": [
+        {
+          "id": "settle_fairly",
+          "label": "Chiudi con un accordo equo",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "fair_separation"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Un accordo costoso può essere meno distruttivo di una guerra lunga."
+        },
+        {
+          "id": "fight_publicly",
+          "label": "Combatti pubblicamente",
+          "effects": {
+            "patrimony": -5,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "public_family_conflict"
+          ],
+          "trajectoryEffects": {
+            "reputation": -1
+          },
+          "educationalFeedback": "Il costo reputazionale di un conflitto può superare il costo economico."
+        }
+      ],
+      "educationalConcepts": [
+        "legal_risk",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "heir_name_funded_startup_01",
+      "title": "Startup col cognome",
+      "pool": [
+        "heir",
+        "startup",
+        "bridge"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "bridge_founder",
+      "tags": [
+        "founder",
+        "privilege",
+        "capital"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed",
+        "investor"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "maxSkills": 5
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "early_founder_intent",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "status_circle",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "earned_competence",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi fondare una startup con capitale familiare. Gli altri devono convincere investitori; tu puoi iniziare domani.",
+      "choices": [
+        {
+          "id": "fund_with_family_money",
+          "label": "La finanzi con soldi di famiglia",
+          "effects": {
+            "patrimony": -12,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "startup_founded",
+            "family_funded_startup"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "heir": 1
+          },
+          "statusTransition": "founder",
+          "educationalFeedback": "Il capitale familiare riduce attrito iniziale, ma può nascondere assenza di validazione."
+        },
+        {
+          "id": "validate_before_money",
+          "label": "Validi prima il problema",
+          "effects": {
+            "skills": 2,
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "customer_validation_first"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Il denaro accelera solo ciò che è già orientato nella direzione giusta."
+        }
+      ],
+      "educationalConcepts": [
+        "validation",
+        "privilege"
+      ]
+    },
+    {
+      "id": "heir_family_funded_failure_01",
+      "title": "Il fallimento pagato dalla famiglia",
+      "pool": [
+        "heir",
+        "startup",
+        "failure"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "failure",
+      "tags": [
+        "startup",
+        "failure",
+        "family_capital"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "family_funded_startup"
+        ],
+        "maxSkills": 5
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_funded_startup",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "customer_validation_first",
+          "add": -2
+        },
+        {
+          "type": "stat",
+          "stat": "skills",
+          "operator": "<=",
+          "value": 3,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La startup non cresce. Il problema non è solo fallire: è aver bruciato capitale che non era davvero tuo.",
+      "choices": [
+        {
+          "id": "close_and_report",
+          "label": "Chiudi e rendiconti alla famiglia",
+          "effects": {
+            "skills": 2,
+            "reputation": -1,
+            "patrimony": -8,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "down",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "failed_startup",
+            "accountable_failure",
+            "learned_from_failure"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Rendicontare un fallimento trasforma perdita economica in apprendimento istituzionale."
+        },
+        {
+          "id": "raise_more_family_money",
+          "label": "Chiedi altri fondi",
+          "effects": {
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_capital_at_risk"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "heir": 2
+          },
+          "successCheck": {
+            "baseChance": 25,
+            "difficulty": 20,
+            "skillMultiplier": 5,
+            "reputationMultiplier": 2,
+            "socialClassMultiplier": 2
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -18,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "family_funded_loss"
+            ]
+          },
+          "educationalFeedback": "Raddoppiare su un errore può salvare un progetto o amplificare la perdita."
+        }
+      ],
+      "educationalConcepts": [
+        "failure_learning",
+        "family_capital"
+      ]
+    },
+    {
+      "id": "heir_renounce_privilege_01",
+      "title": "Rinunciare al vantaggio",
+      "pool": [
+        "heir",
+        "identity",
+        "ethical"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "identity",
+      "tags": [
+        "privilege",
+        "ethics",
+        "skills"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "rebellious_identity",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "humble_heir",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "private_competence_building",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Ti chiedi se tutto ciò che ottieni sia davvero tuo. Puoi rifiutare parte del vantaggio e costruirti una traiettoria più autonoma.",
+      "choices": [
+        {
+          "id": "step_out",
+          "label": "Esci dal perimetro familiare",
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "patrimony": -10,
+            "reputation": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down2",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "self_made_attempt"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Ridurre il privilegio può aumentare competenza e identità, ma costa sicurezza."
+        },
+        {
+          "id": "use_privilege_consciously",
+          "label": "Usi il vantaggio con consapevolezza",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "conscious_privilege_use",
+            "stewardship_mindset"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "Il privilegio non sparisce: può essere negato, sprecato o gestito responsabilmente."
+        }
+      ],
+      "educationalConcepts": [
+        "privilege_trap",
+        "stewardship"
+      ]
+    },
+    {
+      "id": "heir_elegant_decline_01",
+      "title": "Decadenza elegante",
+      "pool": [
+        "heir",
+        "crisis",
+        "lifestyle"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "decline",
+      "tags": [
+        "decadence",
+        "lifestyle",
+        "wealth_loss"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "unemployed",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 30,
+        "requiredFlagsAny": [
+          "passive_heir",
+          "lifestyle_inflation",
+          "expensive_traditions",
+          "status_home"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "passive_heir",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "expensive_traditions",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "no_dynastic_reserve",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Nessun singolo errore ha distrutto la famiglia. Solo anni di spese, rinvii e sicurezza apparente.",
+      "choices": [
+        {
+          "id": "sell_and_reset",
+          "label": "Vendi molto e riparti più piccolo",
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": 1,
+            "skills": 1,
+            "reputation": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "skills": "up",
+            "reputation": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "downsized_lifestyle",
+            "decline_acknowledged"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ridurre il tenore di vita può essere l’unico modo per salvare il capitale restante."
+        },
+        {
+          "id": "pretend_still_rich",
+          "label": "Mantieni l’immagine",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -12,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "prestige_mask",
+            "decadence_accelerated"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Nascondere la decadenza consuma capitale per difendere una reputazione fragile."
+        }
+      ],
+      "educationalConcepts": [
+        "lifestyle_inflation",
+        "wealth_preservation"
+      ]
+    },
+    {
+      "id": "heir_stewardship_turn_01",
+      "title": "Da proprietario a custode",
+      "pool": [
+        "heir",
+        "governance",
+        "recovery"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "recovery",
+      "tags": [
+        "stewardship",
+        "legacy",
+        "governance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "requiredFlagsAny": [
+          "earned_competence",
+          "decline_acknowledged",
+          "conscious_privilege_use",
+          "family_board"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "earned_competence",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "family_board",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "decline_acknowledged",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Inizi a vedere il patrimonio non come qualcosa da usare, ma come qualcosa da custodire e migliorare per chi verrà dopo.",
+      "choices": [
+        {
+          "id": "write_family_policy",
+          "label": "Scrivi una politica patrimoniale",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -3,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "stewardship_policy",
+            "succession_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "heir": 1
+          },
+          "educationalFeedback": "Una politica patrimoniale trasforma valori vaghi in regole applicabili."
+        },
+        {
+          "id": "keep_values_informal",
+          "label": "Ti affidi al buon senso",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "informal_values"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "Il buon senso funziona finché le persone sono allineate; la successione mette alla prova quell’allineamento."
+        }
+      ],
+      "educationalConcepts": [
+        "stewardship",
+        "succession_planning"
+      ]
+    },
+    {
+      "id": "heir_preserve_or_bet_01",
+      "title": "Preservare o rischiare",
+      "pool": [
+        "heir",
+        "investment",
+        "dynasty"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "major_choice",
+      "tags": [
+        "risk",
+        "preservation",
+        "growth"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "founder",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 80
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_office",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "stewardship_policy",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "wealth_concentrated",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La dinastia è vicina al massimo potere. Puoi proteggere ciò che esiste o fare una grande scommessa per accelerare la storia.",
+      "choices": [
+        {
+          "id": "preserve_capital",
+          "label": "Proteggi il capitale",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 1,
+            "patrimony": 2,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "patrimony": "up",
+            "risk": "low",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "capital_preservation_mode"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "La conservazione può sembrare lenta, ma permette al patrimonio di attraversare generazioni."
+        },
+        {
+          "id": "make_dynastic_bet",
+          "label": "Fai la grande scommessa",
+          "effects": {
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "dynastic_big_bet"
+          ],
+          "trajectoryEffects": {
+            "heir": 2,
+            "founder": 1,
+            "leverage": 1
+          },
+          "successCheck": {
+            "baseChance": 30,
+            "difficulty": 30,
+            "skillMultiplier": 5,
+            "reputationMultiplier": 2,
+            "socialClassMultiplier": 2
+          },
+          "successEffects": {
+            "patrimony": 20,
+            "reputation": 2
+          },
+          "failureEffects": {
+            "patrimony": -25,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "dynastic_bet_failed"
+            ]
+          },
+          "educationalFeedback": "Quando il patrimonio è già alto, il rischio principale non è perdere opportunità: è perdere ciò che non serve più rischiare."
+        }
+      ],
+      "educationalConcepts": [
+        "risk_management",
+        "wealth_preservation"
+      ]
+    },
+    {
+      "id": "heir_wealth_as_guarantee_01",
+      "title": "Il cognome come garanzia",
+      "pool": [
+        "heir",
+        "debt",
+        "bridge"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "bridge_debt",
+      "tags": [
+        "debt",
+        "collateral",
+        "privilege"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_business_bet",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "status_circle",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "dynastic_big_bet",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una banca ti offre credito a condizioni favorevoli perché il cognome è considerato garanzia. La porta si apre prima ancora che tu dimostri capacità.",
+      "choices": [
+        {
+          "id": "use_family_credit",
+          "label": "Usi la linea di credito",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_credit_line",
+            "leveraged"
+          ],
+          "trajectoryEffects": {
+            "leverage": 3,
+            "heir": 1
+          },
+          "educationalFeedback": "Il capitale reputazionale può abbassare il costo del debito, ma non elimina il rischio."
+        },
+        {
+          "id": "avoid_debt_privilege",
+          "label": "Rifiuti il debito facile",
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "debt_restraint"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Non usare una leva disponibile è una scelta strategica, non mancanza di ambizione."
+        }
+      ],
+      "educationalConcepts": [
+        "debt",
+        "collateral"
+      ]
+    },
+    {
+      "id": "heir_sibling_shadow_01",
+      "title": "Fratelli nell’ombra",
+      "pool": [
+        "heir",
+        "family",
+        "conflict"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "conflict",
+      "tags": [
+        "family_conflict",
+        "governance",
+        "succession"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 50
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "centralized_heir_control",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_board",
+          "add": 2
+        },
+        {
+          "type": "flag",
+          "flag": "heir_prepared",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 12,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Altri membri della famiglia iniziano a contestare il tuo ruolo. Non vogliono distruggere il patrimonio: vogliono una parte della voce.",
+      "choices": [
+        {
+          "id": "include_family",
+          "label": "Li includi in ruoli chiari",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "family_roles_defined"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ruoli chiari riducono conflitti e aumentano responsabilità."
+        },
+        {
+          "id": "exclude_family",
+          "label": "Li tieni fuori",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "excluded_family_members"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Escludere velocizza il controllo, ma può trasformare famiglia in opposizione."
+        }
+      ],
+      "educationalConcepts": [
+        "family_governance",
+        "succession_conflict"
+      ]
+    },
+    {
+      "id": "heir_philanthropy_or_vanity_01",
+      "title": "Fondazione o vanità",
+      "pool": [
+        "heir",
+        "reputation",
+        "legacy"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "legacy",
+      "tags": [
+        "philanthropy",
+        "reputation",
+        "stewardship"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 70,
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stewardship_mindset",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "prestige_mask",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "public_founder",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Una fondazione familiare potrebbe dare continuità al nome. Ma può essere impatto reale o solo reputazione confezionata.",
+      "choices": [
+        {
+          "id": "real_foundation",
+          "label": "Finanzi impatto misurabile",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 2,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "real_philanthropy",
+            "dynasty_respected"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "La filantropia può trasformare capitale privato in reputazione istituzionale."
+        },
+        {
+          "id": "vanity_foundation",
+          "label": "Costruisci immagine",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "vanity_philanthropy"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "La reputazione comprata senza sostanza resta vulnerabile a critica e scandali."
+        }
+      ],
+      "educationalConcepts": [
+        "institutional_reputation",
+        "philanthropy"
+      ]
+    },
+    {
+      "id": "heir_heir_education_next_01",
+      "title": "Educare il prossimo erede",
+      "pool": [
+        "heir",
+        "family",
+        "succession"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "next_generation",
+      "tags": [
+        "heir",
+        "education",
+        "succession"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "investor",
+        "founder",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "requiredFlagsAny": [
+          "has_heir",
+          "heir_prepared"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stewardship_policy",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_office",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "passive_heir",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ora sei tu a dover decidere come formare chi verrà dopo. Puoi proteggerlo da ogni difficoltà o prepararlo a gestirla.",
+      "choices": [
+        {
+          "id": "train_next_heir",
+          "label": "Lo formi alla responsabilità",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_prepared",
+            "next_heir_financial_training"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 1
+          },
+          "educationalFeedback": "Un erede preparato eredita meno illusioni e più strumenti."
+        },
+        {
+          "id": "protect_next_heir",
+          "label": "Lo proteggi dal peso",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "next_heir_sheltered"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Proteggere un erede da ogni pressione può lasciarlo impreparato alla realtà."
+        }
+      ],
+      "educationalConcepts": [
+        "human_capital",
+        "succession_planning"
+      ]
+    },
+    {
+      "id": "heir_public_failure_of_heir_01",
+      "title": "Il pubblico non perdona il privilegio",
+      "pool": [
+        "heir",
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "public_test",
+      "tags": [
+        "reputation",
+        "privilege",
+        "public_scrutiny"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "employee"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "requiredFlagsAny": [
+          "family_funded_loss",
+          "advisor_loss",
+          "public_family_conflict",
+          "vanity_philanthropy"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "family_funded_loss",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "vanity_philanthropy",
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "reputation",
+          "operator": ">=",
+          "value": 6,
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "La stampa racconta la tua perdita come il solito errore di un erede privilegiato. Non stai perdendo solo soldi: stai perdendo legittimità.",
+      "choices": [
+        {
+          "id": "radical_transparency",
+          "label": "Rendi pubblici errori e correzioni",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "transparent_recovery"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "La trasparenza può trasformare un errore in reputazione di maturità, ma costa esposizione."
+        },
+        {
+          "id": "silence_critics",
+          "label": "Provi a zittire le critiche",
+          "effects": {
+            "reputation": -2,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "down2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "aggressive_reputation_defense"
+          ],
+          "trajectoryEffects": {
+            "reputation": -1
+          },
+          "educationalFeedback": "Usare potere contro critica può confermare la narrativa negativa."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_risk",
+        "privilege_trap"
+      ]
+    },
+    {
+      "id": "heir_mature_capital_allocator_01",
+      "title": "Allocatore di capitale",
+      "pool": [
+        "heir",
+        "investment",
+        "governance"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "maturity",
+      "tags": [
+        "capital_allocation",
+        "skills",
+        "stewardship"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 70,
+        "minSkills": 6
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "earned_competence",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "family_office",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "simple_diversified_portfolio",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Per la prima volta non ti chiedono solo di proteggere il capitale, ma di allocarlo meglio di chi lo ha creato.",
+      "choices": [
+        {
+          "id": "disciplined_allocation",
+          "label": "Allochi con disciplina",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "mature_allocator",
+            "dynasty_respected"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "ethical": 1
+          },
+          "educationalFeedback": "Allocare capitale significa scegliere dove il futuro della famiglia può crescere senza dipendere da una sola scommessa."
+        },
+        {
+          "id": "chase_legacy_return",
+          "label": "Cerchi il colpo storico",
+          "effects": {
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "legacy_return_chase"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 25,
+            "skillMultiplier": 5,
+            "reputationMultiplier": 2,
+            "socialClassMultiplier": 2
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "reputation": 2
+          },
+          "failureEffects": {
+            "patrimony": -18,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "legacy_chase_loss"
+            ]
+          },
+          "educationalFeedback": "Anche chi ha competenze può essere sedotto dal bisogno di superare la generazione precedente."
+        }
+      ],
+      "educationalConcepts": [
+        "capital_allocation",
+        "stewardship"
+      ]
+    },
+    {
+      "id": "heir_final_branch_decay_or_steward_01",
+      "title": "Il giudizio della generazione",
+      "pool": [
+        "heir",
+        "legacy",
+        "outcome"
+      ],
+      "storyline": "wealthy_heir_incompetent",
+      "beat": "outcome",
+      "tags": [
+        "legacy",
+        "stewardship",
+        "decadence"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 40
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stewardship_policy",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "decadence_accelerated",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "family_office",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "prestige_mask",
+          "add": 3
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Guardando indietro, capisci se sei stato l’erede che ha consumato il patrimonio o quello che gli ha dato una struttura.",
+      "choices": [
+        {
+          "id": "formalize_legacy",
+          "label": "Formalizzi una cultura dinastica",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 2,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "succession_culture",
+            "dynasty_respected"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "heir": 1
+          },
+          "educationalFeedback": "Una dinastia sopravvive quando trasferisce regole, non solo ricchezza."
+        },
+        {
+          "id": "take_last_distribution",
+          "label": "Prendi l’ultima grande distribuzione",
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": 2,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "last_distribution",
+            "decadence_accelerated"
+          ],
+          "trajectoryEffects": {
+            "heir": 2
+          },
+          "educationalFeedback": "Consumare l’ultimo margine può chiudere una vita serenamente e aprire una successione fragile."
+        }
+      ],
+      "educationalConcepts": [
+        "succession_planning",
+        "wealth_preservation"
+      ]
+    }
+  ]
+}

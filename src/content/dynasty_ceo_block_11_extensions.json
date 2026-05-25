@@ -1,0 +1,371 @@
+{
+  "contentBundleId": "dynasty_ceo_block_11_extensions",
+  "schemaVersion": "canonical-1.0.0",
+  "language": "it",
+  "title": "Blocco 11 - Sistemi: Debito, Sequenze, Modalità IMPRESA",
+  "description": "Carte che attivano i sistemi runtime: ripagamento debito, callback narrativi, test/buff modalità impresa, ordinamento stadi startup.",
+  "cards": [
+    {
+      "id": "ext_debt_repay_window_01",
+      "title": "La finestra per estinguere",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "debt",
+      "beat": "debt_repayment",
+      "pool": ["finance", "debt"],
+      "tags": ["debt", "liquidity", "finance"],
+      "lifePhases": ["formation", "building", "consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "unemployed", "retired"],
+      "requirements": {
+        "flagsAny": ["emblem_indebted"],
+        "minPatrimony": 8
+      },
+      "weight": {
+        "base": 12,
+        "modifiers": [
+          { "type": "stat", "add": 4, "condition": { "stat": "patrimony", "operator": ">=", "value": 30 } },
+          { "type": "stat", "add": 6, "condition": { "stat": "patrimony", "operator": ">=", "value": 60 } }
+        ]
+      },
+      "limits": { "cooldownYears": 5, "maxOccurrences": null, "priority": "A" },
+      "text": "La banca ti chiama. C'è una finestra per chiudere parte del debito senza penali. Va valutato bene quanto liquidare.",
+      "choices": [
+        {
+          "id": "repay_full",
+          "label": "Estingui completamente",
+          "effects": { "patrimony": -20, "mentalHealth": 3, "reputation": 1, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["debt_repay_full"], "remove": [] },
+          "educationalFeedback": "Estinguere il debito libera flusso di cassa futuro: meno rendimento, più resilienza."
+        },
+        {
+          "id": "repay_partial",
+          "label": "Solo una parte",
+          "effects": { "patrimony": -10, "mentalHealth": 1, "skills": 0, "reputation": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up", "time": "low" },
+          "flags": { "add": ["debt_repay_partial"], "remove": [] },
+          "educationalFeedback": "Ridurre il debito sopra le minime preserva ottica strategica e tempo."
+        }
+      ]
+    },
+
+    {
+      "id": "ext_seq_seed_help_kid_01",
+      "title": "Il ragazzo nel vicolo",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "callbacks",
+      "beat": "seed",
+      "pool": ["random_encounter"],
+      "tags": ["chance_encounter", "ethical"],
+      "lifePhases": ["formation", "building", "consolidation"],
+      "statusRequired": ["student", "employee", "manager", "founder", "ceo", "executive"],
+      "requirements": {},
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un ragazzo viene umiliato sotto il tuo portone. Non lo conosci, non saprai mai se ne è valsa la pena.",
+      "choices": [
+        {
+          "id": "help_kid",
+          "label": "Lo aiuti senza chiedere niente",
+          "effects": { "patrimony": -2, "mentalHealth": 2, "reputation": 1, "skills": 0, "timeYears": 1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["helped_unlucky_kid"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 },
+          "educationalFeedback": "Alcuni capitali sociali maturano vent'anni dopo, senza preavviso."
+        },
+        {
+          "id": "ignore_kid",
+          "label": "Tiri dritto",
+          "effects": { "patrimony": 0, "mentalHealth": -1, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["ignored_unlucky_kid"], "remove": [] }
+        }
+      ]
+    },
+    {
+      "id": "ext_seq_callback_kid_returns_01",
+      "title": "Un volto familiare",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "callbacks",
+      "beat": "callback",
+      "pool": ["random_encounter"],
+      "tags": ["chance_encounter", "ethical", "reward"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired", "unemployed"],
+      "requirements": {
+        "flagsAll": ["helped_unlucky_kid"]
+      },
+      "weight": {
+        "base": 1,
+        "modifiers": [
+          { "type": "stat", "add": 2, "condition": { "stat": "patrimony", "operator": ">=", "value": 30 } }
+        ]
+      },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un uomo elegante ti riconosce in aeroporto. « Lei non si ricorda di me. Io di lei sì. »",
+      "choices": [
+        {
+          "id": "accept_gratitude",
+          "label": "Accetti la sua gratitudine",
+          "effects": { "patrimony": 15, "reputation": 2, "mentalHealth": 2, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up2", "reputation": "up2", "mentalHealth": "up2", "time": "low" },
+          "flags": { "add": ["kid_returned_reward"], "remove": [] },
+          "trajectoryEffects": { "reputation": 1, "ethical": 1 },
+          "educationalFeedback": "Le scelte etiche maturano interesse composto: a volte arriva tutto in un colpo solo."
+        },
+        {
+          "id": "decline_gratitude",
+          "label": "Declini con grazia",
+          "effects": { "mentalHealth": 2, "reputation": 2, "patrimony": 0, "skills": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["kid_returned_declined"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "ext_seq_seed_mentor_01",
+      "title": "Il vecchio che ti guarda lavorare",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "callbacks",
+      "beat": "seed",
+      "pool": ["random_encounter"],
+      "tags": ["chance_encounter", "mentorship"],
+      "lifePhases": ["formation", "building"],
+      "statusRequired": ["student", "employee", "founder"],
+      "requirements": {},
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un signore anziano ti osserva da settimane allo stesso bar. Oggi si avvicina con una proposta strana: un'ora a settimana, gratis. Vuole parlarti.",
+      "choices": [
+        {
+          "id": "accept_mentor",
+          "label": "Accetti il tempo del vecchio",
+          "effects": { "skills": 2, "mentalHealth": 1, "patrimony": 0, "reputation": 0, "timeYears": 2 },
+          "preview": { "skills": "up2", "mentalHealth": "up", "time": "medium" },
+          "flags": { "add": ["accepted_old_mentor"], "remove": [] },
+          "educationalFeedback": "I mentori vengono ricordati molti anni dopo, quando capisci cosa stavano davvero insegnandoti."
+        },
+        {
+          "id": "decline_mentor",
+          "label": "Non hai tempo",
+          "effects": { "patrimony": 2, "mentalHealth": 0, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up", "time": "low" },
+          "flags": { "add": ["declined_old_mentor"], "remove": [] }
+        }
+      ]
+    },
+    {
+      "id": "ext_seq_callback_mentor_legacy_01",
+      "title": "L'eredità del vecchio",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "callbacks",
+      "beat": "callback",
+      "pool": ["random_encounter"],
+      "tags": ["mentorship", "legacy", "reward"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "flagsAll": ["accepted_old_mentor"],
+        "minAge": 50
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Una lettera del notaio: il vecchio del bar è morto. Ti ha lasciato una scatola, dentro c'è il suo intero archivio personale di contatti e idee.",
+      "choices": [
+        {
+          "id": "use_archive",
+          "label": "Usi l'archivio",
+          "effects": { "skills": 2, "reputation": 2, "patrimony": 12, "mentalHealth": -1, "timeYears": 1 },
+          "preview": { "skills": "up", "reputation": "up2", "patrimony": "up", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["mentor_archive_used"], "remove": [] },
+          "trajectoryEffects": { "reputation": 2 }
+        },
+        {
+          "id": "honor_archive",
+          "label": "Lo doni a una fondazione",
+          "effects": { "reputation": 3, "mentalHealth": 2, "patrimony": -2, "skills": 0, "timeYears": 1 },
+          "preview": { "reputation": "up2", "mentalHealth": "up2", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["mentor_archive_donated"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2, "reputation": 1 }
+        }
+      ]
+    },
+
+    {
+      "id": "ext_enterprise_first_users_01",
+      "title": "I primi utenti",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "enterprise_stages",
+      "beat": "mvp_to_first_users",
+      "pool": ["enterprise", "startup_buff"],
+      "tags": ["startup_buff", "startup", "founder", "growth"],
+      "lifePhases": ["formation", "building"],
+      "statusRequired": ["founder"],
+      "requirements": {
+        "flagsAny": ["startup_founded", "cofounder_start", "join_startup"],
+        "flagsNone": ["first_users_acquired"]
+      },
+      "weight": { "base": 14, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "A" },
+      "text": "Arrivano i primi dieci utenti veri. Scrivono email, segnalano bug. È fragile, ma è reale.",
+      "choices": [
+        {
+          "id": "listen_carefully",
+          "label": "Ascolti uno per uno",
+          "effects": { "skills": 2, "reputation": 1, "patrimony": -2, "mentalHealth": -1, "timeYears": 1 },
+          "preview": { "skills": "up2", "reputation": "up", "patrimony": "down", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["first_users_acquired", "customer_validation"], "remove": [] },
+          "trajectoryEffects": { "founder": 2 },
+          "successCheck": {
+            "type": "weighted", "baseChance": 60, "difficulty": 5,
+            "statModifiers": { "skills": 4, "reputation": 2 },
+            "minChance": 10, "maxChance": 90
+          },
+          "successEffects": { "patrimony": 4, "reputation": 1, "flagsAdd": ["growth_signal"] },
+          "failureEffects": { "patrimony": -3, "flagsAdd": ["weak_traction"] },
+          "educationalFeedback": "Nei primi 100 utenti, la conversazione vale più della pubblicità."
+        },
+        {
+          "id": "growth_first",
+          "label": "Spingi subito sul marketing",
+          "effects": { "patrimony": -8, "reputation": 1, "skills": 0, "mentalHealth": -1, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "reputation": "up", "mentalHealth": "down", "risk": "up", "time": "low" },
+          "flags": { "add": ["first_users_acquired", "burned_marketing_budget"], "remove": [] },
+          "successCheck": {
+            "type": "weighted", "baseChance": 30, "difficulty": 18,
+            "statModifiers": { "skills": 3, "reputation": 2, "socialClass": 1 },
+            "minChance": 5, "maxChance": 80
+          },
+          "successEffects": { "patrimony": 12, "flagsAdd": ["traction_signal", "growth_signal"] },
+          "failureEffects": { "patrimony": -6, "reputation": -1, "flagsAdd": ["weak_traction"] }
+        }
+      ]
+    },
+
+    {
+      "id": "ext_enterprise_bonus_distribution_01",
+      "title": "Bonus al team",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "enterprise_stages",
+      "beat": "post_first_users",
+      "pool": ["enterprise"],
+      "tags": ["startup", "founder", "team"],
+      "lifePhases": ["formation", "building"],
+      "statusRequired": ["founder", "ceo"],
+      "requirements": {
+        "flagsAll": ["first_users_acquired"],
+        "minPatrimony": 8
+      },
+      "weight": { "base": 8, "modifiers": [] },
+      "limits": { "cooldownYears": 4, "maxOccurrences": 2, "priority": "B" },
+      "text": "Il team chiede un riconoscimento. Non sono bonus enormi, ma sono il primo gesto vero della nuova azienda.",
+      "choices": [
+        {
+          "id": "distribute_bonus",
+          "label": "Distribuisci bonus generosi",
+          "effects": { "patrimony": -6, "reputation": 2, "mentalHealth": 2, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "up2", "mentalHealth": "up", "time": "low" },
+          "flags": { "add": ["team_loyalty", "founder_perk_used"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1, "founder": 1 },
+          "educationalFeedback": "Nelle fasi iniziali, la cultura interna pesa più di un anno di campagne pubblicitarie."
+        },
+        {
+          "id": "save_for_runway",
+          "label": "Tieni la liquidità",
+          "effects": { "patrimony": 3, "reputation": -1, "mentalHealth": -1, "skills": 1, "timeYears": 0.5 },
+          "preview": { "patrimony": "up", "reputation": "down", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["runway_extended"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "ext_enterprise_critical_test_pivot_01",
+      "title": "Il pivot impossibile",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "enterprise_stages",
+      "beat": "growth",
+      "pool": ["enterprise", "enterprise_test"],
+      "tags": ["startup", "founder", "scaling", "ceo"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["founder", "ceo"],
+      "requirements": {
+        "flagsAll": ["first_users_acquired"]
+      },
+      "weight": { "base": 10, "modifiers": [] },
+      "limits": { "cooldownYears": 6, "maxOccurrences": 2, "priority": "A" },
+      "text": "I dati dicono che il prodotto sta saturando. Hai un mese per decidere se cambiare tutto o difendere ciò che funziona.",
+      "choices": [
+        {
+          "id": "pivot_hard",
+          "label": "Pivot totale",
+          "effects": { "patrimony": -5, "skills": 1, "mentalHealth": -2, "reputation": 0, "timeYears": 2 },
+          "preview": { "skills": "up", "patrimony": "down", "mentalHealth": "down2", "risk": "up", "time": "medium" },
+          "flags": { "add": ["pivot_attempted"], "remove": [] },
+          "successCheck": {
+            "type": "weighted", "baseChance": 35, "difficulty": 25,
+            "statModifiers": { "skills": 5, "reputation": 2, "socialClass": 1 },
+            "flagModifiers": [
+              { "flag": "customer_validation", "add": 12 },
+              { "flag": "weak_traction", "add": -10 }
+            ],
+            "minChance": 5, "maxChance": 90
+          },
+          "successEffects": { "patrimony": 18, "reputation": 2, "flagsAdd": ["scalable_model", "growth_signal"] },
+          "failureEffects": { "patrimony": -15, "reputation": -2, "flagsAdd": ["weak_traction", "project_failure"] },
+          "educationalFeedback": "Un pivot riuscito sembra ovvio in retrospettiva; nel momento è quasi sempre folle."
+        },
+        {
+          "id": "defend_position",
+          "label": "Difendi il prodotto attuale",
+          "effects": { "patrimony": -2, "mentalHealth": 1, "skills": 1, "reputation": 0, "timeYears": 2 },
+          "preview": { "mentalHealth": "up", "skills": "up", "patrimony": "down", "time": "medium" },
+          "flags": { "add": ["defended_product"], "remove": [] },
+          "successCheck": {
+            "type": "weighted", "baseChance": 50, "difficulty": 10,
+            "statModifiers": { "skills": 3, "reputation": 2 },
+            "minChance": 10, "maxChance": 90
+          },
+          "successEffects": { "patrimony": 6, "flagsAdd": ["traction_signal"] },
+          "failureEffects": { "patrimony": -8, "flagsAdd": ["weak_traction"] }
+        }
+      ]
+    },
+
+    {
+      "id": "ext_enterprise_buff_advisor_01",
+      "title": "Un advisor inaspettato",
+      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "storyline": "enterprise_stages",
+      "beat": "buff",
+      "pool": ["enterprise", "startup_buff"],
+      "tags": ["startup_buff", "enterprise_bonus", "mentorship"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["founder", "ceo"],
+      "requirements": {
+        "flagsAll": ["first_users_acquired"]
+      },
+      "weight": { "base": 6, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un nome importante si offre come advisor in cambio di una piccola equity. Apre porte che non sapevi esistessero.",
+      "choices": [
+        {
+          "id": "onboard_advisor",
+          "label": "Lo prendi a bordo",
+          "effects": { "patrimony": -3, "reputation": 3, "skills": 2, "mentalHealth": 1, "timeYears": 1 },
+          "preview": { "reputation": "up2", "skills": "up", "mentalHealth": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["advisor_onboarded", "founder_perk_used"], "remove": [] },
+          "trajectoryEffects": { "reputation": 2, "founder": 1 }
+        },
+        {
+          "id": "skip_advisor",
+          "label": "Procedi da solo",
+          "effects": { "mentalHealth": -1, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["solo_founder_path"], "remove": [] }
+        }
+      ]
+    }
+  ]
+}

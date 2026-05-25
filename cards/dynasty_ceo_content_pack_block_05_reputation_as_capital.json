@@ -1,0 +1,3467 @@
+{
+  "contentPackId": "dynasty_ceo_block_05_reputation_as_capital",
+  "schemaVersion": "0.1.0",
+  "language": "it",
+  "title": "Blocco 5 - Reputazione come Patrimonio",
+  "description": "Schede dedicate alla traiettoria in cui fiducia pubblica, personal brand, media e capitale sociale diventano asset economici e dinastici.",
+  "designNotes": [
+    "La reputazione viene trattata come asset produttivo, ma anche come passività potenziale.",
+    "Il blocco crea ponti da founder, corporate e investor verso media, community, politica e legacy.",
+    "Le carte crisi reputazionali devono avere priorità alta quando reputation è bassa o sono attivi flag di scandalo.",
+    "Le carte sono modulari: non formano una sequenza obbligatoria, ma un campo gravitazionale narrativo."
+  ],
+  "taxonomies": {
+    "storyline": "reputation_as_capital",
+    "trajectoryScores": [
+      "founder",
+      "corporate",
+      "leverage",
+      "reputation",
+      "ethical",
+      "heir"
+    ],
+    "educationalConcepts": {
+      "personal_brand": "La reputazione personale può diventare un canale economico.",
+      "trust_capital": "La fiducia accumulata riduce attrito e apre opportunità.",
+      "reputation_risk": "Più il nome è visibile, più un errore può danneggiare opportunità future.",
+      "crisis_communication": "Gestire una crisi pubblica richiede tempi, tono e costi corretti.",
+      "social_death": "La reputazione a zero rappresenta esclusione da network, opportunità e fiducia sociale.",
+      "institutional_reputation": "Una reputazione trasferibile non dipende solo da una persona.",
+      "trust_compounding": "La fiducia può crescere nel tempo come un interesse composto.",
+      "key_person_risk": "Quando tutto dipende da una persona, la successione diventa fragile."
+    }
+  },
+  "cards": [
+    {
+      "id": "rep_first_public_post_01",
+      "title": "Il primo post pubblico",
+      "pool": [
+        "reputation",
+        "media",
+        "bridge"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "entry",
+      "tags": [
+        "reputation",
+        "personal_brand",
+        "media"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "founder",
+        "manager"
+      ],
+      "requirements": {
+        "minSkills": 1
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Scrivi un post sul tuo percorso. Non è ancora una strategia, ma per la prima volta sconosciuti iniziano ad associare il tuo nome a un’idea.",
+      "choices": [
+        {
+          "id": "publish_authentic",
+          "label": "Lo pubblichi con tono autentico",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "first_public_post",
+            "authentic_voice"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Esporsi pubblicamente può creare capitale reputazionale, ma aumenta vulnerabilità."
+        },
+        {
+          "id": "stay_private",
+          "label": "Resti privato",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "privacy_preference"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La privacy riduce il rischio reputazionale, ma limita alcune opportunità sociali."
+        }
+      ],
+      "educationalConcepts": [
+        "personal_brand",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "rep_conference_invite_01",
+      "title": "Invito a parlare",
+      "pool": [
+        "reputation",
+        "career",
+        "media"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "visibility",
+      "tags": [
+        "public_speaking",
+        "network",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 5,
+        "minSkills": 2
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "first_public_post",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "elite_school",
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un piccolo evento ti invita a raccontare cosa stai costruendo. Il pubblico è limitato, ma ci saranno persone giuste.",
+      "choices": [
+        {
+          "id": "accept_stage",
+          "label": "Accetti il palco",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_speaker"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Parlare in pubblico trasforma competenza in fiducia visibile."
+        },
+        {
+          "id": "decline_stage",
+          "label": "Rifiuti l’esposizione",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "avoids_public_stage"
+          ],
+          "educationalFeedback": "Evitare esposizione protegge energia, ma può rallentare il capitale sociale."
+        }
+      ],
+      "educationalConcepts": [
+        "social_capital",
+        "public_reputation"
+      ]
+    },
+    {
+      "id": "rep_newsletter_01",
+      "title": "Newsletter personale",
+      "pool": [
+        "reputation",
+        "media"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "platform_building",
+      "tags": [
+        "newsletter",
+        "audience",
+        "trust"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minSkills": 2
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Potresti aprire una newsletter. Non paga subito, ma ti obbliga a chiarire le idee e costruire fiducia nel tempo.",
+      "choices": [
+        {
+          "id": "write_consistently",
+          "label": "Scrivi con costanza",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "newsletter_started",
+            "consistent_content"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "La fiducia pubblica si accumula lentamente, come interesse composto."
+        },
+        {
+          "id": "wait_for_bigger_stage",
+          "label": "Aspetti un’occasione più grande",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "delayed_public_platform"
+          ],
+          "educationalFeedback": "Aspettare il momento perfetto spesso ritarda l’accumulo di reputazione."
+        }
+      ],
+      "educationalConcepts": [
+        "trust_compounding",
+        "consistency"
+      ]
+    },
+    {
+      "id": "rep_viral_thread_01",
+      "title": "Thread virale",
+      "pool": [
+        "reputation",
+        "media",
+        "opportunity"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "visibility_spike",
+      "tags": [
+        "viral",
+        "media",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "first_public_post",
+          "newsletter_started",
+          "public_speaker"
+        ],
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": 3,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un contenuto esplode. In poche ore il tuo nome circola tra investitori, colleghi e critici che non avevi mai incontrato.",
+      "choices": [
+        {
+          "id": "monetize_attention",
+          "label": "Monetizzi subito l’attenzione",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "attention_monetized",
+            "media_attention"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "La visibilità può diventare denaro, ma monetizzarla troppo presto può indebolire la fiducia.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 12,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "authentic_voice",
+                "add": 8
+              },
+              {
+                "flag": "media_attention",
+                "add": -5
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 5,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "flagsAdd": [
+              "audience_skepticism"
+            ]
+          }
+        },
+        {
+          "id": "build_trust_first",
+          "label": "Costruisci fiducia prima",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "trust_first_strategy"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "reputation": 2
+          },
+          "educationalFeedback": "Non tutta l’attenzione va convertita subito in ricavi."
+        }
+      ],
+      "educationalConcepts": [
+        "attention_economy",
+        "trust"
+      ]
+    },
+    {
+      "id": "rep_monetize_audience_01",
+      "title": "Corso premium",
+      "pool": [
+        "reputation",
+        "business",
+        "finance"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "monetization",
+      "tags": [
+        "audience",
+        "monetization",
+        "trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "employee",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "newsletter_started",
+          "viral_visibility",
+          "media_attention",
+          "public_speaker"
+        ],
+        "minReputation": 6
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La tua audience chiede un corso a pagamento. Potrebbe generare capitale senza investitori, ma venderai fiducia, non solo contenuto.",
+      "choices": [
+        {
+          "id": "launch_course",
+          "label": "Lanci il corso",
+          "effects": {
+            "patrimony": 12,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "paid_course",
+            "audience_monetized"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Monetizzare competenza funziona solo se il valore percepito resta superiore alla promessa.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 12,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "consistent_content",
+                "add": 10
+              },
+              {
+                "flag": "audience_skepticism",
+                "add": -15
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 8,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "overpromised_course"
+            ]
+          }
+        },
+        {
+          "id": "offer_free_value",
+          "label": "Offri valore gratuito ancora un po’",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "free_value_strategy"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Ritardare la monetizzazione può aumentare fiducia e pricing power futuri."
+        }
+      ],
+      "educationalConcepts": [
+        "monetization",
+        "trust_capital"
+      ]
+    },
+    {
+      "id": "rep_premium_community_01",
+      "title": "Community a pagamento",
+      "pool": [
+        "reputation",
+        "business",
+        "community"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "monetization",
+      "tags": [
+        "community",
+        "recurring_revenue",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "requiredFlagsAny": [
+          "newsletter_started",
+          "paid_course",
+          "media_attention"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Potresti creare una community a pagamento. Entrate ricorrenti, accesso diretto al tuo nome e aspettative continue.",
+      "choices": [
+        {
+          "id": "open_community",
+          "label": "Apri la community",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "premium_community",
+            "recurring_revenue"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Le entrate ricorrenti sono potenti, ma creano obblighi ricorrenti."
+        },
+        {
+          "id": "keep_audience_open",
+          "label": "Mantieni la community aperta",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "open_community_trust"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Accessibilità e monetizzazione sono spesso in tensione."
+        }
+      ],
+      "educationalConcepts": [
+        "recurring_revenue",
+        "community_trust"
+      ]
+    },
+    {
+      "id": "rep_sponsor_offer_01",
+      "title": "Sponsor ambiguo",
+      "pool": [
+        "reputation",
+        "finance",
+        "ethics"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "monetization_risk",
+      "tags": [
+        "sponsor",
+        "ethics",
+        "trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "requiredFlagsAny": [
+          "newsletter_started",
+          "public_speaker",
+          "premium_community",
+          "paid_course"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Uno sponsor offre una cifra importante. Il prodotto però è mediocre e la tua audience si fida del tuo giudizio.",
+      "choices": [
+        {
+          "id": "accept_sponsor",
+          "label": "Accetti lo sponsor",
+          "effects": {
+            "patrimony": 12,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "questionable_sponsor"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Vendere fiducia per ricavi immediati può danneggiare l’asset che genera quei ricavi."
+        },
+        {
+          "id": "reject_sponsor",
+          "label": "Rifiuti",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -3,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "sponsor_integrity"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Rinunciare a ricavi può rafforzare il valore reputazionale di lungo periodo."
+        }
+      ],
+      "educationalConcepts": [
+        "trust_capital",
+        "brand_integrity"
+      ]
+    },
+    {
+      "id": "rep_fake_followers_01",
+      "title": "Crescita artificiale",
+      "pool": [
+        "reputation",
+        "media",
+        "risk"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "temptation",
+      "tags": [
+        "metrics",
+        "fraud",
+        "reputation"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un’agenzia propone di far crescere i tuoi numeri pubblici. Sembrerai più influente, ma sarà una reputazione senza fondamenta.",
+      "choices": [
+        {
+          "id": "buy_growth",
+          "label": "Compri crescita artificiale",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "fake_followers",
+            "fragile_reputation"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Le metriche di vanità possono aprire porte, ma aumentano il rischio di crollo reputazionale."
+        },
+        {
+          "id": "grow_organically",
+          "label": "Cresci organicamente",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "organic_growth"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "La crescita organica è lenta, ma più resiliente agli shock."
+        }
+      ],
+      "educationalConcepts": [
+        "vanity_metrics",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "rep_public_error_01",
+      "title": "Errore pubblico",
+      "pool": [
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "crisis",
+      "tags": [
+        "mistake",
+        "public_reaction",
+        "trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "public_speaker",
+          "media_attention",
+          "newsletter_started",
+          "personal_brand",
+          "fake_followers",
+          "public_founder"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Una tua frase viene interpretata male. Il contesto sparisce, restano screenshot e giudizi rapidi.",
+      "choices": [
+        {
+          "id": "admit_error",
+          "label": "Ammetti l’errore",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": 1,
+            "patrimony": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_accountability"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Ammettere un errore costa reputazione breve, ma può proteggere fiducia lunga."
+        },
+        {
+          "id": "attack_critics",
+          "label": "Attacchi i critici",
+          "effects": {
+            "reputation": 0,
+            "mentalHealth": -2,
+            "patrimony": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "unknown",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "aggressive_public_defense"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "La difesa aggressiva può mobilitare sostenitori, ma aumenta polarizzazione e rischio di morte sociale.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 12,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "loyal_audience",
+                "add": 12
+              },
+              {
+                "flag": "fragile_reputation",
+                "add": -12
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1,
+            "flagsAdd": [
+              "polarized_audience"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -3,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "public_backlash"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "crisis_communication",
+        "trust"
+      ]
+    },
+    {
+      "id": "rep_crisis_pr_agency_01",
+      "title": "Agenzia di crisi",
+      "pool": [
+        "reputation",
+        "crisis",
+        "finance"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "damage_control",
+      "tags": [
+        "pr",
+        "crisis",
+        "reputation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "public_backlash",
+          "questionable_sponsor",
+          "overpromised_course",
+          "public_scandal",
+          "private_life_leak"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un’agenzia di PR propone un piano per contenere il danno. Costa molto, ma il silenzio potrebbe costare di più.",
+      "choices": [
+        {
+          "id": "hire_pr",
+          "label": "Assumi l’agenzia",
+          "effects": {
+            "patrimony": -8,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "crisis_pr_hired"
+          ],
+          "educationalFeedback": "La reputazione è un asset: in crisi, proteggerla può richiedere capitale reale."
+        },
+        {
+          "id": "handle_alone",
+          "label": "Gestisci da solo",
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "amateur_crisis_management"
+          ],
+          "educationalFeedback": "Risparmiare sul contenimento può amplificare il costo reputazionale.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 12,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "public_accountability",
+                "add": 10
+              },
+              {
+                "flag": "amateur_crisis_management",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "flagsAdd": [
+              "reputation_damage_deepens"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset",
+        "crisis_management"
+      ]
+    },
+    {
+      "id": "rep_transparency_report_01",
+      "title": "Trasparenza radicale",
+      "pool": [
+        "reputation",
+        "ethics"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "repair",
+      "tags": [
+        "transparency",
+        "trust",
+        "ethics"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "public_backlash",
+          "questionable_sponsor",
+          "unethical_growth",
+          "legal_risk_open",
+          "audience_skepticism"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi pubblicare dati, errori e decisioni difficili. La trasparenza non cancella il danno, ma cambia il terreno della conversazione.",
+      "choices": [
+        {
+          "id": "publish_report",
+          "label": "Pubblica il report",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": -1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "transparency_report",
+            "trust_repaired"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La trasparenza riduce asimmetria informativa e può ricostruire fiducia."
+        },
+        {
+          "id": "keep_controlled_message",
+          "label": "Mantieni messaggi controllati",
+          "effects": {
+            "patrimony": 1,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "unknown",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "controlled_narrative"
+          ],
+          "educationalFeedback": "Controllare il messaggio protegge breve termine, ma può sembrare opacità."
+        }
+      ],
+      "educationalConcepts": [
+        "transparency",
+        "information_asymmetry"
+      ]
+    },
+    {
+      "id": "rep_book_deal_01",
+      "title": "Contratto per un libro",
+      "pool": [
+        "reputation",
+        "media",
+        "legacy"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "institutionalization",
+      "tags": [
+        "book",
+        "legacy",
+        "public_figure"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minReputation": 7,
+        "minSkills": 4,
+        "requiredFlagsAny": [
+          "public_speaker",
+          "newsletter_started",
+          "exit_done",
+          "professional_ceo",
+          "debt_empire_stabilized"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un editore vuole trasformare la tua storia in un libro. Potrebbe consolidare il tuo nome oltre la tua azienda.",
+      "choices": [
+        {
+          "id": "write_honestly",
+          "label": "Scrivi con onestà",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "book_deal",
+            "authored_book"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Rendere esplicita la propria esperienza può trasformarla in capitale reputazionale trasferibile."
+        },
+        {
+          "id": "ghostwrite_myth",
+          "label": "Costruisci il mito",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "founder_mythology"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Il mito può aumentare status, ma crea aspettative difficili da sostenere."
+        }
+      ],
+      "educationalConcepts": [
+        "legacy",
+        "narrative_capital"
+      ]
+    },
+    {
+      "id": "rep_podcast_tour_01",
+      "title": "Tour di podcast",
+      "pool": [
+        "reputation",
+        "media"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "amplification",
+      "tags": [
+        "podcast",
+        "media",
+        "network"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "requiredFlagsAny": [
+          "public_speaker",
+          "viral_visibility",
+          "book_deal",
+          "first_public_post"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": 3,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una serie di podcast ti invita. Ogni intervista può portare contatti, clienti o critiche.",
+      "choices": [
+        {
+          "id": "accept_tour",
+          "label": "Accetti il tour",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 3,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "podcast_tour",
+            "media_attention"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "La distribuzione della reputazione aumenta opportunità, ma consuma energia e controllo."
+        },
+        {
+          "id": "select_few",
+          "label": "Scegli pochi canali",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "selective_media"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Selezionare i canali preserva coerenza e riduce esposizione inutile."
+        }
+      ],
+      "educationalConcepts": [
+        "media_leverage",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "rep_investors_from_brand_01",
+      "title": "Investitori attratti dal nome",
+      "pool": [
+        "reputation",
+        "finance",
+        "bridge"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "conversion",
+      "tags": [
+        "investors",
+        "social_capital",
+        "fundraising"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 7,
+        "requiredFlagsAny": [
+          "media_attention",
+          "public_founder",
+          "newsletter_started",
+          "book_deal"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Alcuni investitori non conoscono bene il prodotto, ma conoscono te. Il tuo nome sta diventando garanzia implicita.",
+      "choices": [
+        {
+          "id": "use_brand_to_raise",
+          "label": "Usi il brand per raccogliere capitale",
+          "effects": {
+            "patrimony": 15,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "brand_fundraising",
+            "investor_pressure"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2,
+            "founder": 1
+          },
+          "educationalFeedback": "La reputazione può abbassare il costo di accesso al capitale, ma aumenta responsabilità verso chi si fida."
+        },
+        {
+          "id": "separate_brand_business",
+          "label": "Separi nome e business",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "brand_business_boundary"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Separare reputazione personale e rischio aziendale protegge entrambi gli asset."
+        }
+      ],
+      "educationalConcepts": [
+        "social_capital",
+        "fundraising",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "rep_advisory_board_01",
+      "title": "Advisory board",
+      "pool": [
+        "reputation",
+        "career",
+        "finance"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "institutionalization",
+      "tags": [
+        "advisory",
+        "network",
+        "status"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minReputation": 7,
+        "minSkills": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una società ti offre un posto in advisory board. Non è operativo, ma il tuo nome vale abbastanza da essere pagato.",
+      "choices": [
+        {
+          "id": "join_board",
+          "label": "Accetti",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "advisory_board_member"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2,
+            "corporate": 1
+          },
+          "educationalFeedback": "A un certo livello, la reputazione diventa un asset produttivo anche senza lavoro operativo."
+        },
+        {
+          "id": "decline_conflict",
+          "label": "Rifiuti per evitare conflitti",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "avoids_conflict_of_interest"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Non ogni incarico prestigioso migliora il profilo di rischio."
+        }
+      ],
+      "educationalConcepts": [
+        "reputation_as_asset",
+        "conflict_of_interest"
+      ]
+    },
+    {
+      "id": "rep_private_life_leak_01",
+      "title": "Vita privata esposta",
+      "pool": [
+        "reputation",
+        "crisis",
+        "family"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "privacy_crisis",
+      "tags": [
+        "privacy",
+        "media",
+        "mental_health"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "media_attention",
+          "public_speaker",
+          "book_deal",
+          "premium_community",
+          "personal_brand"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": 5,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una parte della tua vita privata diventa pubblica. Non riguarda direttamente il lavoro, ma il pubblico non distingue più le due cose.",
+      "choices": [
+        {
+          "id": "draw_boundary",
+          "label": "Tracci un confine netto",
+          "effects": {
+            "reputation": 0,
+            "mentalHealth": 1,
+            "patrimony": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "unknown",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "privacy_boundary"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La reputazione pubblica richiede confini chiari tra persona, famiglia e mercato."
+        },
+        {
+          "id": "turn_into_content",
+          "label": "Lo trasformi in contenuto",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "personal_life_monetized",
+            "private_life_leak"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Monetizzare la vulnerabilità può funzionare, ma rende la vita privata parte del business."
+        }
+      ],
+      "educationalConcepts": [
+        "privacy",
+        "personal_brand_risk"
+      ]
+    },
+    {
+      "id": "rep_community_backlash_01",
+      "title": "La community si rivolta",
+      "pool": [
+        "reputation",
+        "crisis",
+        "community"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "community_crisis",
+      "tags": [
+        "community",
+        "backlash",
+        "trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "manager"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "premium_community",
+          "paid_course",
+          "questionable_sponsor",
+          "overpromised_course"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Le persone che ti sostenevano iniziano a chiedere conto delle promesse. Il problema non sono gli hater: sono quelli che ti credevano.",
+      "choices": [
+        {
+          "id": "refund_and_reset",
+          "label": "Rimborsi e resetti le promesse",
+          "effects": {
+            "patrimony": -10,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "audience_repaired"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Proteggere fiducia può costare capitale immediato."
+        },
+        {
+          "id": "blame_audience",
+          "label": "Accusi la community di non capire",
+          "effects": {
+            "patrimony": 2,
+            "reputation": -3,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "audience_betrayed",
+            "public_backlash"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Quando il modello economico dipende dalla fiducia, tradire la community distrugge il canale."
+        }
+      ],
+      "educationalConcepts": [
+        "community_trust",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "rep_public_scandal_01",
+      "title": "Scandalo pubblico",
+      "pool": [
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "major_crisis",
+      "tags": [
+        "scandal",
+        "social_death",
+        "media"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "fake_followers",
+          "aggressive_public_defense",
+          "questionable_sponsor",
+          "private_life_leak",
+          "unethical_growth",
+          "audience_betrayed"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Lo scandalo supera la tua cerchia. Non è più una critica: è una narrazione pubblica che rischia di definire il tuo nome.",
+      "choices": [
+        {
+          "id": "full_accountability",
+          "label": "Assumi responsabilità totale",
+          "effects": {
+            "reputation": -1,
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "down",
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "public_scandal",
+            "accountability_path"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La responsabilità non elimina il costo reputazionale, ma può evitare la morte sociale.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 12,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "transparency_report",
+                "add": 15
+              },
+              {
+                "flag": "crisis_pr_hired",
+                "add": 10
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 2,
+            "flagsAdd": [
+              "reputation_recovery_path"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "mentalHealth": -1
+          }
+        },
+        {
+          "id": "deny_everything",
+          "label": "Nega tutto",
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "denial_strategy",
+            "public_scandal"
+          ],
+          "educationalFeedback": "Negare può funzionare solo se hai prove e fiducia residue. Altrimenti accelera il collasso.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 12,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "loyal_audience",
+                "add": 8
+              },
+              {
+                "flag": "fragile_reputation",
+                "add": -15
+              },
+              {
+                "flag": "public_backlash",
+                "add": -10
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1
+          },
+          "failureEffects": {
+            "reputation": -4,
+            "flagsAdd": [
+              "social_death_risk"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "scandal_management",
+        "social_death"
+      ]
+    },
+    {
+      "id": "rep_foundation_signal_01",
+      "title": "Fondazione filantropica",
+      "pool": [
+        "reputation",
+        "legacy",
+        "ethics"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "legacy_reputation",
+      "tags": [
+        "foundation",
+        "philanthropy",
+        "legacy"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired",
+        "founder"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "minReputation": 6
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Puoi creare una fondazione. Potrebbe generare impatto reale o sembrare solo un modo elegante per ripulire il nome.",
+      "choices": [
+        {
+          "id": "real_foundation",
+          "label": "La finanzi seriamente",
+          "effects": {
+            "patrimony": -12,
+            "reputation": 3,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "real_philanthropy",
+            "dynasty_respected"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "reputation": 2
+          },
+          "educationalFeedback": "La filantropia costruisce reputazione solo se il costo è reale e coerente."
+        },
+        {
+          "id": "symbolic_foundation",
+          "label": "Crei una fondazione simbolica",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "symbolic_philanthropy"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Il reputation washing può funzionare nel breve, ma è fragile se viene esposto."
+        }
+      ],
+      "educationalConcepts": [
+        "philanthropy",
+        "reputation_washing"
+      ]
+    },
+    {
+      "id": "rep_political_invite_01",
+      "title": "Invito politico",
+      "pool": [
+        "reputation",
+        "power",
+        "legacy"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "power_conversion",
+      "tags": [
+        "politics",
+        "power",
+        "public_trust"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minReputation": 8,
+        "minPatrimony": 50
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un gruppo influente ti propone di entrare nel dibattito pubblico. La reputazione economica può diventare potere politico.",
+      "choices": [
+        {
+          "id": "enter_public_policy",
+          "label": "Entri nel dibattito",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -5,
+            "mentalHealth": -2,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "policy_public_figure"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3
+          },
+          "educationalFeedback": "Quando la reputazione diventa potere pubblico, il rischio non è più solo economico."
+        },
+        {
+          "id": "stay_market_focused",
+          "label": "Resti fuori dalla politica",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 3,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "politics_avoided"
+          ],
+          "educationalFeedback": "Evitare arene politiche protegge focus e riduce esposizione sistemica."
+        }
+      ],
+      "educationalConcepts": [
+        "public_power",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "rep_cancel_wave_01",
+      "title": "Ondata di cancellazione",
+      "pool": [
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "social_death_risk",
+      "tags": [
+        "cancel_wave",
+        "social_death",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "social_death_risk",
+          "public_scandal",
+          "audience_betrayed",
+          "reputation_damage_deepens"
+        ]
+      },
+      "weightBase": 8,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La conversazione non riguarda più ciò che hai fatto, ma ciò che rappresenti. Partner e clienti iniziano a prendere distanza.",
+      "choices": [
+        {
+          "id": "retreat_and_rebuild",
+          "label": "Ti ritiri e ricostruisci",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": 2,
+            "patrimony": -8,
+            "timeYears": 3
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "up2",
+            "patrimony": "down2",
+            "time": "very_high"
+          },
+          "flagsAdd": [
+            "public_retreat",
+            "rebuild_reputation"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "A volte il recupero reputazionale richiede tempo, silenzio e perdita economica."
+        },
+        {
+          "id": "counterattack",
+          "label": "Contrattacchi pubblicamente",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "risk": "very_high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "polarization_strategy"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Polarizzare può salvare una nicchia, ma spesso chiude porte istituzionali.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 18,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "loyal_audience",
+                "add": 15
+              },
+              {
+                "flag": "crisis_pr_hired",
+                "add": 5
+              },
+              {
+                "flag": "public_backlash",
+                "add": -15
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1,
+            "patrimony": 3,
+            "flagsAdd": [
+              "polarized_but_survived"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -5,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "social_death_triggered"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "social_death",
+        "polarization"
+      ]
+    },
+    {
+      "id": "rep_loyal_audience_01",
+      "title": "Nucleo fedele",
+      "pool": [
+        "reputation",
+        "community"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "defense",
+      "tags": [
+        "audience",
+        "trust",
+        "resilience"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "consistent_content",
+          "premium_community",
+          "trust_first_strategy",
+          "open_community_trust"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Una parte della community non ti segue per moda. Ti difende perché ha visto coerenza nel tempo.",
+      "choices": [
+        {
+          "id": "nurture_core",
+          "label": "Nutri il nucleo fedele",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "loyal_audience"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2,
+            "ethical": 1
+          },
+          "educationalFeedback": "La fiducia accumulata diventa una riserva reputazionale durante le crisi."
+        },
+        {
+          "id": "scale_beyond_core",
+          "label": "Cerchi pubblico più grande",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "broad_audience_push"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Allargare il pubblico aumenta opportunità ma riduce intimità e controllo del messaggio."
+        }
+      ],
+      "educationalConcepts": [
+        "trust_reserve",
+        "audience_quality"
+      ]
+    },
+    {
+      "id": "rep_institutional_brand_01",
+      "title": "Marchio istituzionale",
+      "pool": [
+        "reputation",
+        "legacy",
+        "business"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "institutionalization",
+      "tags": [
+        "brand",
+        "institutional",
+        "legacy"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 8,
+        "requiredFlagsAny": [
+          "authored_book",
+          "real_philanthropy",
+          "advisory_board_member",
+          "policy_public_figure",
+          "dynasty_respected"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il tuo nome può diventare un marchio istituzionale: meno dipendente dalla tua persona, più utile alla dinastia.",
+      "choices": [
+        {
+          "id": "institutionalize_brand",
+          "label": "Istituzionalizzi il marchio",
+          "effects": {
+            "reputation": 3,
+            "patrimony": 6,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "institutional_brand",
+            "dynasty_reputation_asset"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3
+          },
+          "educationalFeedback": "Una reputazione istituzionalizzata è più trasferibile tra generazioni."
+        },
+        {
+          "id": "keep_personal_control",
+          "label": "Mantieni controllo personale",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "brand_depends_on_you"
+          ],
+          "educationalFeedback": "Un brand troppo legato a una persona è potente, ma fragile alla successione."
+        }
+      ],
+      "educationalConcepts": [
+        "institutional_reputation",
+        "succession_planning"
+      ]
+    },
+    {
+      "id": "rep_personal_brand_dependency_01",
+      "title": "Tutto dipende da te",
+      "pool": [
+        "reputation",
+        "legacy",
+        "crisis"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "fragility",
+      "tags": [
+        "personal_brand",
+        "succession",
+        "risk"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "brand_depends_on_you",
+          "personal_life_monetized",
+          "founder_mythology",
+          "public_founder"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ogni opportunità passa dal tuo volto. È efficiente finché sei presente, ma la dinastia non può ereditare la tua energia.",
+      "choices": [
+        {
+          "id": "build_team_brand",
+          "label": "Costruisci un sistema intorno al nome",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "team_brand",
+            "succession_brand_ready"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "reputation": 2
+          },
+          "educationalFeedback": "Rendere il brand meno personale lo rende più ereditabile."
+        },
+        {
+          "id": "double_down_persona",
+          "label": "Raddoppi sulla tua immagine",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "persona_overexposed"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3
+          },
+          "educationalFeedback": "La massima monetizzazione personale può ridurre la trasferibilità dinastica."
+        }
+      ],
+      "educationalConcepts": [
+        "key_person_risk",
+        "succession"
+      ]
+    },
+    {
+      "id": "rep_heir_public_shadow_01",
+      "title": "L’erede nella tua ombra",
+      "pool": [
+        "reputation",
+        "heir",
+        "legacy"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "heir_reputation",
+      "tags": [
+        "heir",
+        "reputation",
+        "legacy"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "has_heir"
+        ],
+        "minReputation": 7
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’erede viene invitato accanto a te. Potrebbe iniziare a ereditare capitale sociale, o restare per sempre “il figlio di”.",
+      "choices": [
+        {
+          "id": "introduce_heir",
+          "label": "Lo introduci gradualmente",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "heir_publicly_introduced",
+            "heir_prepared"
+          ],
+          "trajectoryEffects": {
+            "heir": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "Il capitale reputazionale si trasferisce meglio se l’erede costruisce credibilità prima della successione."
+        },
+        {
+          "id": "protect_heir_privacy",
+          "label": "Proteggi la sua privacy",
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_kept_private"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "Proteggere l’erede riduce esposizione, ma rallenta l’accumulo di capitale sociale."
+        }
+      ],
+      "educationalConcepts": [
+        "intergenerational_reputation",
+        "heir_preparation"
+      ]
+    },
+    {
+      "id": "rep_reputation_compound_01",
+      "title": "Interesse composto della fiducia",
+      "pool": [
+        "reputation",
+        "success"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "compounding",
+      "tags": [
+        "trust",
+        "compound",
+        "opportunity"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 8,
+        "requiredFlagsAny": [
+          "consistent_content",
+          "trust_repaired",
+          "loyal_audience",
+          "sponsor_integrity",
+          "real_philanthropy"
+        ]
+      },
+      "weightBase": 4,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Le opportunità arrivano prima che tu le cerchi. Non perché sei più bravo ogni giorno, ma perché il sistema si fida del tuo nome.",
+      "choices": [
+        {
+          "id": "use_trust_selectively",
+          "label": "Usi la fiducia con disciplina",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "trust_compound_asset"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2,
+            "ethical": 1
+          },
+          "educationalFeedback": "La fiducia accumulata riduce attrito, costo di acquisizione e costo del capitale."
+        },
+        {
+          "id": "cash_in_aggressively",
+          "label": "La monetizzi aggressivamente",
+          "effects": {
+            "patrimony": 15,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "trust_over_monetized"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Estrarre troppo valore dalla fiducia può consumarla."
+        }
+      ],
+      "educationalConcepts": [
+        "trust_compounding",
+        "reputation_as_asset"
+      ]
+    },
+    {
+      "id": "rep_rebrand_after_damage_01",
+      "title": "Rebranding personale",
+      "pool": [
+        "reputation",
+        "recovery"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "recovery",
+      "tags": [
+        "rebrand",
+        "recovery",
+        "identity"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "reputation_damage_deepens",
+          "public_retreat",
+          "family_name_damaged",
+          "public_scandal",
+          "audience_skepticism"
+        ]
+      },
+      "weightBase": 6,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il vecchio racconto non funziona più. Puoi provare a cambiare posizionamento, ma non puoi cancellare la memoria pubblica.",
+      "choices": [
+        {
+          "id": "slow_rebrand",
+          "label": "Ricostruisci lentamente",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -4,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "rebranded_reputation"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Il rebranding credibile richiede tempo, prove e coerenza."
+        },
+        {
+          "id": "instant_rebrand",
+          "label": "Cambi immagine in fretta",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "shallow_rebrand"
+          ],
+          "educationalFeedback": "Un cambio superficiale può sembrare manipolazione se non cambia il comportamento."
+        }
+      ],
+      "educationalConcepts": [
+        "rebrand",
+        "trust_repair"
+      ]
+    },
+    {
+      "id": "rep_media_trap_01",
+      "title": "Domanda trappola",
+      "pool": [
+        "reputation",
+        "media",
+        "crisis"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "media_risk",
+      "tags": [
+        "media",
+        "interview",
+        "risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlagsAny": [
+          "podcast_tour",
+          "public_speaker",
+          "policy_public_figure",
+          "media_attention"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Durante un’intervista ti fanno una domanda pensata per produrre titolo, non comprensione.",
+      "choices": [
+        {
+          "id": "answer_carefully",
+          "label": "Rispondi con cautela",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "media_trained"
+          ],
+          "educationalFeedback": "La comunicazione pubblica è una competenza gestionale, non solo carisma."
+        },
+        {
+          "id": "give_strong_quote",
+          "label": "Dai una frase forte",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": -1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "controversial_quote"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Le frasi forti generano attenzione, ma possono separarsi dal contesto.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 13,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "media_trained",
+                "add": 10
+              },
+              {
+                "flag": "aggressive_public_defense",
+                "add": -8
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1,
+            "flagsAdd": [
+              "viral_visibility"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -2,
+            "flagsAdd": [
+              "public_backlash"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "media_training",
+        "narrative_risk"
+      ]
+    },
+    {
+      "id": "rep_consistency_test_01",
+      "title": "Test di coerenza",
+      "pool": [
+        "reputation",
+        "ethics"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "integrity_test",
+      "tags": [
+        "consistency",
+        "trust",
+        "ethics"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "requiredFlagsAny": [
+          "authentic_voice",
+          "sponsor_integrity",
+          "ethical_builder",
+          "trust_first_strategy",
+          "newsletter_started"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Ti offrono un vantaggio che contraddice ciò che dici pubblicamente. Nessuno lo saprà subito, ma prima o poi qualcuno potrebbe accorgersene.",
+      "choices": [
+        {
+          "id": "stay_consistent",
+          "label": "Resti coerente",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -5,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "consistency_proven"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "La coerenza riduce rischio reputazionale futuro e rafforza fiducia."
+        },
+        {
+          "id": "take_hidden_advantage",
+          "label": "Prendi il vantaggio",
+          "effects": {
+            "patrimony": 8,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "hidden_inconsistency"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Le incoerenze nascoste sono passività reputazionali: non pesano finché non emergono."
+        }
+      ],
+      "educationalConcepts": [
+        "integrity",
+        "reputation_liability"
+      ]
+    },
+    {
+      "id": "rep_hidden_inconsistency_exposed_01",
+      "title": "L’incoerenza emerge",
+      "pool": [
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "integrity_crisis",
+      "tags": [
+        "scandal",
+        "integrity",
+        "trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor"
+      ],
+      "requirements": {
+        "requiredFlags": [
+          "hidden_inconsistency"
+        ]
+      },
+      "weightBase": 7,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Qualcuno collega le tue parole pubbliche a una scelta privata. La critica non è l’errore: è l’ipocrisia.",
+      "choices": [
+        {
+          "id": "own_inconsistency",
+          "label": "Ammetti l’incoerenza",
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "integrity_repair"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Ammettere incoerenza protegge la possibilità di ricostruire fiducia."
+        },
+        {
+          "id": "spin_story",
+          "label": "Provi a riscrivere la storia",
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "narrative_manipulation"
+          ],
+          "educationalFeedback": "Manipolare il racconto può funzionare nel breve, ma aumenta danno se smentito.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 18,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "loyal_audience",
+                "add": 8
+              },
+              {
+                "flag": "transparency_report",
+                "add": -8
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 1
+          },
+          "failureEffects": {
+            "reputation": -3,
+            "flagsAdd": [
+              "public_backlash"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "integrity",
+        "trust_repair"
+      ]
+    },
+    {
+      "id": "rep_social_death_or_recovery_01",
+      "title": "Ultima soglia pubblica",
+      "pool": [
+        "reputation",
+        "crisis",
+        "terminal"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "final_crisis",
+      "tags": [
+        "social_death",
+        "recovery",
+        "crisis"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "maxReputation": 2,
+        "requiredFlagsAny": [
+          "social_death_risk",
+          "social_death_triggered",
+          "reputation_damage_deepens",
+          "public_scandal"
+        ]
+      },
+      "weightBase": 10,
+      "weightModifiers": [],
+      "cooldownYears": 2,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Se perdi ancora fiducia, non sarà un problema di immagine: nessuno vorrà più lavorare, investire o essere associato a te.",
+      "choices": [
+        {
+          "id": "accept_long_exile",
+          "label": "Accetti un lungo esilio pubblico",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 2,
+            "patrimony": -10,
+            "timeYears": 5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up2",
+            "patrimony": "down2",
+            "time": "very_high"
+          },
+          "flagsAdd": [
+            "reputation_exile",
+            "survived_social_death"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Alcuni recuperi richiedono anni e perdita economica reale."
+        },
+        {
+          "id": "gamble_on_comeback",
+          "label": "Tentativo disperato di comeback",
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "risk": "very_high",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "desperate_comeback"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2
+          },
+          "educationalFeedback": "Quando la reputazione è quasi a zero, la volatilità domina ogni scelta.",
+          "successCheck": {
+            "baseChance": 35,
+            "difficulty": 22,
+            "skillMultiplier": 4,
+            "reputationMultiplier": 4,
+            "socialClassMultiplier": 1,
+            "flagBonuses": [
+              {
+                "flag": "loyal_audience",
+                "add": 12
+              },
+              {
+                "flag": "public_retreat",
+                "add": 8
+              },
+              {
+                "flag": "crisis_pr_hired",
+                "add": 5
+              }
+            ]
+          },
+          "successEffects": {
+            "reputation": 3,
+            "flagsAdd": [
+              "comeback_story"
+            ]
+          },
+          "failureEffects": {
+            "reputation": -5,
+            "mentalHealth": -1,
+            "flagsAdd": [
+              "social_death_triggered"
+            ]
+          }
+        }
+      ],
+      "educationalConcepts": [
+        "social_death",
+        "recovery"
+      ]
+    },
+    {
+      "id": "rep_success_as_institution_01",
+      "title": "Il nome lavora per te",
+      "pool": [
+        "reputation",
+        "success",
+        "legacy"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "success",
+      "tags": [
+        "institutional",
+        "trust",
+        "dynasty"
+      ],
+      "lifePhases": [
+        "legacy",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minReputation": 9,
+        "minPatrimony": 70,
+        "requiredFlagsAny": [
+          "institutional_brand",
+          "dynasty_reputation_asset",
+          "trust_compound_asset",
+          "real_philanthropy"
+        ]
+      },
+      "weightBase": 3,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Il cognome apre porte anche quando non sei presente. La reputazione è diventata infrastruttura dinastica.",
+      "choices": [
+        {
+          "id": "transfer_to_dynasty",
+          "label": "La trasferisci alla dinastia",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 8,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "time": "high"
+          },
+          "flagsAdd": [
+            "reputation_dinasty_asset",
+            "succession_brand_ready"
+          ],
+          "trajectoryEffects": {
+            "heir": 2,
+            "reputation": 2
+          },
+          "educationalFeedback": "Il massimo valore della reputazione è quando diventa trasferibile e non dipende da una sola persona."
+        },
+        {
+          "id": "use_for_personal_power",
+          "label": "La usi per potere personale",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 12,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up2",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "personal_power_peak"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3
+          },
+          "educationalFeedback": "Il potere personale può crescere più velocemente del capitale dinastico, ma resta meno ereditabile."
+        }
+      ],
+      "educationalConcepts": [
+        "institutional_reputation",
+        "dynasty_asset"
+      ]
+    },
+    {
+      "id": "rep_bridge_from_corporate_01",
+      "title": "Volto della compagnia",
+      "pool": [
+        "reputation",
+        "corporate",
+        "bridge"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "bridge",
+      "tags": [
+        "corporate",
+        "media",
+        "public_profile"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "ceo",
+        "employee"
+      ],
+      "requirements": {
+        "minReputation": 5,
+        "requiredFlagsAny": [
+          "public_speaking",
+          "executive_track",
+          "high_visibility_project",
+          "professional_ceo"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "L’azienda vuole che tu diventi il volto pubblico di una nuova iniziativa. Il progetto è corporate, ma il nome che crescerà sarà il tuo.",
+      "choices": [
+        {
+          "id": "become_face",
+          "label": "Accetti visibilità",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "corporate_public_face",
+            "personal_brand"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3,
+            "corporate": 1
+          },
+          "educationalFeedback": "La reputazione costruita dentro un’organizzazione può diventare capitale personale."
+        },
+        {
+          "id": "stay_operator",
+          "label": "Resti operativo dietro le quinte",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "operator_identity"
+          ],
+          "trajectoryEffects": {
+            "corporate": 1
+          },
+          "educationalFeedback": "Non ogni carriera di valore richiede esposizione pubblica."
+        }
+      ],
+      "educationalConcepts": [
+        "career_capital",
+        "personal_brand"
+      ]
+    },
+    {
+      "id": "rep_bridge_from_founder_01",
+      "title": "Founder mediatico",
+      "pool": [
+        "reputation",
+        "founder",
+        "bridge"
+      ],
+      "storyline": "reputation_as_capital",
+      "beat": "bridge",
+      "tags": [
+        "founder",
+        "media",
+        "personal_brand"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "requiredFlagsAny": [
+          "startup_success",
+          "vc_backed",
+          "exit_done",
+          "public_founder",
+          "media_attention"
+        ]
+      },
+      "weightBase": 5,
+      "weightModifiers": [],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "I media non raccontano più solo l’azienda: raccontano te. La startup diventa una parte della tua identità pubblica.",
+      "choices": [
+        {
+          "id": "embrace_media_founder",
+          "label": "Abbracci il ruolo pubblico",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 4,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "personal_brand",
+            "public_founder",
+            "media_attention"
+          ],
+          "trajectoryEffects": {
+            "reputation": 3,
+            "founder": 1
+          },
+          "educationalFeedback": "Il founder mediatico raccoglie più capitale sociale, ma diventa più esposto agli errori."
+        },
+        {
+          "id": "keep_company_center",
+          "label": "Metti l’azienda al centro",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "company_over_persona"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ridurre la personalizzazione può rendere l’azienda meno fragile al tuo destino pubblico."
+        }
+      ],
+      "educationalConcepts": [
+        "founder_brand",
+        "key_person_risk"
+      ]
+    }
+  ]
+}

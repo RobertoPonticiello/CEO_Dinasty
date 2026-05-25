@@ -1,0 +1,3673 @@
+{
+  "contentPackId": "dynasty_ceo_block_07_ethical_builder",
+  "schemaVersion": "1.0.0",
+  "language": "it",
+  "title": "Blocco 7 — Costruttore Etico",
+  "description": "Storyline modulare su crescita sostenibile, team sano, capitale paziente, rifiuto di pratiche manipolative, reputazione fondata sulla fiducia e passaggio da impresa responsabile a dinastia rispettata.",
+  "designNotes": [
+    "Questo blocco non è una modalità selezionabile: emerge da scelte ripetute orientate a sostenibilità, fiducia, governance e rifiuto di crescita tossica.",
+    "Le carte privilegiano tradeoff tra crescita rapida e protezione di reputazione, cultura, salute mentale e capitale umano.",
+    "Il blocco deve essere compatibile con founder, corporate, investor e legacy; funziona come traiettoria primaria o secondaria.",
+    "L'obiettivo educativo è far capire che l'etica non è gratis: costa tempo e capitale, ma può ridurre rischi sistemici e aumentare fiducia di lungo periodo."
+  ],
+  "taxonomies": {
+    "storyline": "ethical_builder",
+    "beats": [
+      "entry",
+      "team",
+      "temptation",
+      "capital",
+      "operations",
+      "trust",
+      "governance",
+      "pressure",
+      "crisis",
+      "reward",
+      "legacy",
+      "ending"
+    ],
+    "mainFlagsProduced": [
+      "mission_driven_start",
+      "fair_employment_culture",
+      "refused_dark_pattern",
+      "trusted_product",
+      "patient_capital",
+      "mission_protected",
+      "ethical_supply_chain",
+      "transparency_culture",
+      "benefit_company",
+      "trusted_brand",
+      "sustainable_team_culture",
+      "culture_audit_done",
+      "loyal_customer_base",
+      "accessible_pricing",
+      "privacy_first",
+      "impact_measured",
+      "public_accountability",
+      "community_advocates",
+      "slow_growth_committed",
+      "mission_recentered",
+      "certified_ethics",
+      "stakeholder_board",
+      "responsible_automation",
+      "employee_ownership",
+      "profit_sharing",
+      "mission_safe_exit",
+      "impact_portfolio",
+      "real_foundation",
+      "heir_ethics_educated",
+      "institutional_trust",
+      "internal_accountability",
+      "governance_reinforced",
+      "high_trust_team",
+      "values_survived_crisis",
+      "respected_dynasty"
+    ],
+    "educationalConcepts": [
+      "cash_flow",
+      "community_trust",
+      "delegation",
+      "downside_protection",
+      "employee_retention",
+      "ethical_growth",
+      "governance",
+      "impact_measurement",
+      "long_term_compounding",
+      "mission_drift",
+      "opportunity_cost",
+      "patient_capital",
+      "pricing_power",
+      "privacy_principles",
+      "reputation_risk",
+      "responsible_ai",
+      "stakeholder_trust",
+      "supplier_risk",
+      "sustainability"
+    ]
+  },
+  "cards": [
+    {
+      "id": "ethical_mission_choice_01",
+      "title": "La missione prima del margine",
+      "pool": [
+        "ethical",
+        "startup",
+        "identity"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "entry",
+      "tags": [
+        "ethical_growth",
+        "mission",
+        "opportunity_cost"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "founder",
+        "employee",
+        "student"
+      ],
+      "requirements": {
+        "minSkills": 2
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "trajectory",
+          "trajectory": "founder",
+          "operator": ">=",
+          "value": 4,
+          "add": 2
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Hai trovato un problema reale da risolvere. Puoi costruire un prodotto utile anche se meno redditizio, oppure inseguire subito il segmento più profittevole.",
+      "choices": [
+        {
+          "id": "build_useful",
+          "label": "Parti dal bisogno reale",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -4,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mission_driven_start"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "founder": 1
+          },
+          "educationalFeedback": "Un prodotto utile può crescere più lentamente, ma costruisce fiducia e apprendimento reale.",
+          "statusTransition": "founder"
+        },
+        {
+          "id": "follow_margin",
+          "label": "Segui il margine più alto",
+          "effects": {
+            "patrimony": 6,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "margin_first_start"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -1
+          },
+          "educationalFeedback": "Il margine immediato può accelerare la crescita, ma non sempre costruisce fiducia duratura.",
+          "statusTransition": "founder"
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "opportunity_cost"
+      ]
+    },
+    {
+      "id": "ethical_fair_hiring_01",
+      "title": "Il primo contratto giusto",
+      "pool": [
+        "ethical",
+        "team",
+        "startup"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "team",
+      "tags": [
+        "employee_retention",
+        "ethical_growth",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 15
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": null,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Stai assumendo la prima persona chiave. Puoi pagarla poco promettendo futuro, oppure offrire condizioni più eque e rallentare la cassa.",
+      "choices": [
+        {
+          "id": "fair_terms",
+          "label": "Offri condizioni eque",
+          "effects": {
+            "patrimony": -6,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "fair_employment_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Pagare bene riduce la cassa oggi, ma può aumentare lealtà, qualità e reputazione."
+        },
+        {
+          "id": "cheap_terms",
+          "label": "Massimizzi il risparmio",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "underpaid_team"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -2
+          },
+          "educationalFeedback": "Risparmiare sul capitale umano può aumentare fragilità organizzativa e turnover."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "employee_retention",
+        "ethical_growth"
+      ]
+    },
+    {
+      "id": "ethical_dark_pattern_01",
+      "title": "La metrica facile",
+      "pool": [
+        "ethical",
+        "growth",
+        "risk"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "temptation",
+      "tags": [
+        "ethical_growth",
+        "reputation_risk",
+        "mission_drift"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Una modifica all’interfaccia aumenta conversione e retention, ma sfrutta confusione e dipendenza. I numeri migliorerebbero subito.",
+      "choices": [
+        {
+          "id": "refuse_dark",
+          "label": "Rifiuti il dark pattern",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -5,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "refused_dark_pattern",
+            "trusted_product"
+          ],
+          "trajectoryEffects": {
+            "ethical": 4
+          },
+          "educationalFeedback": "Rinunciare a crescita manipolativa può proteggere fiducia e reputazione nel lungo periodo."
+        },
+        {
+          "id": "ship_dark",
+          "label": "Lo lanci comunque",
+          "effects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "dark_pattern_used",
+            "mission_drift"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -3,
+            "reputation": 1
+          },
+          "educationalFeedback": "Le pratiche manipolative possono creare crescita rapida, ma aprono rischio reputazionale e regolatorio."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "mission_drift",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "ethical_patient_capital_01",
+      "title": "Capitale paziente",
+      "pool": [
+        "ethical",
+        "finance",
+        "investors"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "capital",
+      "tags": [
+        "patient_capital",
+        "governance",
+        "ethical_growth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 5,
+        "minSkills": 3
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "startup_success",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un investitore meno aggressivo offre meno soldi, ma più tempo e meno pressione. Un fondo tradizionale offre una cifra più alta e obiettivi duri.",
+      "choices": [
+        {
+          "id": "choose_patient",
+          "label": "Scegli capitale paziente",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "patient_capital",
+            "mission_protected"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Non tutto il capitale è uguale: anche le condizioni influenzano la direzione dell’azienda."
+        },
+        {
+          "id": "choose_fast_vc",
+          "label": "Accetti il fondo aggressivo",
+          "effects": {
+            "patrimony": 18,
+            "reputation": 2,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "aggressive_capital",
+            "investor_pressure"
+          ],
+          "trajectoryEffects": {
+            "founder": 3,
+            "ethical": -1
+          },
+          "educationalFeedback": "Capitale più veloce può accelerare, ma aumenta pressione e rischio di mission drift."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "governance",
+        "patient_capital"
+      ]
+    },
+    {
+      "id": "ethical_supplier_choice_01",
+      "title": "Il fornitore invisibile",
+      "pool": [
+        "ethical",
+        "operations"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "operations",
+      "tags": [
+        "supplier_risk",
+        "reputation_risk",
+        "ethical_growth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "minPatrimony": 20
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Un fornitore economico riduce i costi, ma circolano dubbi sulle sue pratiche. L’alternativa è più cara e trasparente.",
+      "choices": [
+        {
+          "id": "transparent_supplier",
+          "label": "Scegli il fornitore trasparente",
+          "effects": {
+            "patrimony": -5,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "ethical_supply_chain"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "La catena di fornitura è parte della reputazione: anche ciò che non si vede può emergere."
+        },
+        {
+          "id": "cheap_supplier",
+          "label": "Scegli il fornitore economico",
+          "effects": {
+            "patrimony": 7,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "supplier_risk_open"
+          ],
+          "trajectoryEffects": {
+            "ethical": -1
+          },
+          "educationalFeedback": "Il risparmio operativo può nascondere rischi reputazionali futuri."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "reputation_risk",
+        "supplier_risk"
+      ]
+    },
+    {
+      "id": "ethical_transparency_report_01",
+      "title": "Report di trasparenza",
+      "pool": [
+        "ethical",
+        "reputation"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "trust",
+      "tags": [
+        "stakeholder_trust",
+        "community_trust",
+        "reputation_risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive"
+      ],
+      "requirements": {
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "trajectory",
+          "trajectory": "reputation",
+          "operator": ">=",
+          "value": 4,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "La tua crescita inizia a interessare clienti, dipendenti e media. Puoi pubblicare dati scomodi o continuare a raccontare solo successi.",
+      "choices": [
+        {
+          "id": "publish_report",
+          "label": "Pubblici il report completo",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "transparency_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "La trasparenza costa, ma può trasformare fiducia in capitale reputazionale."
+        },
+        {
+          "id": "success_story_only",
+          "label": "Racconti solo i successi",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 2,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "selective_transparency"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Nascondere le fragilità può funzionare a breve, ma aumenta il rischio di incoerenza pubblica."
+        }
+      ],
+      "educationalConcepts": [
+        "community_trust",
+        "reputation_risk",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_benefit_status_01",
+      "title": "Società benefit",
+      "pool": [
+        "ethical",
+        "governance"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "governance",
+      "tags": [
+        "governance",
+        "ethical_growth",
+        "stakeholder_trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 30,
+        "minReputation": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Un consulente propone di formalizzare l’impegno sociale dell’azienda. Sarà più costoso e vincolante, ma renderà la missione credibile.",
+      "choices": [
+        {
+          "id": "become_benefit",
+          "label": "Formalizzi la missione",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -6,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "benefit_company",
+            "mission_locked"
+          ],
+          "trajectoryEffects": {
+            "ethical": 4
+          },
+          "educationalFeedback": "La governance può proteggere la missione quando arrivano pressioni economiche."
+        },
+        {
+          "id": "stay_flexible",
+          "label": "Rimani flessibile",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mission_flexible"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "La flessibilità preserva opzioni, ma può rendere i principi meno credibili."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "governance",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_competitor_aggressive_01",
+      "title": "Il concorrente spietato",
+      "pool": [
+        "ethical",
+        "competition"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "pressure",
+      "tags": [
+        "ethical_growth",
+        "reputation_risk",
+        "pricing_power"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 4
+      },
+      "weightBase": 7,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un concorrente copia il prodotto e usa pratiche aggressive. Il mercato sembra premiarlo.",
+      "choices": [
+        {
+          "id": "match_aggression",
+          "label": "Rispondi allo stesso modo",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "competitive_aggression",
+            "mission_drift"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -2
+          },
+          "educationalFeedback": "Imitare pratiche aggressive può proteggere quote di mercato, ma erode differenziazione e fiducia."
+        },
+        {
+          "id": "double_trust",
+          "label": "Raddoppi sulla fiducia",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -6,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "trusted_brand"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "La reputazione può diventare vantaggio competitivo, ma richiede tempo per accumularsi."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "pricing_power",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "ethical_team_burnout_01",
+      "title": "Il team sta cedendo",
+      "pool": [
+        "ethical",
+        "team",
+        "crisis"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "crisis",
+      "tags": [
+        "employee_retention",
+        "sustainability",
+        "delegation"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "maxMentalHealth": 6
+      },
+      "weightBase": 8,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "Il team regge ancora, ma i messaggi notturni e le scadenze continue stanno consumando tutti.",
+      "choices": [
+        {
+          "id": "slow_down_team",
+          "label": "Rallenti il ritmo",
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 1,
+            "patrimony": -6,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "sustainable_team_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "La sostenibilità del team è parte della capacità produttiva, non un premio morale."
+        },
+        {
+          "id": "push_team",
+          "label": "Spingi ancora",
+          "effects": {
+            "patrimony": 9,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "team_burnout_risk"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -2
+          },
+          "educationalFeedback": "Consumare il team può produrre risultati immediati, ma aumenta turnover e fragilità."
+        }
+      ],
+      "educationalConcepts": [
+        "delegation",
+        "employee_retention",
+        "sustainability"
+      ]
+    },
+    {
+      "id": "ethical_employee_leaves_01",
+      "title": "Una persona chiave se ne va",
+      "pool": [
+        "ethical",
+        "team"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "consequence",
+      "tags": [
+        "employee_retention",
+        "sustainability",
+        "reputation_risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "team_burnout_risk",
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "underpaid_team",
+          "add": 5
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Una persona chiave lascia l’azienda. Dice che non è una questione di stipendio: è il modo in cui si lavora.",
+      "choices": [
+        {
+          "id": "listen_exit",
+          "label": "Trasformi l’uscita in audit interno",
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "culture_audit_done"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Le uscite volontarie possono rivelare rischi organizzativi prima che diventino crisi."
+        },
+        {
+          "id": "replace_fast",
+          "label": "La sostituisci in fretta",
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "ignored_culture_warning"
+          ],
+          "trajectoryEffects": {
+            "ethical": -1
+          },
+          "educationalFeedback": "Sostituire persone senza capire perché se ne vanno può riprodurre il problema."
+        }
+      ],
+      "educationalConcepts": [
+        "employee_retention",
+        "reputation_risk",
+        "sustainability"
+      ]
+    },
+    {
+      "id": "ethical_customer_trust_01",
+      "title": "Clienti che restano",
+      "pool": [
+        "ethical",
+        "customers"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "reward",
+      "tags": [
+        "community_trust",
+        "long_term_compounding",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minReputation": 6
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "trusted_brand",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "sustainable_team_culture",
+          "add": 2
+        }
+      ],
+      "cooldownYears": 4,
+      "maxOccurrences": 3,
+      "priority": "B",
+      "text": "I clienti non crescono in modo esplosivo, ma restano. La fiducia inizia a generare ricavi prevedibili.",
+      "choices": [
+        {
+          "id": "reinvest_service",
+          "label": "Reinvesti nel servizio",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "loyal_customer_base"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Ricavi prevedibili e fiducia riducono dipendenza da hype e capitale esterno."
+        },
+        {
+          "id": "monetize_harder",
+          "label": "Alzi i prezzi aggressivamente",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "pricing_backlash_risk"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "La fiducia accumulata può essere monetizzata, ma abusarne può distruggerla."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "community_trust",
+        "long_term_compounding"
+      ]
+    },
+    {
+      "id": "ethical_accessibility_choice_01",
+      "title": "Prezzo accessibile",
+      "pool": [
+        "ethical",
+        "pricing"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "pricing",
+      "tags": [
+        "pricing_power",
+        "ethical_growth",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Il prodotto funziona. Puoi prezzarlo per massimizzare margine o mantenerlo accessibile a più persone.",
+      "choices": [
+        {
+          "id": "accessible_price",
+          "label": "Mantieni prezzo accessibile",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -3,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "accessible_pricing"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Il prezzo comunica valori: accessibilità e margine spingono il business in direzioni diverse."
+        },
+        {
+          "id": "premium_price",
+          "label": "Massimizzi il margine",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 0,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "premium_positioning"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Prezzi più alti possono creare sostenibilità, ma cambiano pubblico e responsabilità."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "ethical_growth",
+        "pricing_power"
+      ]
+    },
+    {
+      "id": "ethical_privacy_data_01",
+      "title": "Dati che potresti usare",
+      "pool": [
+        "ethical",
+        "privacy",
+        "data"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "temptation",
+      "tags": [
+        "privacy_principles",
+        "reputation_risk",
+        "ethical_growth"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive"
+      ],
+      "requirements": {
+        "minSkills": 3
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "I dati degli utenti permetterebbero targeting più preciso. Legalmente puoi farlo. Eticamente è meno chiaro.",
+      "choices": [
+        {
+          "id": "limit_data",
+          "label": "Limiti l’uso dei dati",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -5,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "privacy_first"
+          ],
+          "trajectoryEffects": {
+            "ethical": 4
+          },
+          "educationalFeedback": "La fiducia sulla privacy può diventare asset reputazionale, anche se limita monetizzazione."
+        },
+        {
+          "id": "exploit_data",
+          "label": "Sfrutti i dati al massimo",
+          "effects": {
+            "patrimony": 10,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "privacy_risk_open"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -3
+          },
+          "educationalFeedback": "Usare dati in modo aggressivo può aumentare ricavi, ma espone a perdita di fiducia e regolazione."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "privacy_principles",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "ethical_impact_measurement_01",
+      "title": "Misurare l’impatto",
+      "pool": [
+        "ethical",
+        "impact"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "impact",
+      "tags": [
+        "impact_measurement",
+        "stakeholder_trust",
+        "governance"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive"
+      ],
+      "requirements": {
+        "minReputation": 6
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Tutti parlano del tuo impatto, ma pochi numeri lo dimostrano. Puoi misurarlo seriamente o continuare con storytelling.",
+      "choices": [
+        {
+          "id": "measure_impact",
+          "label": "Misuri seriamente",
+          "effects": {
+            "skills": 1,
+            "reputation": 2,
+            "patrimony": -5,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up2",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "impact_measured"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "Misurare l’impatto riduce retorica e aumenta credibilità."
+        },
+        {
+          "id": "storytelling_only",
+          "label": "Continui con storytelling",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "impact_washing_risk"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Raccontare impatto senza misurarlo crea rischio di incoerenza pubblica."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "impact_measurement",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_greenwashing_accusation_01",
+      "title": "Accusa di facciata",
+      "pool": [
+        "ethical",
+        "reputation",
+        "crisis"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "crisis",
+      "tags": [
+        "reputation_risk",
+        "stakeholder_trust",
+        "impact_measurement"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive",
+        "investor"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "impact_washing_risk",
+          "add": 8
+        },
+        {
+          "type": "flag",
+          "flag": "selective_transparency",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "impact_measured",
+          "add": -3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Un giornalista sostiene che il tuo impegno etico sia solo marketing. La storia inizia a circolare.",
+      "choices": [
+        {
+          "id": "open_books",
+          "label": "Apri i dati",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -4,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "public_accountability"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La trasparenza può contenere una crisi se esistono dati reali a supporto."
+        },
+        {
+          "id": "dismiss_attack",
+          "label": "Liquidala come attacco",
+          "effects": {
+            "reputation": -1,
+            "patrimony": 0,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "defensive_pr_crisis"
+          ],
+          "trajectoryEffects": {
+            "ethical": -1
+          },
+          "educationalFeedback": "Negare senza prove può trasformare una critica in crisi reputazionale."
+        }
+      ],
+      "educationalConcepts": [
+        "impact_measurement",
+        "reputation_risk",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_community_support_01",
+      "title": "La community ti difende",
+      "pool": [
+        "ethical",
+        "reputation",
+        "community"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "reward",
+      "tags": [
+        "community_trust",
+        "stakeholder_trust",
+        "long_term_compounding"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "public_figure"
+      ],
+      "requirements": {
+        "minReputation": 6
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "trusted_brand",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "transparency_culture",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Durante una critica pubblica, alcuni clienti e dipendenti difendono spontaneamente il tuo lavoro. La fiducia accumulata parla per te.",
+      "choices": [
+        {
+          "id": "thank_community",
+          "label": "Ringrazi e resti coerente",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 1,
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "community_advocates"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 1
+          },
+          "educationalFeedback": "La fiducia accumulata nel tempo può funzionare come protezione reputazionale."
+        },
+        {
+          "id": "exploit_moment",
+          "label": "Usi il momento per vendere",
+          "effects": {
+            "patrimony": 6,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "trust_monetized_too_fast"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Monetizzare troppo rapidamente la fiducia può trasformare alleati in pubblico cinico."
+        }
+      ],
+      "educationalConcepts": [
+        "community_trust",
+        "long_term_compounding",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_slow_growth_pressure_01",
+      "title": "Troppo lento per il mercato",
+      "pool": [
+        "ethical",
+        "growth"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "pressure",
+      "tags": [
+        "patient_capital",
+        "opportunity_cost",
+        "sustainability"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "patient_capital",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 3,
+      "priority": "A",
+      "text": "La crescita sostenibile funziona, ma un concorrente più aggressivo sta attirando capitale e attenzione. Il mercato premia la velocità.",
+      "choices": [
+        {
+          "id": "stay_slow",
+          "label": "Rimani sostenibile",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -4,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "slow_growth_committed"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "La sostenibilità può ridurre velocità e visibilità, ma aumenta resilienza."
+        },
+        {
+          "id": "accelerate_now",
+          "label": "Acceleri la crescita",
+          "effects": {
+            "patrimony": 9,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "growth_pressure_accepted"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -1
+          },
+          "educationalFeedback": "Accelerare sotto pressione può funzionare, ma spesso importa fragilità nel sistema."
+        }
+      ],
+      "educationalConcepts": [
+        "opportunity_cost",
+        "patient_capital",
+        "sustainability"
+      ]
+    },
+    {
+      "id": "ethical_mission_drift_01",
+      "title": "La missione si piega",
+      "pool": [
+        "ethical",
+        "governance",
+        "crisis"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "drift",
+      "tags": [
+        "mission_drift",
+        "governance",
+        "reputation_risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {},
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "mission_drift",
+          "add": 6
+        },
+        {
+          "type": "flag",
+          "flag": "aggressive_capital",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "growth_pressure_accepted",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Le decisioni quotidiane stanno allontanando l’azienda dalla missione iniziale. Nessun singolo passo sembra grave, ma la direzione è cambiata.",
+      "choices": [
+        {
+          "id": "correct_course",
+          "label": "Correggi la rotta",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -7,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mission_recentered"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Le derive strategiche si correggono prima che diventino identità aziendale."
+        },
+        {
+          "id": "accept_drift",
+          "label": "Accetti la nuova direzione",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mission_drift_confirmed"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -2
+          },
+          "educationalFeedback": "Quando la missione cambia senza ammetterlo, la fiducia diventa fragile."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "mission_drift",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "ethical_certification_burden_01",
+      "title": "Certificazione costosa",
+      "pool": [
+        "ethical",
+        "operations"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "governance",
+      "tags": [
+        "governance",
+        "stakeholder_trust",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "minPatrimony": 25
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Una certificazione indipendente potrebbe aumentare fiducia, ma assorbe tempo, denaro e attenzione.",
+      "choices": [
+        {
+          "id": "certify",
+          "label": "Ottieni la certificazione",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -7,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "certified_ethics"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Le certificazioni non sostituiscono l’etica, ma rendono verificabili alcune promesse."
+        },
+        {
+          "id": "skip_certify",
+          "label": "Rimandi",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": 1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "certification_delayed"
+          ],
+          "trajectoryEffects": {
+            "ethical": 0
+          },
+          "educationalFeedback": "Rimandare controlli esterni preserva cassa, ma lascia la fiducia più dipendente dalla parola."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "governance",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_stakeholder_board_01",
+      "title": "Un consiglio scomodo",
+      "pool": [
+        "ethical",
+        "governance"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "governance",
+      "tags": [
+        "governance",
+        "stakeholder_trust",
+        "sustainability"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "executive",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 6,
+        "minPatrimony": 40
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Ti propongono un advisory board con clienti, dipendenti e investitori pazienti. Potrebbe rallentare decisioni, ma ridurre errori ciechi.",
+      "choices": [
+        {
+          "id": "create_board",
+          "label": "Crei il consiglio",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -5,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "stakeholder_board"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Una governance più ampia riduce velocità, ma aumenta qualità delle decisioni."
+        },
+        {
+          "id": "keep_control",
+          "label": "Mantieni controllo diretto",
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "centralized_control"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Il controllo totale accelera, ma concentra il rischio decisionale su una sola persona."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "stakeholder_trust",
+        "sustainability"
+      ]
+    },
+    {
+      "id": "ethical_responsible_ai_01",
+      "title": "Automazione responsabile",
+      "pool": [
+        "ethical",
+        "technology"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "technology",
+      "tags": [
+        "responsible_ai",
+        "employee_retention",
+        "reputation_risk"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive"
+      ],
+      "requirements": {
+        "minSkills": 4
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Una nuova automazione ridurrebbe costi e personale. Puoi implementarla in silenzio o accompagnarla con formazione e transizione.",
+      "choices": [
+        {
+          "id": "responsible_transition",
+          "label": "Accompagni la transizione",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": -5,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "responsible_automation"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Automazione e capitale umano non sono opposti se la transizione viene progettata."
+        },
+        {
+          "id": "silent_cut",
+          "label": "Tagli rapidamente",
+          "effects": {
+            "patrimony": 9,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "automation_backlash_risk"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -2
+          },
+          "educationalFeedback": "Automatizzare senza gestire le conseguenze può produrre efficienza e backlash."
+        }
+      ],
+      "educationalConcepts": [
+        "employee_retention",
+        "reputation_risk",
+        "responsible_ai"
+      ]
+    },
+    {
+      "id": "ethical_employee_ownership_01",
+      "title": "Quote ai dipendenti",
+      "pool": [
+        "ethical",
+        "team",
+        "equity"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "ownership",
+      "tags": [
+        "employee_retention",
+        "governance",
+        "long_term_compounding"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 30
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Puoi riservare una quota reale al team. Ti diluisce, ma rende le persone parte del risultato.",
+      "choices": [
+        {
+          "id": "share_equity",
+          "label": "Condividi equity",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 1,
+            "patrimony": -6,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "employee_ownership"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Condividere valore riduce quota individuale, ma può aumentare allineamento e permanenza."
+        },
+        {
+          "id": "keep_equity",
+          "label": "Mantieni le quote",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "founder_kept_equity"
+          ],
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Massimizzare la quota personale può aumentare rendimento, ma riduce allineamento collettivo."
+        }
+      ],
+      "educationalConcepts": [
+        "employee_retention",
+        "governance",
+        "long_term_compounding"
+      ]
+    },
+    {
+      "id": "ethical_profit_sharing_01",
+      "title": "Bonus trasparente",
+      "pool": [
+        "ethical",
+        "team"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "reward",
+      "tags": [
+        "employee_retention",
+        "stakeholder_trust",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minPatrimony": 25
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 3,
+      "priority": "B",
+      "text": "L’anno è andato bene. Puoi distribuire parte del risultato o tenerlo per accelerare la crescita.",
+      "choices": [
+        {
+          "id": "share_profit",
+          "label": "Condividi il risultato",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": -5,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "profit_sharing"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La distribuzione del valore può rafforzare fiducia interna e reputazione."
+        },
+        {
+          "id": "retain_all",
+          "label": "Reinvesti tutto",
+          "effects": {
+            "patrimony": 7,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "retained_all_profits"
+          ],
+          "trajectoryEffects": {
+            "founder": 1
+          },
+          "educationalFeedback": "Reinvestire massimizza crescita, ma può generare distanza tra leadership e team."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "employee_retention",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_regenerative_exit_01",
+      "title": "Acquisizione con condizioni",
+      "pool": [
+        "ethical",
+        "exit"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "exit",
+      "tags": [
+        "governance",
+        "stakeholder_trust",
+        "mission_drift"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo",
+        "founder"
+      ],
+      "requirements": {
+        "minPatrimony": 50,
+        "minReputation": 6
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "trusted_brand",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "benefit_company",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Un acquirente vuole comprare l’azienda. Offre molto, ma potrebbe smantellare cultura e missione.",
+      "choices": [
+        {
+          "id": "sell_with_terms",
+          "label": "Vendi con condizioni",
+          "effects": {
+            "patrimony": 18,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mission_safe_exit",
+            "exit_done"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Un’exit può preservare valore non finanziario se le condizioni sono negoziate."
+        },
+        {
+          "id": "sell_max_price",
+          "label": "Massimizzi il prezzo",
+          "effects": {
+            "patrimony": 28,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "max_price_exit",
+            "exit_done",
+            "mission_sold"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -2
+          },
+          "educationalFeedback": "Massimizzare il prezzo può sacrificare cultura, team e reputazione futura."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "mission_drift",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_impact_investor_01",
+      "title": "Investitore a impatto",
+      "pool": [
+        "ethical",
+        "investor"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "investing",
+      "tags": [
+        "impact_measurement",
+        "patient_capital",
+        "downside_protection"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "investor",
+        "ceo",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 60,
+        "minSkills": 5
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Dopo anni di lavoro, puoi investire in aziende coerenti con i tuoi principi. Il rendimento atteso è più lento ma più stabile.",
+      "choices": [
+        {
+          "id": "impact_portfolio",
+          "label": "Costruisci portafoglio a impatto",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 2,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "impact_portfolio"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "Investire non significa solo cercare rendimento massimo: anche rischio, orizzonte e valori contano."
+        },
+        {
+          "id": "highest_yield",
+          "label": "Cerca rendimento massimo",
+          "effects": {
+            "patrimony": 8,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "yield_first_portfolio"
+          ],
+          "trajectoryEffects": {
+            "leverage": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Rendimento più alto spesso porta rischi meno visibili."
+        }
+      ],
+      "educationalConcepts": [
+        "downside_protection",
+        "impact_measurement",
+        "patient_capital"
+      ]
+    },
+    {
+      "id": "ethical_foundation_real_01",
+      "title": "Fondazione o vanità",
+      "pool": [
+        "ethical",
+        "legacy",
+        "reputation"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "legacy",
+      "tags": [
+        "impact_measurement",
+        "community_trust",
+        "reputation_risk"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 70,
+        "minReputation": 6
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "B",
+      "text": "Puoi creare una fondazione familiare. Può essere uno strumento reale di impatto o solo una targa col tuo nome.",
+      "choices": [
+        {
+          "id": "real_foundation",
+          "label": "La rendi operativa e misurabile",
+          "effects": {
+            "reputation": 2,
+            "patrimony": -8,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "real_foundation",
+            "impact_measured"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3,
+            "reputation": 1
+          },
+          "educationalFeedback": "Una fondazione credibile richiede governance, metriche e capitale dedicato."
+        },
+        {
+          "id": "vanity_foundation",
+          "label": "La usi come immagine",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "vanity_foundation",
+            "impact_washing_risk"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "La filantropia cosmetica può aumentare visibilità ma espone a accuse di incoerenza."
+        }
+      ],
+      "educationalConcepts": [
+        "community_trust",
+        "impact_measurement",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "ethical_heir_values_01",
+      "title": "Trasmettere valori all’erede",
+      "pool": [
+        "ethical",
+        "heir",
+        "legacy"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "legacy",
+      "tags": [
+        "stewardship",
+        "governance",
+        "human_capital"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 40
+      },
+      "weightBase": 6,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "Hai costruito capitale e principi. Puoi insegnare all’erede come gestirli o lasciargli solo asset e racconti.",
+      "choices": [
+        {
+          "id": "teach_values",
+          "label": "Lo coinvolgi nelle decisioni reali",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -3,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "heir_ethics_educated",
+            "heir_prepared"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La cultura patrimoniale si trasmette con pratica, non con slogan."
+        },
+        {
+          "id": "leave_assets",
+          "label": "Gli lasci libertà completa",
+          "effects": {
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "heir_values_unstructured"
+          ],
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "Lasciare capitale senza criteri aumenta libertà, ma anche rischio di dispersione."
+        }
+      ],
+      "educationalConcepts": [
+        "governance"
+      ]
+    },
+    {
+      "id": "ethical_public_policy_01",
+      "title": "Invito al tavolo pubblico",
+      "pool": [
+        "ethical",
+        "policy",
+        "reputation"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "institutionalization",
+      "tags": [
+        "stakeholder_trust",
+        "governance",
+        "reputation_risk"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "executive",
+        "investor",
+        "public_figure"
+      ],
+      "requirements": {
+        "minReputation": 8
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 4,
+          "add": 4
+        },
+        {
+          "type": "trajectory",
+          "trajectory": "reputation",
+          "operator": ">=",
+          "value": 5,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Ti invitano a un tavolo pubblico su impresa responsabile. Puoi contribuire seriamente o usarlo come vetrina.",
+      "choices": [
+        {
+          "id": "contribute_policy",
+          "label": "Contribuisci con dati e proposte",
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": -2,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "institutional_trust"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 2
+          },
+          "educationalFeedback": "La reputazione istituzionale richiede competenza verificabile, non solo visibilità."
+        },
+        {
+          "id": "use_stage",
+          "label": "Usi il palco per visibilità",
+          "effects": {
+            "reputation": 1,
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "policy_stage_used"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "La visibilità pubblica senza sostanza può diventare rischio reputazionale."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "reputation_risk",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_whistleblower_internal_01",
+      "title": "Segnalazione interna",
+      "pool": [
+        "ethical",
+        "crisis",
+        "governance"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "crisis",
+      "tags": [
+        "governance",
+        "reputation_risk",
+        "stakeholder_trust"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "founder",
+        "ceo",
+        "executive"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "underpaid_team",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "supplier_risk_open",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "privacy_risk_open",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Una segnalazione interna indica una pratica scorretta. Potresti gestirla davvero o chiuderla prima che diventi pubblica.",
+      "choices": [
+        {
+          "id": "investigate",
+          "label": "Apri un’indagine vera",
+          "effects": {
+            "reputation": 1,
+            "patrimony": -5,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "internal_accountability"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "I sistemi sani trattano le segnalazioni come informazioni, non come minacce."
+        },
+        {
+          "id": "silence",
+          "label": "La insabbi",
+          "effects": {
+            "patrimony": 2,
+            "reputation": 0,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "whistleblower_risk"
+          ],
+          "trajectoryEffects": {
+            "ethical": -3
+          },
+          "educationalFeedback": "Insabbiare riduce danni immediati, ma crea rischio reputazionale esplosivo."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "reputation_risk",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_scandal_prevented_01",
+      "title": "La crisi che non esplode",
+      "pool": [
+        "ethical",
+        "reward"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "reward",
+      "tags": [
+        "governance",
+        "stakeholder_trust",
+        "downside_protection"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive",
+        "investor"
+      ],
+      "requirements": {},
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "stakeholder_board",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "internal_accountability",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "transparency_culture",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Una possibile crisi viene intercettata prima di diventare pubblica. Le regole scomode che avevi creato funzionano.",
+      "choices": [
+        {
+          "id": "reinforce_system",
+          "label": "Rafforzi il sistema",
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "governance_reinforced"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "La prevenzione raramente fa notizia, ma protegge patrimonio e reputazione."
+        },
+        {
+          "id": "take_credit",
+          "label": "Ti prendi il merito pubblico",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "leader_took_credit"
+          ],
+          "trajectoryEffects": {
+            "reputation": 1
+          },
+          "educationalFeedback": "Usare ogni successo come personal brand può indebolire la cultura collettiva."
+        }
+      ],
+      "educationalConcepts": [
+        "downside_protection",
+        "governance",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_talent_attracted_01",
+      "title": "Talento che sceglie te",
+      "pool": [
+        "ethical",
+        "team",
+        "reward"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "reward",
+      "tags": [
+        "employee_retention",
+        "stakeholder_trust",
+        "long_term_compounding"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "minReputation": 6
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "trusted_brand",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "fair_employment_culture",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "B",
+      "text": "Una persona molto competente accetta un’offerta più bassa della media perché crede nel modo in cui lavori.",
+      "choices": [
+        {
+          "id": "honor_trust",
+          "label": "Onori la fiducia con autonomia",
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "high_trust_team"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Una cultura credibile può attrarre capitale umano che il denaro da solo non compra."
+        },
+        {
+          "id": "exploit_trust",
+          "label": "Sfrutti il suo entusiasmo",
+          "effects": {
+            "patrimony": 4,
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "exploited_mission_talent"
+          ],
+          "trajectoryEffects": {
+            "ethical": -2
+          },
+          "educationalFeedback": "Sfruttare motivazione e ideali produce risparmio, ma distrugge fiducia quando emerge."
+        }
+      ],
+      "educationalConcepts": [
+        "employee_retention",
+        "long_term_compounding",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_board_conflict_01",
+      "title": "Il board vuole margini",
+      "pool": [
+        "ethical",
+        "investors",
+        "crisis"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "pressure",
+      "tags": [
+        "patient_capital",
+        "governance",
+        "mission_drift"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo",
+        "founder"
+      ],
+      "requirements": {
+        "minPatrimony": 30
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "investor_pressure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "aggressive_capital",
+          "add": 4
+        },
+        {
+          "type": "flag",
+          "flag": "patient_capital",
+          "add": -2
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Il board chiede tagli e monetizzazione più aggressiva. I numeri migliorerebbero, ma cambierebbe la promessa fatta al mercato.",
+      "choices": [
+        {
+          "id": "defend_mission",
+          "label": "Difendi la missione con dati",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": -1,
+            "patrimony": -3,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "mission_defended_to_board"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "I principi sopravvivono al board solo se sono collegati a metriche e strategia."
+        },
+        {
+          "id": "accept_board",
+          "label": "Accetti i tagli",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "board_margin_shift",
+            "mission_drift"
+          ],
+          "trajectoryEffects": {
+            "founder": 2,
+            "ethical": -2
+          },
+          "educationalFeedback": "Quando la governance non protegge la missione, il capitale detta la cultura."
+        }
+      ],
+      "educationalConcepts": [
+        "governance",
+        "mission_drift",
+        "patient_capital"
+      ]
+    },
+    {
+      "id": "ethical_principled_layoff_01",
+      "title": "Licenziamenti inevitabili",
+      "pool": [
+        "ethical",
+        "crisis",
+        "team"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "crisis",
+      "tags": [
+        "employee_retention",
+        "reputation_risk",
+        "cash_flow"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "ceo",
+        "founder",
+        "manager"
+      ],
+      "requirements": {
+        "maxPatrimony": 45
+      },
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "cashflow_pressure",
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "runway_pressure",
+          "add": 4
+        }
+      ],
+      "cooldownYears": 6,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "I conti non reggono. Evitare licenziamenti potrebbe mettere a rischio l’intera organizzazione.",
+      "choices": [
+        {
+          "id": "humane_layoff",
+          "label": "Gestisci l’uscita con dignità",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "humane_layoff"
+          ],
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Anche una decisione negativa può essere gestita con criteri che proteggono dignità e reputazione."
+        },
+        {
+          "id": "cut_fast",
+          "label": "Tagli rapidamente e in silenzio",
+          "effects": {
+            "patrimony": 5,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "layoff_backlash_risk"
+          ],
+          "trajectoryEffects": {
+            "ethical": -2
+          },
+          "educationalFeedback": "Ridurre costi velocemente può salvare cassa ma distruggere fiducia interna ed esterna."
+        }
+      ],
+      "educationalConcepts": [
+        "cash_flow",
+        "employee_retention",
+        "reputation_risk"
+      ]
+    },
+    {
+      "id": "ethical_values_under_crisis_01",
+      "title": "Valori sotto stress",
+      "pool": [
+        "ethical",
+        "crisis"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "crisis",
+      "tags": [
+        "sustainability",
+        "mission_drift",
+        "downside_protection"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {},
+      "weightBase": 5,
+      "weightModifiers": [
+        {
+          "type": "stat",
+          "stat": "mentalHealth",
+          "operator": "<=",
+          "value": 3,
+          "add": 3
+        },
+        {
+          "type": "stat",
+          "stat": "patrimony",
+          "operator": "<=",
+          "value": 25,
+          "add": 3
+        }
+      ],
+      "cooldownYears": 5,
+      "maxOccurrences": 2,
+      "priority": "A",
+      "text": "Finché tutto andava bene, i principi sembravano facili. Ora una crisi rende ogni valore costoso.",
+      "choices": [
+        {
+          "id": "keep_values",
+          "label": "Mantieni i principi minimi",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": -1,
+            "patrimony": -6,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "values_survived_crisis"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "I valori diventano credibili solo quando costano qualcosa."
+        },
+        {
+          "id": "suspend_values",
+          "label": "Li sospendi temporaneamente",
+          "effects": {
+            "patrimony": 8,
+            "reputation": -1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "values_suspended",
+            "mission_drift"
+          ],
+          "trajectoryEffects": {
+            "ethical": -2
+          },
+          "educationalFeedback": "Sospendere principi in crisi può salvare cassa, ma spesso diventa nuova normalità."
+        }
+      ],
+      "educationalConcepts": [
+        "downside_protection",
+        "mission_drift",
+        "sustainability"
+      ]
+    },
+    {
+      "id": "ethical_b_corp_publicity_01",
+      "title": "Premio per l’impresa responsabile",
+      "pool": [
+        "ethical",
+        "reputation",
+        "reward"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "reward",
+      "tags": [
+        "stakeholder_trust",
+        "reputation_risk",
+        "ethical_growth"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "executive",
+        "investor"
+      ],
+      "requirements": {
+        "minReputation": 7
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "flag",
+          "flag": "benefit_company",
+          "add": 3
+        },
+        {
+          "type": "flag",
+          "flag": "trusted_brand",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 8,
+      "maxOccurrences": 1,
+      "priority": "C",
+      "text": "Un premio pubblico celebra la tua impresa come esempio di crescita responsabile. La visibilità aumenta anche gli standard a cui sarai giudicato.",
+      "choices": [
+        {
+          "id": "accept_humbly",
+          "label": "Accetti con sobrietà",
+          "effects": {
+            "reputation": 2,
+            "mentalHealth": 1,
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "responsible_business_award"
+          ],
+          "trajectoryEffects": {
+            "ethical": 1,
+            "reputation": 1
+          },
+          "educationalFeedback": "Il riconoscimento aumenta valore reputazionale, ma anche responsabilità pubblica."
+        },
+        {
+          "id": "turn_campaign",
+          "label": "Lo trasformi in campagna aggressiva",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "ethics_marketing_overused"
+          ],
+          "trajectoryEffects": {
+            "reputation": 2,
+            "ethical": -1
+          },
+          "educationalFeedback": "Usare l’etica come marketing spinge crescita, ma può creare aspettative difficili da sostenere."
+        }
+      ],
+      "educationalConcepts": [
+        "ethical_growth",
+        "reputation_risk",
+        "stakeholder_trust"
+      ]
+    },
+    {
+      "id": "ethical_final_respected_dynasty_01",
+      "title": "Una dinastia rispettata",
+      "pool": [
+        "ethical",
+        "legacy",
+        "victory"
+      ],
+      "storyline": "ethical_builder",
+      "beat": "ending",
+      "tags": [
+        "long_term_compounding",
+        "stakeholder_trust",
+        "stewardship"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minPatrimony": 80,
+        "minReputation": 8,
+        "hasHeir": true
+      },
+      "weightBase": 4,
+      "weightModifiers": [
+        {
+          "type": "trajectory",
+          "trajectory": "ethical",
+          "operator": ">=",
+          "value": 8,
+          "add": 5
+        },
+        {
+          "type": "flag",
+          "flag": "succession_culture",
+          "add": 3
+        }
+      ],
+      "cooldownYears": 10,
+      "maxOccurrences": 1,
+      "priority": "A",
+      "text": "La famiglia non è la più aggressiva del mercato, ma il nome apre porte senza generare paura. Il potere è diventato affidabilità.",
+      "choices": [
+        {
+          "id": "institutionalize_values",
+          "label": "Istituzionalizzi i principi",
+          "effects": {
+            "reputation": 2,
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "time": "medium"
+          },
+          "flagsAdd": [
+            "respected_dynasty",
+            "succession_culture"
+          ],
+          "trajectoryEffects": {
+            "ethical": 3
+          },
+          "educationalFeedback": "La reputazione di lungo periodo può diventare infrastruttura dinastica."
+        },
+        {
+          "id": "cash_out_legacy",
+          "label": "Converti tutto in capitale privato",
+          "effects": {
+            "patrimony": 12,
+            "reputation": -1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flagsAdd": [
+            "private_wealth_over_public_trust"
+          ],
+          "trajectoryEffects": {
+            "heir": 1,
+            "ethical": -1
+          },
+          "educationalFeedback": "Privatizzare il valore massimizza patrimonio disponibile, ma può indebolire il capitale sociale della dinastia."
+        }
+      ],
+      "educationalConcepts": [
+        "long_term_compounding",
+        "stakeholder_trust"
+      ]
+    }
+  ]
+}

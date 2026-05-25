@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>Dynasty CEO — UI prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #efece6; }
+    body { font-family: -apple-system, system-ui, sans-serif; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- design system pieces -->
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="src/system.jsx"></script>
+  <script type="text/babel" src="src/screens.jsx"></script>
+  <script type="text/babel" src="src/game-swipe.jsx"></script>
+  <script type="text/babel" src="src/variants.jsx"></script>
+  <script type="text/babel" src="src/vetro-screens.jsx"></script>
+
+  <script type="text/babel" data-presets="react">
+    // Phone wrapper — iOS device frame, dark, 390×844
+    function Phone({ children }) {
+      return (
+        <IOSDevice width={390} height={844} dark={true}>
+          <div style={{ width: 390, height: 844, position: 'absolute', inset: 0 }}>
+            {children}
+          </div>
+        </IOSDevice>
+      );
+    }
+
+    function App() {
+      return (
+        <DesignCanvas minScale={0.1} maxScale={3}>
+          <DCSection id="game-flow" title="Dynasty CEO · Vetro" subtitle="Game loop completo nello stile Vetro · tutte le 6 schermate principali">
+            <DCArtboard id="start" label="01 · Splash" width={390} height={844}>
+              <Phone><StartScreenVetro /></Phone>
+            </DCArtboard>
+            <DCArtboard id="game" label="02 · Game (swipe interattivo)" width={390} height={844}>
+              <Phone><GameVetro /></Phone>
+            </DCArtboard>
+            <DCArtboard id="succession" label="03 · Successione" width={390} height={844}>
+              <Phone><SuccessionScreenVetro /></Phone>
+            </DCArtboard>
+            <DCArtboard id="gameover" label="04 · Game Over" width={390} height={844}>
+              <Phone><GameOverScreenVetro /></Phone>
+            </DCArtboard>
+            <DCArtboard id="victory" label="05 · Victory" width={390} height={844}>
+              <Phone><VictoryScreenVetro /></Phone>
+            </DCArtboard>
+            <DCArtboard id="archive" label="06 · Archivio dinastico" width={390} height={844}>
+              <Phone><DynastyArchiveVetro /></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="game-variations" title="Carte evento" subtitle="Variazioni del mazzo — diversi narratori, palette e poste in gioco">
+            <DCArtboard id="card-startup" label="L'Occasione" width={390} height={844}>
+              <Phone><GameVetro
+                family="Marchetti" generation={3} age={29} year={2021} heir={false}
+                stats={{ mind: 6, wealth: 24, rep: 5, skill: 7 }}
+                deck={[DEFAULT_DECK[0], DEFAULT_DECK[1], DEFAULT_DECK[2]]}
+              /></Phone>
+            </DCArtboard>
+            <DCArtboard id="card-heir" label="L'Erede" width={390} height={844}>
+              <Phone><GameVetro
+                family="Marchetti" generation={3} age={37} year={2029} heir={false}
+                stats={{ mind: 5, wealth: 52, rep: 7, skill: 8 }}
+                deck={[DEFAULT_DECK[1], DEFAULT_DECK[2], DEFAULT_DECK[0]]}
+              /></Phone>
+            </DCArtboard>
+            <DCArtboard id="card-scandal" label="Lo Scandalo" width={390} height={844}>
+              <Phone><GameVetro
+                family="Marchetti" generation={3} age={45} year={2037} heir={true}
+                stats={{ mind: 3, wealth: 78, rep: 6, skill: 9 }}
+                deck={[DEFAULT_DECK[2], DEFAULT_DECK[0], DEFAULT_DECK[1]]}
+              /></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="endings" title="Variazioni di fine partita" subtitle="Cause d'uscita e stati finali della casata">
+            <DCArtboard id="end-mental" label="Collasso mentale" width={390} height={844}>
+              <Phone><SuccessionScreenVetro
+                predecessor={{ name: 'Tomaso Marchetti', age: 52, cause: 'collasso mentale', generation: 3 }}
+                inheritance={{ wealth: 41, rep: 4, skills: 6, debts: 5 }}
+                heir={{ name: 'Elena Marchetti', age: 19, generation: 4, born: 2007 }}
+              /></Phone>
+            </DCArtboard>
+            <DCArtboard id="end-econ" label="Rovina economica" width={390} height={844}>
+              <Phone><GameOverScreenVetro
+                generations={2} maxWealth={48} maxRep={6}
+                cause="collasso economico"
+                causeDetail="L'ultimo erede ha bruciato il capitale residuo della casata in una scommessa sbagliata. Conti chiusi, palazzi venduti, cognome svalutato."
+              /></Phone>
+            </DCArtboard>
+            <DCArtboard id="end-social" label="Morte sociale" width={390} height={844}>
+              <Phone><GameOverScreenVetro
+                generations={3} maxWealth={84} maxRep={2}
+                cause="morte sociale"
+                causeDetail="Nessuno pronuncia più il vostro cognome. Conti gonfi, telefono muto. Il potere senza riconoscimento è solo isolamento."
+              /></Phone>
+            </DCArtboard>
+            <DCArtboard id="end-no-heir" label="Stirpe estinta" width={390} height={844}>
+              <Phone><GameOverScreenVetro /></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="card-styles" title="Confronto stili (archivio)" subtitle="Le altre 4 direzioni stilistiche esplorate — Vetro è quella scelta">
+            <DCArtboard id="style-vetro" label="◇ Vetro · scelta" width={390} height={844}>
+              <Phone><GameVetro /></Phone>
+            </DCArtboard>
+            <DCArtboard id="style-noir" label="◇ Noir" width={390} height={844}>
+              <Phone><GameSwipeScreen /></Phone>
+            </DCArtboard>
+            <DCArtboard id="style-manifesto" label="◇ Manifesto" width={390} height={844}>
+              <Phone><GameManifesto /></Phone>
+            </DCArtboard>
+            <DCArtboard id="style-banconota" label="◇ Banconota" width={390} height={844}>
+              <Phone><GameBanconota /></Phone>
+            </DCArtboard>
+            <DCArtboard id="style-dossier" label="◇ Dossier" width={390} height={844}>
+              <Phone><GameDossier /></Phone>
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
