@@ -1,8 +1,17 @@
 import type { GameState, SocialClass, StatKey, TrajectoryKey, CharacterStatus } from './gameTypes';
 
+// Cap "logico" del patrimonio: oltre questa soglia il denaro continua a salire
+// (può arrivare a milioni), ma per la classe sociale e per l'algoritmo che pesa
+// le scelte vale come se fosse fermo a 100.
+export const PATRIMONY_SOFT_CAP = 100;
+
+// Tetto reale d'accumulo del patrimonio: il valore può superare 100 e crescere
+// fino a questa soglia. Display e classe sociale restano comunque tarati su 100.
+export const PATRIMONY_HARD_CAP = 1_000_000;
+
 export const STAT_RANGES: Record<StatKey, { min: number; max: number }> = {
   mentalHealth: { min: 0, max: 10 },
-  patrimony: { min: 0, max: 100 },
+  patrimony: { min: 0, max: PATRIMONY_HARD_CAP },
   reputation: { min: 0, max: 10 },
   skills: { min: 0, max: 10 },
 };
@@ -51,8 +60,6 @@ export const DEBT_REPAID_FLAG = 'debt_repaid_marker';
 
 /** Emblema visivo: la flag virtuale di stato debito. Aggiunta/rimossa dal motore. */
 export const EMBLEM_DEBT = 'emblem_indebted';
-/** Emblema Modalità IMPRESA. */
-export const EMBLEM_ENTERPRISE = 'emblem_enterprise_mode';
 /** Emblema Maturità/Consapevolezza: sblocca la lettura dei numeri sulle stat. */
 export const EMBLEM_MATURITY = 'emblem_maturity';
 
@@ -65,19 +72,6 @@ export function hasMaturity(skills: number, age: number): boolean {
   return skills > MATURITY_SKILLS_THRESHOLD || age >= MATURITY_AGE_THRESHOLD;
 }
 
-// ─── Modalità IMPRESA ────────────────────────────────────────
-
-/** Status che attivano automaticamente la Modalità IMPRESA. */
-export const ENTERPRISE_STATUSES: readonly string[] = ['founder', 'ceo'];
-
-/** Se accumuli questo numero di fallimenti consecutivi mentre sei in IMPRESA, esci. */
-export const ENTERPRISE_MAX_FAILED_CHECKS = 2;
-
-/** Tag che identificano carte di test impresa (dove un fallimento è grave). */
-export const ENTERPRISE_TEST_TAGS: readonly string[] = ['startup', 'founder', 'ceo', 'scaling', 'growth'];
-
-/** Tag dei buff impresa (peso boostato mentre in modalità). */
-export const ENTERPRISE_BUFF_TAGS: readonly string[] = ['startup_buff', 'founder_perk', 'enterprise_bonus'];
 
 export const TRAJECTORY_KEYS: TrajectoryKey[] = [
   'founder', 'corporate', 'leverage', 'reputation', 'ethical', 'heir',
@@ -167,6 +161,12 @@ export function DEFAULT_INITIAL_STATE(family: string, motto: string, year: numbe
     },
     debt: 0,
     lastDebtRepayAge: null,
-    enterpriseMode: { active: false, sinceAge: null, stage: null, failedChecks: 0 },
+    cardsSinceLastRepayOffer: 0,
+    pendingEmblemBanner: null,
   };
 }
+
+/** Numero di carte dopo le quali il selector forza la carta repay (se debt > 0). */
+export const DEBT_REPAY_CARD_INTERVAL = 5;
+/** Id della carta repay nel content pack 11. */
+export const DEBT_REPAY_CARD_ID = 'ext_debt_repay_window_01';

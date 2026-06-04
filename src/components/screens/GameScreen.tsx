@@ -1,12 +1,11 @@
 // GameScreen — design Vetro completo.
 // Header glass + stat row glass + narrative + carta swipeable + footer pill età/anno.
 // Mostra anche l'educationalFeedback come tooltip dopo le scelte.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { VetroStat } from '../game/VetroStat';
 import { EventCard } from '../game/EventCard';
-import { ChoiceButton } from '../game/ChoiceButton';
-import { EmblemsRow } from '../game/Emblems';
+import { EmblemsRow, EmblemBanner } from '../game/Emblems';
 import { socialClass } from '../../game/gameUtils';
 import { SOCIAL_CLASSES } from '../../game/gameConstants';
 import { toRoman } from '../game/VetroChrome';
@@ -18,15 +17,40 @@ export function GameScreen() {
   const gameState = useGameStore((s) => s.gameState);
   const currentCard = useGameStore((s) => s.currentCard);
   const makeChoice = useGameStore((s) => s.makeChoice);
-  const dismissFeedback = useGameStore((s) => s.dismissFeedback);
+  const dismissEmblemBanner = useGameStore((s) => s.dismissEmblemBanner);
   const goToArchive = useGameStore((s) => s.goToArchive);
   const goToStart = useGameStore((s) => s.goToStart);
   const goToCV = useGameStore((s) => s.goToCV);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showChoiceButtons, setShowChoiceButtons] = useState(false);
+  const [insightOpen, setInsightOpen] = useState(false);
+
+  // Auto-dismiss del banner emblema dopo l'animazione (4.2s).
+  const bannerFlag = gameState?.pendingEmblemBanner ?? null;
+  useEffect(() => {
+    if (!bannerFlag) return;
+    const t = window.setTimeout(() => dismissEmblemBanner(), 4200);
+    return () => window.clearTimeout(t);
+  }, [bannerFlag, dismissEmblemBanner]);
+
+  // Chiude il pannello insight quando cambia la carta (nuova scelta giocata).
+  const currentCardId = gameState?.currentCardId;
+  useEffect(() => { setInsightOpen(false); }, [currentCardId]);
 
   if (!gameState || !currentCard) {
-    return <div style={vetroBgStyle} />;
+    // Stato di emergenza: non dovremmo mai finire qui in 'playing' (il fallback
+    // nello store forza 'dying'). Se accade comunque, mostriamo un placeholder
+    // narrativo invece di una schermata nera.
+    return (
+      <div style={{ ...vetroBgStyle, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 28px' }}>
+        <div className="serif" style={{
+          fontStyle: 'italic', color: 'rgba(234,230,221,0.6)',
+          fontSize: 16, textAlign: 'center', lineHeight: 1.5,
+        }}>
+          « Il tempo si è fermato. La casata attende un segno…<br />
+          (sto recuperando il prossimo capitolo) »
+        </div>
+      </div>
+    );
   }
 
   const heir = gameState.heir.exists;
@@ -37,15 +61,23 @@ export function GameScreen() {
 
   return (
     <div style={vetroBgStyle}>
-      {/* ambient blobs */}
+      {/* ambient blobs — fissi nel layer di sfondo, non scrollano */}
       <Blob w={380} h={380} top={-100} left={-120} color="rgba(217,119,87,0.42)" />
       <Blob w={320} h={320} bottom={-80} right={-100} color="rgba(123,160,196,0.42)" />
       <Blob w={280} h={280} top={320} left={100} color="rgba(201,168,106,0.28)" blur={50} />
 
+      {/* layout flex column: tutto entra nel viewport senza scroll.
+          La card vive nella sezione centrale e si dimensiona in altezza per riempire
+          lo spazio rimanente fra header+stat+narrative e il footer pill. */}
+      <div style={{
+        position: 'absolute', inset: 0,
+        display: 'flex', flexDirection: 'column',
+        paddingBottom: 'calc(max(env(safe-area-inset-bottom), 22px) + 64px)',
+      }}>
       <div className="safe-top" />
-      <div style={{ height: 30 }} />
+      <div style={{ height: 18 }} />
 
-      {/* glass header */}
+      {/* glass header — altezza fissa: gli emblemi non spostano il layout */}
       <div style={{
         margin: '0 14px', padding: '10px 14px',
         borderRadius: 16, position: 'relative',
@@ -54,24 +86,31 @@ export function GameScreen() {
         border: '1px solid rgba(255,255,255,0.12)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         zIndex: 2,
+        minHeight: 56, flexShrink: 0,
       }}>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-            <span style={{ fontSize: 17, fontWeight: 600, letterSpacing: -0.3, color: '#fff' }}>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          {/* Riga 1: nome + gen + emblemi inline (flex-wrap-none, troncatura) */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+            <span style={{
+              fontSize: 17, fontWeight: 600, letterSpacing: -0.3, color: '#fff',
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flexShrink: 0,
+            }}>
               {gameState.dynasty.family}
             </span>
-            <span className="mono caps" style={{ fontSize: 9, color: 'rgba(255,255,255,0.55)', letterSpacing: '0.22em' }}>
+            <span className="mono caps" style={{
+              fontSize: 9, color: 'rgba(255,255,255,0.55)', letterSpacing: '0.22em', flexShrink: 0,
+            }}>
               GEN {toRoman(gameState.generation)}
             </span>
+            <div style={{ display: 'flex', gap: 4, overflow: 'hidden', flex: 1 }}>
+              <EmblemsRow state={gameState} compact />
+            </div>
           </div>
           <div className="serif" style={{
-            fontSize: 11.5, color: '#C9A86A', fontStyle: 'italic', marginTop: 1,
-            letterSpacing: 0.2,
+            fontSize: 11.5, color: '#C9A86A', fontStyle: 'italic', marginTop: 2,
+            letterSpacing: 0.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           }}>
             {SOCIAL_CLASSES[sc].toLowerCase()} · {STATUS_LABEL[gameState.status]}
-          </div>
-          <div style={{ marginTop: 6 }}>
-            <EmblemsRow state={gameState} compact />
           </div>
         </div>
         <div style={{
@@ -79,6 +118,7 @@ export function GameScreen() {
           padding: '5px 9px', borderRadius: 100,
           background: heir ? 'rgba(143,180,138,0.12)' : 'rgba(217,119,87,0.12)',
           border: `1px solid ${heir ? 'rgba(143,180,138,0.35)' : 'rgba(217,119,87,0.35)'}`,
+          flexShrink: 0, marginLeft: 8,
         }}>
           <span style={{
             width: 6, height: 6, borderRadius: 6,
@@ -98,7 +138,7 @@ export function GameScreen() {
         backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
         border: '1px solid rgba(255,255,255,0.10)',
         display: 'flex', gap: 4,
-        position: 'relative', zIndex: 2,
+        position: 'relative', zIndex: 2, flexShrink: 0,
       }}>
         {STAT_ORDER.map((k) => (
           <VetroStat
@@ -110,57 +150,48 @@ export function GameScreen() {
         ))}
       </div>
 
-      <div style={{ padding: '16px 22px 12px', textAlign: 'center', position: 'relative', zIndex: 2 }}>
+      {/* Narrative quote — altezza FISSA per evitare salti di layout fra carte */}
+      <div style={{
+        padding: '8px 22px 6px',
+        textAlign: 'center',
+        position: 'relative', zIndex: 2,
+        height: 86, flexShrink: 0,
+        display: 'flex', flexDirection: 'column', justifyContent: 'center',
+      }}>
         {currentCard.speaker && (
           <div className="mono caps" style={{
-            fontSize: 9, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.32em', marginBottom: 8,
+            fontSize: 9, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.32em',
+            marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           }}>{currentCard.speaker}</div>
         )}
         <div className="serif" style={{
-          fontStyle: 'italic', fontSize: 18, lineHeight: 1.36, color: '#fff',
+          fontStyle: 'italic', fontSize: 17, lineHeight: 1.32, color: '#fff',
           letterSpacing: -0.3, textShadow: '0 2px 16px rgba(0,0,0,0.45)',
-        }}>« {currentCard.text} »</div>
+          display: '-webkit-box',
+          WebkitLineClamp: 3 as unknown as number,
+          WebkitBoxOrient: 'vertical' as React.CSSProperties['WebkitBoxOrient'],
+          overflow: 'hidden',
+        }}>{currentCard.text}</div>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '0 8px', position: 'relative', zIndex: 2 }}>
+      {/* Sezione carta: flex:1 → riempie l'altezza residua. La card mantiene
+          il suo aspect ratio (290/380) ridimensionandosi in altezza. Lo swipe
+          è l'unica modalità di scelta (niente bottoni, niente toggle). */}
+      <div style={{
+        flex: 1, minHeight: 0,
+        display: 'flex', justifyContent: 'center', alignItems: 'center',
+        padding: '4px 12px 12px', position: 'relative', zIndex: 2,
+      }}>
         <EventCard
           card={currentCard}
           onChoose={(id) => void makeChoice(id)}
-          enterpriseGlow={gameState.enterpriseMode.active}
+          fitHeight
+          showDirections={gameState.flags.includes('emblem_maturity')}
         />
       </div>
+      </div>{/* /flex-column */}
 
-      <div style={{
-        textAlign: 'center', padding: '14px 16px 8px', position: 'relative', zIndex: 2,
-      }}>
-        <button onClick={() => setShowChoiceButtons((v) => !v)} className="mono caps" style={{
-          fontSize: 8.5, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.28em',
-          padding: '6px 12px', cursor: 'pointer',
-        }}>
-          ◂ TRASCINA · O TOCCA PER {showChoiceButtons ? 'NASCONDERE' : 'VEDERE'} I BOTTONI ▸
-        </button>
-      </div>
-
-      {showChoiceButtons && currentCard.choices.length >= 2 && (
-        <div style={{
-          padding: '0 14px 12px',
-          display: 'flex', flexDirection: currentCard.choices.length === 2 ? 'row' : 'column',
-          gap: 8, position: 'relative', zIndex: 2,
-        }}>
-          {currentCard.choices.length === 2 ? (
-            <>
-              <ChoiceButton side="left" choice={currentCard.choices[0]} onClick={() => void makeChoice(currentCard.choices[0].id)} />
-              <ChoiceButton side="right" choice={currentCard.choices[1]} onClick={() => void makeChoice(currentCard.choices[1].id)} />
-            </>
-          ) : (
-            currentCard.choices.map((c, i) => (
-              <ChoiceButton key={c.id} side={i % 2 === 0 ? 'left' : 'right'} choice={c} onClick={() => void makeChoice(c.id)} />
-            ))
-          )}
-        </div>
-      )}
-
-      {/* footer */}
+      {/* footer — fuori dallo scroll: sempre visibile in basso */}
       <div style={{
         position: 'absolute', left: 0, right: 0,
         bottom: 'max(env(safe-area-inset-bottom), 22px)',
@@ -180,6 +211,7 @@ export function GameScreen() {
           <span className="mono" style={{ fontSize: 13, color: '#C9A86A', letterSpacing: 0.4 }}>{year}</span>
           <span className="mono caps" style={{ fontSize: 8, color: 'rgba(201,168,106,0.7)', letterSpacing: '0.2em' }}>d.C.</span>
         </div>
+        <InsightBulb lit={!!feedback} onClick={() => { if (feedback) setInsightOpen(true); }} />
         <button onClick={() => setMenuOpen(true)} style={{
           width: 38, height: 38, borderRadius: 19,
           background: 'rgba(255,255,255,0.08)',
@@ -196,8 +228,14 @@ export function GameScreen() {
         </button>
       </div>
 
-      {/* educational feedback toast */}
-      {feedback && <FeedbackToast text={feedback} onClose={dismissFeedback} />}
+      {/* insight: visibile solo se l'utente tap sulla lampadina */}
+      {insightOpen && feedback && (
+        <FeedbackToast text={feedback} onClose={() => setInsightOpen(false)} />
+      )}
+
+      {bannerFlag && (
+        <EmblemBanner emblemFlag={bannerFlag} onDismiss={dismissEmblemBanner} />
+      )}
 
       {menuOpen && (
         <SimpleMenu
@@ -256,11 +294,41 @@ function FeedbackToast({ text, onClose }: { text: string; onClose: () => void })
     }}>
       <div className="mono caps" style={{
         fontSize: 8, color: '#C9A86A', letterSpacing: '0.28em', marginBottom: 4,
-      }}>INSIGHT SBLOCCATO · TOCCA PER CHIUDERE</div>
+      }}>INSIGHT · TOCCA PER CHIUDERE</div>
       <div className="serif" style={{ fontStyle: 'italic', fontSize: 13, color: '#fff', lineHeight: 1.45 }}>
         « {text} »
       </div>
     </div>
+  );
+}
+
+/**
+ * Lampadina nel footer: si illumina (oro + pulse) quando c'è un insight
+ * disponibile dall'ultima scelta. Tap → apre il pannello insight.
+ * Spenta e non interattiva quando non c'è nulla da mostrare.
+ */
+function InsightBulb({ lit, onClick }: { lit: boolean; onClick: () => void }) {
+  const color = lit ? '#E8C36A' : 'rgba(255,255,255,0.4)';
+  return (
+    <button onClick={onClick} aria-label="Insight" style={{
+      width: 38, height: 38, borderRadius: 19,
+      background: lit ? 'rgba(201,168,106,0.16)' : 'rgba(255,255,255,0.08)',
+      backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
+      border: `1px solid ${lit ? 'rgba(201,168,106,0.55)' : 'rgba(255,255,255,0.18)'}`,
+      boxShadow: lit ? '0 0 14px rgba(232,195,106,0.55)' : 'none',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      cursor: lit ? 'pointer' : 'default', padding: 0,
+      transition: 'all .25s ease',
+    }}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke={color} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"
+        style={lit ? { animation: 'dyn-pulse-gold 1.6s infinite ease-in-out' } : undefined}>
+        <path d="M9 18h6" />
+        <path d="M10 21h4" />
+        <path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.3V16h6v-.2c0-.9.4-1.7 1-2.3A6 6 0 0 0 12 3z"
+          fill={lit ? 'rgba(232,195,106,0.22)' : 'none'} />
+      </svg>
+    </button>
   );
 }
 

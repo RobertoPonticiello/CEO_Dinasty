@@ -1,0 +1,816 @@
+{
+  "contentBundleId": "dynasty_ceo_block_15_bonus_extended",
+  "schemaVersion": "canonical-1.0.0",
+  "language": "it",
+  "title": "Blocco 15 - Bonus estesi: vita quotidiana, scelte morali, sliding doors",
+  "description": "20 carte bonus ad alta cura narrativa. Distribuite su tutte le fasi di vita per dare l'impressione di un'esistenza piena: piccoli eventi (incidente, vicino, libro), bivi morali rari, sliding doors che premiano coerenza di lungo periodo. Probabilità modulate su stat, flag, età, classe sociale.",
+  "cards": [
+
+    {
+      "id": "bonus_school_bully_01",
+      "title": "Il bullo in cortile",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_youth",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "youth", "moral"],
+      "lifePhases": ["adolescence"],
+      "statusRequired": ["student"],
+      "requirements": {
+        "minAge": 14, "maxAge": 17,
+        "flagsNone": ["faced_bully"]
+      },
+      "weight": {
+        "base": 5,
+        "modifiers": [
+          { "type": "stat", "add": 2, "condition": { "stat": "reputation", "operator": "<=", "value": 5 } }
+        ]
+      },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Quattro ragazzi spingono un compagno contro il muro. Il prof è in sala insegnanti. Sei l'unico testimone.",
+      "choices": [
+        {
+          "id": "intervene_bully",
+          "label": "Intervieni a voce alta",
+          "effects": { "mentalHealth": 1, "reputation": 2, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
+          "preview": { "reputation": "up2", "skills": "up", "mentalHealth": "up", "time": "low" },
+          "flags": { "add": ["faced_bully", "stood_up_for_others"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2, "reputation": 1 },
+          "educationalFeedback": "Il primo atto pubblico di coraggio a quindici anni traccia una soglia che ti porterai dietro per sempre."
+        },
+        {
+          "id": "look_away_bully",
+          "label": "Distogli lo sguardo",
+          "effects": { "mentalHealth": -2, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down2", "time": "low" },
+          "flags": { "add": ["faced_bully", "looked_away_bully"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_apartment_decision_01",
+      "title": "Centro o periferia",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "place", "lifestyle"],
+      "lifePhases": ["formation", "building"],
+      "statusRequired": ["employee", "manager", "founder"],
+      "requirements": {
+        "minAge": 25, "maxAge": 35,
+        "minPatrimony": 18,
+        "flagsNone": ["chose_apartment"]
+      },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Due appartamenti, stesso prezzo. Quello in centro ti consuma il 40% del reddito ma sei vicino a tutto. Quello in periferia ti lascia respiro e una macchina.",
+      "choices": [
+        {
+          "id": "downtown_apt",
+          "label": "Centro storico, vita densa",
+          "effects": { "patrimony": -5, "mentalHealth": 2, "reputation": 2, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "up2", "mentalHealth": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["chose_apartment", "lives_downtown"], "remove": [] },
+          "educationalFeedback": "Vivere dove succedono le cose costa, ma le occasioni casuali sono il vero affitto."
+        },
+        {
+          "id": "suburb_apt",
+          "label": "Periferia tranquilla, più soldi",
+          "effects": { "patrimony": 4, "mentalHealth": 1, "skills": 0, "reputation": -1, "timeYears": 1 },
+          "preview": { "patrimony": "up", "mentalHealth": "up", "reputation": "down", "time": "low" },
+          "flags": { "add": ["chose_apartment", "lives_suburb"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_random_encounter_train_01",
+      "title": "Lo sconosciuto sul Frecciarossa",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_serendipity",
+      "beat": "self",
+      "pool": ["random_encounter", "bonus"],
+      "tags": ["chance_encounter", "serendipity", "bonus"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 30,
+        "flagsNone": ["met_train_stranger"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "speaker": "Vincenzo, 70 anni",
+      "role": "Carrozza 4, posto 12A",
+      "palette": "amber",
+      "text": "Un uomo anziano nel posto accanto. Parla poco, poi dice una frase che non te ne uscirà più dalla testa: « Il successo non è ciò che hai costruito. È ciò che resta quando smetti di sostenerlo. »",
+      "choices": [
+        {
+          "id": "exchange_cards",
+          "label": "Scambiate il biglietto da visita",
+          "effects": { "mentalHealth": 2, "skills": 2, "patrimony": 0, "reputation": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up", "skills": "up2", "time": "low" },
+          "flags": { "add": ["met_train_stranger", "kept_stranger_contact"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 },
+          "educationalFeedback": "Gli incontri casuali sono opzioni gratuite: non sai quale varrà oro."
+        },
+        {
+          "id": "keep_quiet_train",
+          "label": "Sorridi e basta",
+          "effects": { "mentalHealth": 1, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["met_train_stranger"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_train_stranger_callback_01",
+      "title": "L'eredità di Vincenzo",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_serendipity",
+      "beat": "callback",
+      "pool": ["random_encounter", "bonus", "callback"],
+      "tags": ["chance_encounter", "callback", "bonus"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["manager", "executive", "founder", "ceo", "investor", "retired"],
+      "requirements": {
+        "flagsAll": ["kept_stranger_contact"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Una notaia ti chiama. Vincenzo è morto. Nel testamento c'è il tuo nome: una piccola quota di una società immobiliare di provincia. « Ha detto che lei avrebbe capito perché. »",
+      "choices": [
+        {
+          "id": "accept_inheritance_quietly",
+          "label": "Accetti, e onori la memoria",
+          "effects": { "patrimony": 22, "mentalHealth": 3, "reputation": 1, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up2", "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["inherited_from_stranger"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 }
+        },
+        {
+          "id": "decline_inheritance",
+          "label": "Declini in favore di una causa",
+          "effects": { "patrimony": 0, "mentalHealth": 4, "reputation": 3, "skills": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["declined_stranger_inheritance"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3, "reputation": 1 }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_company_car_accident_01",
+      "title": "L'incidente all'incrocio",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "accident", "moral"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 35, "minPatrimony": 30
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 15, "maxOccurrences": 1, "priority": "B" },
+      "text": "Tamponi un'utilitaria al semaforo. La signora alla guida è in regola, tu un po' meno. Avete cinque minuti prima che arrivi la polizia.",
+      "choices": [
+        {
+          "id": "pay_off_record",
+          "label": "Le offri il doppio, fuori assicurazione",
+          "effects": { "patrimony": -6, "reputation": 1, "mentalHealth": -1, "skills": 1, "timeYears": 0.2 },
+          "preview": { "patrimony": "down", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["settled_accident_offrecord"], "remove": [] },
+          "trajectoryEffects": { "leverage": 1 }
+        },
+        {
+          "id": "wait_for_police",
+          "label": "Aspettate la polizia, va in ordine",
+          "effects": { "patrimony": -3, "mentalHealth": 2, "reputation": 1, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["handled_accident_clean"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 },
+          "educationalFeedback": "Risolvere fuori procedura risparmia 200 € e regala due notti insonni vent'anni dopo."
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_old_friend_in_trouble_01",
+      "title": "L'amico di sempre, in difficoltà",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_friendship",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["friendship", "moral", "money"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 38, "minPatrimony": 30
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": [
+          { "type": "flag", "add": 3, "condition": { "flag": "uni_friend_bonded" } }
+        ]
+      },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "B" },
+      "text": "Un amico di vecchia data ti scrive: « Ho bisogno di 15.000 entro fine mese. Non ti chiederei se avessi alternative. Te li rendo. »",
+      "choices": [
+        {
+          "id": "lend_money_friend",
+          "label": "Glieli presti senza interesse",
+          "effects": { "patrimony": -10, "mentalHealth": 2, "reputation": 1, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up", "reputation": "up", "risk": "up", "time": "low" },
+          "flags": { "add": ["lent_to_friend"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 },
+          "successCheck": {
+            "type": "weighted", "baseChance": 60, "difficulty": 8,
+            "statModifiers": { "reputation": 2 },
+            "flagModifiers": [
+              { "flag": "uni_friend_bonded", "add": 15 }
+            ],
+            "minChance": 20, "maxChance": 90
+          },
+          "successEffects": { "patrimony": 12, "reputation": 1, "flagsAdd": ["friend_repaid"] },
+          "failureEffects": { "mentalHealth": -2, "reputation": -1, "flagsAdd": ["friend_lost_money", "broken_friendship"] },
+          "educationalFeedback": "Prestare a un amico è il modo più veloce per scoprire se era davvero un amico."
+        },
+        {
+          "id": "refuse_to_lend",
+          "label": "Spieghi che non puoi, in onestà",
+          "effects": { "mentalHealth": -2, "patrimony": 0, "reputation": -1, "skills": 1, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down", "reputation": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["refused_friend_loan"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_anonymous_review_01",
+      "title": "La stroncatura su Glassdoor",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_work",
+      "beat": "self",
+      "pool": ["work", "bonus"],
+      "tags": ["work", "reputation", "leadership"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["executive", "founder", "ceo"],
+      "requirements": {
+        "minPatrimony": 35
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": [
+          { "type": "stat", "add": 3, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 4 } },
+          { "type": "flag", "add": 2, "condition": { "flag": "centralized_control" } }
+        ]
+      },
+      "limits": { "cooldownYears": 10, "maxOccurrences": 2, "priority": "B" },
+      "text": "Una recensione anonima da ex-dipendente: dettagliata, plausibile, devastante. 23 commenti di conferma in 36 ore.",
+      "choices": [
+        {
+          "id": "open_listening",
+          "label": "Apri un'inchiesta interna indipendente",
+          "effects": { "patrimony": -4, "mentalHealth": -2, "reputation": 1, "skills": 2, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "down", "reputation": "up", "skills": "up2", "time": "low" },
+          "flags": { "add": ["culture_audit_done"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 },
+          "educationalFeedback": "Una critica anonima vera è gratis. Una critica anonima negata costa il prossimo trimestre."
+        },
+        {
+          "id": "legal_takedown",
+          "label": "Avvocati e diffida al portale",
+          "effects": { "patrimony": -3, "reputation": -2, "mentalHealth": -1, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "reputation": "down2", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["streisand_effect"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_streisand_callback_01",
+      "title": "L'effetto Streisand",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_work",
+      "beat": "callback",
+      "pool": ["work", "bonus", "callback"],
+      "tags": ["work", "reputation", "callback"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "flagsAll": ["streisand_effect"]
+      },
+      "weight": { "base": 7, "modifiers": [] },
+      "limits": { "cooldownYears": 4, "maxOccurrences": 1, "priority": "A" },
+      "text": "La diffida l'hanno pubblicata. La recensione ora la cita anche il Corriere. Sei in tendenza per le ragioni sbagliate.",
+      "choices": [
+        {
+          "id": "public_apology",
+          "label": "Scuse pubbliche, niente difensori",
+          "effects": { "patrimony": -8, "reputation": -1, "mentalHealth": -2, "skills": 2, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "down", "mentalHealth": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["public_apology_done"], "remove": ["streisand_effect"] },
+          "trajectoryEffects": { "ethical": 1 }
+        },
+        {
+          "id": "double_legal",
+          "label": "Raddoppi gli avvocati",
+          "effects": { "patrimony": -12, "reputation": -4, "mentalHealth": -3, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "reputation": "down2", "mentalHealth": "down2", "time": "low" },
+          "flags": { "add": ["public_scandal"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_charity_run_01",
+      "title": "La maratona benefica",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "sport", "charity"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo"],
+      "requirements": {
+        "minAge": 32, "maxAge": 55,
+        "minMentalHealth": 3
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 5, "maxOccurrences": 2, "priority": "C" },
+      "text": "Una ONG organizza una mezza maratona. Iscrizione 100 €, raccolta per i pediatrici. Sei fuori forma da tre anni.",
+      "choices": [
+        {
+          "id": "train_and_run",
+          "label": "Ti alleni e corri",
+          "effects": { "patrimony": -1, "mentalHealth": 3, "skills": 1, "reputation": 1, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "skills": "up", "reputation": "up", "time": "low" },
+          "flags": { "add": ["completed_charity_run"], "remove": ["burnout_risk"] },
+          "trajectoryEffects": { "ethical": 1 },
+          "educationalFeedback": "Un obiettivo fisico ricorda al corpo cose che la mente aveva dimenticato di chiedere."
+        },
+        {
+          "id": "donate_skip_run",
+          "label": "Doni e basta",
+          "effects": { "patrimony": -2, "mentalHealth": 0, "reputation": 1, "skills": 0, "timeYears": 0.1 },
+          "preview": { "patrimony": "down", "reputation": "up", "time": "low" },
+          "flags": { "add": ["donated_charity_run"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_kid_school_choice_01",
+      "title": "La scuola di tuo figlio",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_family",
+      "beat": "self",
+      "pool": ["personal", "bonus", "family"],
+      "tags": ["family", "education", "heir"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "hasHeir": true,
+        "minPatrimony": 35,
+        "flagsNone": ["chose_heir_school"]
+      },
+      "weight": { "base": 6, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Tuo figlio compie sei anni. C'è la scuola privata del cognome o il liceo pubblico del quartiere. La decisione segnerà i suoi prossimi vent'anni.",
+      "choices": [
+        {
+          "id": "private_school_heir",
+          "label": "Scuola privata, rete e disciplina",
+          "effects": { "patrimony": -10, "reputation": 1, "mentalHealth": 0, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["chose_heir_school", "heir_private_school"], "remove": [] },
+          "trajectoryEffects": { "heir": 2, "corporate": 1 },
+          "educationalFeedback": "I network scolastici di élite valgono più del programma. È sia un vantaggio che una gabbia."
+        },
+        {
+          "id": "public_school_heir",
+          "label": "Scuola pubblica, vita vera",
+          "effects": { "patrimony": -1, "reputation": -1, "mentalHealth": 1, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "down", "mentalHealth": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["chose_heir_school", "heir_public_school"], "remove": [] },
+          "trajectoryEffects": { "heir": 1, "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_heir_school_callback_01",
+      "title": "La pagella dell'erede",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_family",
+      "beat": "callback",
+      "pool": ["personal", "bonus", "family", "callback"],
+      "tags": ["family", "heir", "callback"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "hasHeir": true,
+        "minAge": 50,
+        "flagsAny": ["heir_private_school", "heir_public_school"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "text": "Tuo figlio sta finendo la maturità. Vuole sentire la tua opinione su cosa fare adesso. È raro che la chieda.",
+      "choices": [
+        {
+          "id": "push_to_business",
+          "label": "Lo orienti verso la tua scuola business",
+          "effects": { "patrimony": -8, "reputation": 1, "skills": 0, "mentalHealth": -1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "up", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["pushed_heir_business"], "remove": [] },
+          "trajectoryEffects": { "heir": 2, "corporate": 1 }
+        },
+        {
+          "id": "let_him_choose",
+          "label": "Gli dici di seguire la sua testa",
+          "effects": { "mentalHealth": 3, "reputation": 0, "patrimony": -2, "skills": 1, "timeYears": 1 },
+          "preview": { "mentalHealth": "up2", "patrimony": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["heir_chose_freely"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2, "heir": 1 },
+          "educationalFeedback": "Imporre il proprio percorso a un erede ne triplica la fragilità a 40 anni."
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_book_recommendation_01",
+      "title": "Il libro che ti regalano",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "culture"],
+      "lifePhases": ["formation", "building", "consolidation"],
+      "statusRequired": ["student", "employee", "manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "flagsNone": ["read_recommended_book"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "C" },
+      "text": "Un collega ti mette in mano un libro. « Cambia la prospettiva. Provaci. » Sai che richiede tempo.",
+      "choices": [
+        {
+          "id": "read_book_fully",
+          "label": "Lo leggi in tre settimane",
+          "effects": { "skills": 2, "mentalHealth": 2, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "skills": "up2", "mentalHealth": "up2", "time": "low" },
+          "flags": { "add": ["read_recommended_book"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 },
+          "educationalFeedback": "Un libro letto sul serio è il consulente più sottovalutato del mercato."
+        },
+        {
+          "id": "shelf_it",
+          "label": "Finisce sulla mensola",
+          "effects": { "mentalHealth": -1, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "down", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_landlord_dispute_01",
+      "title": "Il proprietario di casa",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "moral", "legal"],
+      "lifePhases": ["formation", "building"],
+      "statusRequired": ["student", "unemployed", "employee", "manager"],
+      "requirements": {
+        "maxPatrimony": 35,
+        "flagsNone": ["landlord_dispute_done"]
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": [
+          { "type": "stat", "add": 3, "condition": { "stat": "patrimony", "operator": "<=", "value": 15 } }
+        ]
+      },
+      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "text": "Il proprietario di casa vuole alzare l'affitto del 30%, fuori contratto. Conosce un avvocato. Tu no.",
+      "choices": [
+        {
+          "id": "fight_landlord",
+          "label": "Resisti, paghi la causa",
+          "effects": { "patrimony": -3, "mentalHealth": -2, "skills": 2, "reputation": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "down", "skills": "up2", "time": "low" },
+          "flags": { "add": ["landlord_dispute_done", "fought_landlord"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 },
+          "successCheck": {
+            "type": "weighted", "baseChance": 50, "difficulty": 12,
+            "statModifiers": { "skills": 3 },
+            "minChance": 15, "maxChance": 85
+          },
+          "successEffects": { "patrimony": 4, "skills": 1, "flagsAdd": ["won_landlord_case"] },
+          "failureEffects": { "patrimony": -6, "mentalHealth": -1, "flagsAdd": ["lost_landlord_case"] },
+          "educationalFeedback": "Le piccole battaglie legali a 28 anni insegnano più di un MBA: contratti, tempi, costi nascosti."
+        },
+        {
+          "id": "accept_landlord",
+          "label": "Paghi e cambi casa l'anno prossimo",
+          "effects": { "patrimony": -4, "mentalHealth": 0, "skills": 0, "reputation": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "time": "low" },
+          "flags": { "add": ["landlord_dispute_done"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_pet_decision_01",
+      "title": "Il cane abbandonato",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "humor"],
+      "lifePhases": ["formation", "building", "consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired"],
+      "requirements": {
+        "minPatrimony": 15,
+        "flagsNone": ["adopted_pet"]
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": [
+          { "type": "stat", "add": 3, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 5 } }
+        ]
+      },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "text": "Un cane meticcio ti segue per due isolati. Ha il collare ma nessun chip. Il veterinario dice: « Lo cerchiamo, ma intanto sta da lei? »",
+      "choices": [
+        {
+          "id": "adopt_dog",
+          "label": "Lo adotti",
+          "effects": { "patrimony": -2, "mentalHealth": 4, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "time": "low" },
+          "flags": { "add": ["adopted_pet"], "remove": ["burnout_risk"] },
+          "educationalFeedback": "Un cane non è un investimento. È un trattamento."
+        },
+        {
+          "id": "give_to_shelter",
+          "label": "Lo porti al canile",
+          "effects": { "mentalHealth": -1, "patrimony": 0, "skills": 0, "reputation": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "down", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_political_donation_01",
+      "title": "Il consigliere comunale alla porta",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_moral",
+      "beat": "self",
+      "pool": ["bonus", "moral", "political"],
+      "tags": ["moral", "political", "risk", "reputation"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "investor", "executive", "public_figure"],
+      "requirements": {
+        "minPatrimony": 55, "minAge": 45
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": [
+          { "type": "stat", "add": 2, "condition": { "stat": "patrimony", "operator": ">=", "value": 75 } }
+        ]
+      },
+      "limits": { "cooldownYears": 12, "maxOccurrences": 2, "priority": "B" },
+      "speaker": "Avv. Ricciardelli",
+      "role": "Procacciatore di consensi",
+      "palette": "amber",
+      "text": "« Un contributo per la campagna. Cinquantamila. Tracciato, regolare, deducibile. Lui non lo dimentica. »",
+      "choices": [
+        {
+          "id": "donate_political",
+          "label": "Doni alla campagna",
+          "effects": { "patrimony": -8, "reputation": 1, "mentalHealth": -1, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "reputation": "up", "risk": "up", "time": "low" },
+          "flags": { "add": ["political_donor"], "remove": [] },
+          "trajectoryEffects": { "leverage": 1, "reputation": 1 },
+          "educationalFeedback": "Il favore politico ha un tasso d'interesse non scritto: si capisce solo a riscossione."
+        },
+        {
+          "id": "refuse_political",
+          "label": "Spieghi che non finanzi campagne",
+          "effects": { "patrimony": 0, "mentalHealth": 1, "reputation": 1, "skills": 1, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["refused_political_donor"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_political_callback_01",
+      "title": "Il favore richiamato",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_moral",
+      "beat": "callback",
+      "pool": ["bonus", "moral", "callback"],
+      "tags": ["moral", "political", "callback", "risk"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "investor", "executive", "public_figure"],
+      "requirements": {
+        "flagsAll": ["political_donor"]
+      },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "A" },
+      "text": "L'eletto adesso vuole il tuo voto in un Consiglio di Amministrazione su una delibera grigia. Niente in scritto. « Ricordi vero? »",
+      "choices": [
+        {
+          "id": "honor_favor",
+          "label": "Voti come chiede",
+          "effects": { "patrimony": 16, "reputation": -2, "mentalHealth": -3, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "up2", "reputation": "down2", "mentalHealth": "down2", "risk": "up", "time": "low" },
+          "flags": { "add": ["honored_political_favor", "audit_risk"], "remove": [] },
+          "trajectoryEffects": { "leverage": 2 }
+        },
+        {
+          "id": "refuse_favor",
+          "label": "Voti contro, costi quel che costi",
+          "effects": { "patrimony": -8, "reputation": 3, "mentalHealth": 2, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "up2", "mentalHealth": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["refused_political_favor"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3, "reputation": 2 },
+          "educationalFeedback": "Restituire un favore quando costa è il momento in cui scopri quanto vali davvero."
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_competitor_buyout_offer_01",
+      "title": "L'offerta del competitor",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_work",
+      "beat": "self",
+      "pool": ["work", "bonus"],
+      "tags": ["work", "strategy", "exit"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo"],
+      "requirements": {
+        "minPatrimony": 60,
+        "flagsAny": ["startup_founded", "bootstrapped_company", "cashflow_positive"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "B" },
+      "speaker": "CEO competitor",
+      "role": "Cena al ristorante",
+      "palette": "ink",
+      "text": "« Compriamo la sua azienda. Cifra equa, niente earn-out tossici, lei resta consulente strategico per due anni. »",
+      "choices": [
+        {
+          "id": "sell_company",
+          "label": "Accetti l'offerta",
+          "effects": { "patrimony": 28, "mentalHealth": -2, "reputation": 1, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "up2", "mentalHealth": "down", "reputation": "up", "time": "low" },
+          "flags": { "add": ["sold_to_competitor", "exit_done"], "remove": [] },
+          "statusSet": "investor",
+          "trajectoryEffects": { "corporate": 2 },
+          "educationalFeedback": "Vendere al picco è raro. Vendere al picco senza pentimento, ancora di più."
+        },
+        {
+          "id": "stay_independent",
+          "label": "Rifiuti. Resti indipendente.",
+          "effects": { "patrimony": -2, "mentalHealth": 2, "reputation": 1, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["refused_competitor_buyout"], "remove": [] },
+          "trajectoryEffects": { "founder": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_unsung_employee_01",
+      "title": "L'impiegata silenziosa che si dimette",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_work",
+      "beat": "self",
+      "pool": ["work", "bonus"],
+      "tags": ["work", "leadership", "moral"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["executive", "founder", "ceo"],
+      "requirements": {
+        "minAge": 42, "minPatrimony": 45
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 6, "maxOccurrences": 2, "priority": "B" },
+      "text": "L'assistente che tiene insieme la tua agenda da otto anni rassegna le dimissioni. Una mail di tre righe. Nessuna richiesta.",
+      "choices": [
+        {
+          "id": "fight_for_her",
+          "label": "Le offri ruolo nuovo e quota equity",
+          "effects": { "patrimony": -5, "reputation": 1, "mentalHealth": 2, "skills": 1, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "reputation": "up", "mentalHealth": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["retained_key_employee"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 },
+          "successCheck": {
+            "type": "weighted", "baseChance": 65, "difficulty": 8,
+            "statModifiers": { "reputation": 2 },
+            "minChance": 25, "maxChance": 90
+          },
+          "successEffects": { "patrimony": 6, "flagsAdd": ["employee_loyalty_built"] },
+          "failureEffects": { "mentalHealth": -1, "flagsAdd": ["key_employee_left"] },
+          "educationalFeedback": "Le persone che tengono insieme l'operatività non sono visibili nei KPI. Lo diventano solo quando se ne vanno."
+        },
+        {
+          "id": "let_her_go",
+          "label": "Accetti il preavviso, organizzi il subentro",
+          "effects": { "mentalHealth": -2, "patrimony": -1, "skills": 1, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["key_employee_left"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_late_passion_01",
+      "title": "Le lezioni di pianoforte",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_life",
+      "beat": "self",
+      "pool": ["personal", "bonus"],
+      "tags": ["personal", "passion", "mental_health"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["executive", "founder", "ceo", "investor", "retired"],
+      "requirements": {
+        "minAge": 55, "minPatrimony": 35,
+        "flagsNone": ["learned_late_passion"]
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": [
+          { "type": "stat", "add": 3, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 5 } }
+        ]
+      },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "text": "Hai sempre pensato che ti sarebbe piaciuto suonare il pianoforte. Ora hai i soldi, il tempo, e la consapevolezza che non sei più giovane.",
+      "choices": [
+        {
+          "id": "take_lessons",
+          "label": "Inizi le lezioni",
+          "effects": { "patrimony": -4, "mentalHealth": 4, "skills": 1, "reputation": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "skills": "up", "time": "low" },
+          "flags": { "add": ["learned_late_passion"], "remove": [] },
+          "educationalFeedback": "Imparare male a 60 anni vale più che fare bene a 30 ciò che non hai mai scelto."
+        },
+        {
+          "id": "skip_lessons",
+          "label": "« Troppo tardi », dici",
+          "effects": { "mentalHealth": -2, "patrimony": 0, "skills": 0, "reputation": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "down2", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "bonus_family_reunion_01",
+      "title": "La riunione di famiglia",
+      "source": { "contentPackId": "dynasty_ceo_block_15_bonus_extended", "block": 15 },
+      "storyline": "bonus_family",
+      "beat": "self",
+      "pool": ["personal", "bonus", "family"],
+      "tags": ["family", "personal", "legacy"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["ceo", "investor", "executive", "retired"],
+      "requirements": {
+        "minAge": 65, "hasHeir": true
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 6, "maxOccurrences": 3, "priority": "B" },
+      "text": "Tuo figlio organizza un weekend in campagna. Tre generazioni a tavola: tuoi nipoti, suoi cugini, vecchi soci. Vogliono che tu faccia un brindisi.",
+      "choices": [
+        {
+          "id": "give_real_toast",
+          "label": "Brindisi vero, racconti gli errori",
+          "effects": { "mentalHealth": 4, "reputation": 1, "patrimony": -2, "skills": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["honest_dynasty_toast"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2, "heir": 2 },
+          "educationalFeedback": "I racconti onesti degli anziani sono l'unico patrimonio che si trasmette senza tasse."
+        },
+        {
+          "id": "formal_speech",
+          "label": "Discorso formale, dieci minuti, fine",
+          "effects": { "mentalHealth": -1, "reputation": 1, "patrimony": 0, "skills": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "down", "reputation": "up", "time": "low" },
+          "flags": { "add": ["formal_dynasty_speech"], "remove": [] }
+        }
+      ]
+    }
+
+  ]
+}

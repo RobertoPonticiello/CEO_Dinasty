@@ -1,10 +1,19 @@
 // Utility pure: clamp, fase di vita, classe sociale, compare, eligibility flag/stat/heir.
 import type { GameState, LifePhase, Operator, RequirementBlock, SocialClass, StatKey } from './gameTypes';
-import { STAT_RANGES, SUCCESSION_COSTS, NATURAL_DEATH_CHANCES } from './gameConstants';
+import { STAT_RANGES, SUCCESSION_COSTS, NATURAL_DEATH_CHANCES, PATRIMONY_SOFT_CAP } from './gameConstants';
 
 export function clampStat(key: StatKey, value: number): number {
   const r = STAT_RANGES[key];
   return Math.max(r.min, Math.min(r.max, Math.round(value)));
+}
+
+/**
+ * Valore del patrimonio "ai fini logici": classe sociale, peso delle carte,
+ * eligibilità e success-check trattano qualunque patrimonio ≥ 100 come 100.
+ * Il valore reale può comunque crescere (fino al hard cap) per il display.
+ */
+export function patrimonyForLogic(patrimony: number): number {
+  return Math.min(patrimony, PATRIMONY_SOFT_CAP);
 }
 
 export function getLifePhase(age: number): LifePhase {
@@ -60,10 +69,13 @@ export function naturalDeathChance(age: number): number {
 // ─── Requirement evaluation ──────────────────────────────────
 
 export function matchesStatRequirements(req: RequirementBlock, state: GameState): boolean {
+  // Per i requisiti il patrimonio vale "logico" (cap a 100): una carta con
+  // maxPatrimony:100 deve restare eleggibile anche con patrimonio reale 150.
+  const pat = patrimonyForLogic(state.patrimony);
   if (req.minAge !== undefined && state.age < req.minAge) return false;
   if (req.maxAge !== undefined && state.age > req.maxAge) return false;
-  if (req.minPatrimony !== undefined && state.patrimony < req.minPatrimony) return false;
-  if (req.maxPatrimony !== undefined && state.patrimony > req.maxPatrimony) return false;
+  if (req.minPatrimony !== undefined && pat < req.minPatrimony) return false;
+  if (req.maxPatrimony !== undefined && pat > req.maxPatrimony) return false;
   if (req.minReputation !== undefined && state.reputation < req.minReputation) return false;
   if (req.maxReputation !== undefined && state.reputation > req.maxReputation) return false;
   if (req.minSkills !== undefined && state.skills < req.minSkills) return false;

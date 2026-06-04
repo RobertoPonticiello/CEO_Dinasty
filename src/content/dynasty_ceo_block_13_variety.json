@@ -1,0 +1,275 @@
+{
+  "contentBundleId": "dynasty_ceo_block_13_variety",
+  "schemaVersion": "canonical-1.0.0",
+  "language": "it",
+  "title": "Blocco 13 - Varietà: slice of life e legacy",
+  "description": "Carte che riempiono buchi narrativi: hobby, viaggi, salute, amicizie tardive, riflessione di fine vita. Effetti modesti, alto valore di mood.",
+  "cards": [
+
+    {
+      "id": "var_hobby_collection_01",
+      "title": "Una passione che cresce",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "hobby",
+      "beat": "self",
+      "pool": ["personal"],
+      "tags": ["hobby", "personal", "mental_health"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "requirements": { "minPatrimony": 25 },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 6, "maxOccurrences": 2, "priority": "C" },
+      "text": "Hai iniziato a collezionare qualcosa — orologi, vini, libri rari. Non sai bene perché, ma ti calma.",
+      "choices": [
+        {
+          "id": "invest_in_hobby",
+          "label": "Investi nella passione",
+          "effects": { "patrimony": -4, "mentalHealth": 3, "reputation": 1, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["personal_passion"], "remove": [] },
+          "educationalFeedback": "Una passione protegge la mente meglio di tre settimane di ferie."
+        },
+        {
+          "id": "let_it_die",
+          "label": "Lasci che si spenga",
+          "effects": { "patrimony": 1, "mentalHealth": -1, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "var_travel_01",
+      "title": "Un viaggio improvviso",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "travel",
+      "beat": "self",
+      "pool": ["personal"],
+      "tags": ["travel", "personal", "mental_health"],
+      "lifePhases": ["formation", "building", "consolidation"],
+      "statusRequired": ["student", "employee", "manager", "executive", "founder", "ceo", "investor", "unemployed"],
+      "requirements": { "minPatrimony": 8 },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 5, "maxOccurrences": 3, "priority": "C" },
+      "text": "Un’offerta last minute, un volo per qualche posto che non hai mai visto. Le valigie sono ancora pronte.",
+      "choices": [
+        {
+          "id": "go_travel",
+          "label": "Parti senza pensarci",
+          "effects": { "patrimony": -3, "mentalHealth": 3, "skills": 1, "reputation": 0, "timeYears": 1 },
+          "preview": { "mentalHealth": "up2", "patrimony": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["traveled_recently"], "remove": [] }
+        },
+        {
+          "id": "stay_work",
+          "label": "Resti a lavorare",
+          "effects": { "patrimony": 2, "mentalHealth": -1, "skills": 0, "reputation": 0, "timeYears": 1 },
+          "preview": { "patrimony": "up", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "var_health_checkup_01",
+      "title": "Il controllo che rimandavi",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "health",
+      "beat": "self",
+      "pool": ["personal"],
+      "tags": ["health", "personal"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired"],
+      "requirements": { "minAge": 45 },
+      "weight": { "base": 5, "modifiers": [
+        { "type": "stat", "add": 3, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 4 } }
+      ] },
+      "limits": { "cooldownYears": 7, "maxOccurrences": 3, "priority": "B" },
+      "text": "Il medico di famiglia chiama. Insiste per gli esami. Tu hai mille cose da fare.",
+      "choices": [
+        {
+          "id": "do_checkup",
+          "label": "Vai a fare gli esami",
+          "effects": { "patrimony": -2, "mentalHealth": 2, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["health_aware"], "remove": [] }
+        },
+        {
+          "id": "postpone_checkup",
+          "label": "Rimanda di nuovo",
+          "effects": { "mentalHealth": -2, "patrimony": 0, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down2", "risk": "up", "time": "low" },
+          "flags": { "add": ["health_neglected"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "var_late_friend_01",
+      "title": "Un’amicizia tardiva",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "late_friend",
+      "beat": "self",
+      "pool": ["personal", "random_encounter"],
+      "tags": ["friendship", "personal", "chance_encounter"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired"],
+      "requirements": { "minAge": 55 },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "text": "Conosci una persona nuova, troppo tardi nella vita per le illusioni. Eppure ti chiama “amico” con disinvoltura.",
+      "choices": [
+        {
+          "id": "cultivate_friendship",
+          "label": "Coltivi l’amicizia",
+          "effects": { "mentalHealth": 3, "reputation": 1, "skills": 0, "patrimony": -1, "timeYears": 1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["late_life_friend"], "remove": [] }
+        },
+        {
+          "id": "keep_distance_late",
+          "label": "Mantieni le distanze",
+          "effects": { "mentalHealth": 0, "patrimony": 1, "skills": 1, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "skills": "up", "patrimony": "up", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "var_legacy_writing_01",
+      "title": "Le memorie",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "memoir",
+      "beat": "self",
+      "pool": ["personal", "legacy"],
+      "tags": ["legacy", "writing", "reputation"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["ceo", "investor", "executive", "retired", "public_figure"],
+      "requirements": { "minAge": 65, "minReputation": 5 },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un editore ti propone di scrivere le tue memorie. Promette di rispettare ogni reticenza. Promette di darti la copertina rigida.",
+      "choices": [
+        {
+          "id": "write_truth",
+          "label": "Racconti la verità",
+          "effects": { "reputation": -1, "mentalHealth": 3, "patrimony": 3, "skills": 1, "timeYears": 2 },
+          "preview": { "mentalHealth": "up2", "reputation": "down", "patrimony": "up", "time": "medium" },
+          "flags": { "add": ["wrote_memoir_truth"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        },
+        {
+          "id": "write_legend",
+          "label": "Scrivi la leggenda",
+          "effects": { "reputation": 3, "patrimony": 6, "mentalHealth": -1, "skills": 0, "timeYears": 2 },
+          "preview": { "reputation": "up2", "patrimony": "up", "mentalHealth": "down", "time": "medium" },
+          "flags": { "add": ["wrote_memoir_legend"], "remove": [] },
+          "trajectoryEffects": { "reputation": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "var_charity_local_01",
+      "title": "Un piccolo gesto",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "small_charity",
+      "beat": "self",
+      "pool": ["personal", "charity"],
+      "tags": ["charity", "ethical", "reputation"],
+      "lifePhases": ["building", "consolidation", "legacy"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired"],
+      "requirements": { "minPatrimony": 15 },
+      "weight": { "base": 3, "modifiers": [
+        { "type": "stat", "add": 2, "condition": { "stat": "reputation", "operator": ">=", "value": 6 } }
+      ] },
+      "limits": { "cooldownYears": 4, "maxOccurrences": 3, "priority": "C" },
+      "text": "Una scuola del quartiere chiede una donazione modesta. Niente fotografi, niente targhe. Nessuno saprebbe se rifiuti.",
+      "choices": [
+        {
+          "id": "give_quietly",
+          "label": "Doni in silenzio",
+          "effects": { "patrimony": -2, "mentalHealth": 2, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["silent_giver"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 },
+          "educationalFeedback": "Donare senza pubblicarlo costruisce un capitale interno diverso da quello reputazionale."
+        },
+        {
+          "id": "skip_charity",
+          "label": "Non è affar tuo",
+          "effects": { "patrimony": 1, "mentalHealth": -1, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "var_old_age_quiet_01",
+      "title": "Un pomeriggio lento",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "old_age",
+      "beat": "self",
+      "pool": ["personal"],
+      "tags": ["personal", "mental_health", "old_age"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["retired", "investor", "ceo", "executive"],
+      "requirements": { "minAge": 70 },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": 3, "maxOccurrences": 5, "priority": "C" },
+      "text": "Una luce che taglia il salotto. Niente appuntamenti per oggi. La cosa più difficile è non sentirsi inutili.",
+      "choices": [
+        {
+          "id": "find_meaning",
+          "label": "Cerchi un nuovo senso",
+          "effects": { "mentalHealth": 2, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 1 },
+          "preview": { "mentalHealth": "up", "skills": "up", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        },
+        {
+          "id": "drift_into_emptiness",
+          "label": "Ti lasci scivolare",
+          "effects": { "mentalHealth": -2, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 1 },
+          "preview": { "mentalHealth": "down2", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "var_decline_visit_01",
+      "title": "La visita dell’erede",
+      "source": { "contentPackId": "dynasty_ceo_block_13_variety", "block": 13 },
+      "storyline": "old_age",
+      "beat": "family",
+      "pool": ["personal", "family"],
+      "tags": ["family", "heir", "old_age"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["retired", "investor", "ceo"],
+      "requirements": { "minAge": 72, "hasHeir": true },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": 4, "maxOccurrences": 3, "priority": "B" },
+      "text": "L’erede passa di domenica. Vuole consigli su qualcosa che già ha deciso. È la sua maniera di onorarti.",
+      "choices": [
+        {
+          "id": "give_blessing",
+          "label": "Lo benedici",
+          "effects": { "mentalHealth": 3, "reputation": 1, "patrimony": 0, "skills": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["blessed_heir"], "remove": [] },
+          "trajectoryEffects": { "heir": 1, "ethical": 1 }
+        },
+        {
+          "id": "critique_him",
+          "label": "Lo critichi duramente",
+          "effects": { "mentalHealth": -2, "skills": 1, "patrimony": 0, "reputation": -1, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "down2", "skills": "up", "reputation": "down", "time": "low" },
+          "flags": { "add": ["criticized_heir"], "remove": [] }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,960 @@
+{
+  "contentBundleId": "dynasty_ceo_block_19_narrative_arcs",
+  "schemaVersion": "canonical-1.0.0",
+  "language": "it",
+  "title": "Blocco 19 - Archi narrativi e seguiti",
+  "description": "Dà seguito ai personaggi e alle scelte rimaste sospese. Marco (ex co-founder) ritorna nel bene o nel male. Il regalo misterioso di R. ha un mittente. La giovane stagista del Sole 24 Ore non resta stagista. Il vicino con cui hai litigato ha figli. Ogni flag piantato nei pack bonus precedenti ora produce conseguenze concrete.",
+  "cards": [
+
+    {
+      "id": "arc_marco_sabotage_01",
+      "title": "Tre clienti che non rispondono",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_cofounder",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "rivalry"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["founder", "ceo", "executive", "investor"],
+      "requirements": {
+        "minAge": 50,
+        "flagsAll": ["refused_ex_cofounder"]
+      },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "A" },
+      "speaker": "Capo vendite",
+      "role": "Rapporto trimestrale",
+      "palette": "ink",
+      "text": "« Tre dei nostri top client hanno cancellato meeting nell'ultimo mese. Una fonte mi ha detto: c'è qualcuno in giro che parla male di lei. Sembra qualcuno che la conosce bene. »",
+      "choices": [
+        {
+          "id": "investigate_sabotage",
+          "label": "Indaghi: scopri che è Marco",
+          "effects": { "patrimony": -6, "mentalHealth": -3, "skills": 2, "reputation": -1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "down2", "skills": "up2", "reputation": "down", "time": "low" },
+          "flags": { "add": ["uncovered_marco_sabotage"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 },
+          "educationalFeedback": "Le persone congedate male tornano sempre. Mai sotto forma di scuse, spesso sotto forma di costi."
+        },
+        {
+          "id": "absorb_loss",
+          "label": "Assorbi la perdita, vai avanti",
+          "effects": { "patrimony": -10, "mentalHealth": -2, "skills": 0, "reputation": -2, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "mentalHealth": "down", "reputation": "down2", "time": "low" },
+          "flags": { "add": ["absorbed_marco_damage"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_marco_gratitude_01",
+      "title": "Marco è in copertina di Forbes",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_cofounder",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "reward"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "executive", "investor", "retired"],
+      "requirements": {
+        "minAge": 55,
+        "flagsAll": ["backed_ex_cofounder", "ex_cofounder_win"]
+      },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "speaker": "Marco — Forbes 40 under 40",
+      "role": "Telefonata di sabato sera",
+      "palette": "amber",
+      "text": "« Hai visto la copertina? Senza la tua firma sul cap table del 2018 non ce l'avrei fatta. Ho una cosa per te. Cinque punti percentuali della nuova holding. Non rifiutare. »",
+      "choices": [
+        {
+          "id": "accept_marco_equity",
+          "label": "Accetti i 5 punti",
+          "effects": { "patrimony": 25, "reputation": 2, "mentalHealth": 3, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up2", "reputation": "up2", "mentalHealth": "up2", "time": "low" },
+          "flags": { "add": ["received_marco_equity"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 }
+        },
+        {
+          "id": "refuse_marco_equity",
+          "label": "Rifiuti: il regalo era già averti aiutato",
+          "effects": { "mentalHealth": 5, "reputation": 3, "patrimony": 0, "skills": 1, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "skills": "up", "time": "low" },
+          "flags": { "add": ["refused_marco_equity"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3, "reputation": 2 },
+          "educationalFeedback": "Rifiutare un dono giusto è il modo più raffinato di onorare il legame."
+        }
+      ]
+    },
+
+    {
+      "id": "arc_marco_betrayer_collapse_01",
+      "title": "Marco è caduto",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_cofounder",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "moral"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "executive", "investor", "retired"],
+      "requirements": {
+        "minAge": 60,
+        "flagsAll": ["uncovered_marco_sabotage"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un articolo di cronaca: il fondo di Marco è in liquidazione, indagini per false comunicazioni. È al verde. Una vecchia conoscenza ti chiede se vuoi commentare in pubblico.",
+      "choices": [
+        {
+          "id": "stay_silent_marco",
+          "label": "Resti in silenzio",
+          "effects": { "mentalHealth": 2, "reputation": 2, "skills": 1, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "skills": "up", "time": "low" },
+          "flags": { "add": ["dignified_silence_marco"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3 }
+        },
+        {
+          "id": "twist_knife_marco",
+          "label": "Rilasci un'intervista al vetriolo",
+          "effects": { "mentalHealth": -3, "reputation": -2, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "down2", "reputation": "down2", "time": "low" },
+          "flags": { "add": ["twisted_knife_marco"], "remove": [] },
+          "educationalFeedback": "Vendicarsi quando l'altro è già caduto raramente migliora la propria storia, spesso peggiora la propria immagine."
+        }
+      ]
+    },
+
+    {
+      "id": "arc_mysterious_gift_revealed_01",
+      "title": "R. si presenta",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_mystery_gift",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "memory"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["executive", "founder", "ceo", "investor", "retired"],
+      "requirements": {
+        "minAge": 55,
+        "flagsAny": ["mystery_gift_enjoyed", "mystery_gift_investigated"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "speaker": "Rebecca",
+      "role": "Ex stagista, oggi imprenditrice",
+      "palette": "forest",
+      "text": "Una donna sulla quarantina al tuo evento di settore. « Sono io quella che le mandò la bottiglia. Avevo 26 anni, lavoravo da un suo competitor. Lei mi fece scegliere fra restare lì o lanciare la mia idea: scelsi la mia. È andata bene. »",
+      "choices": [
+        {
+          "id": "invest_in_rebecca",
+          "label": "Le proponi un investimento congiunto",
+          "effects": { "patrimony": -8, "reputation": 1, "mentalHealth": 2, "skills": 2, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "up", "mentalHealth": "up2", "skills": "up2", "time": "low" },
+          "flags": { "add": ["partnered_with_rebecca"], "remove": [] },
+          "trajectoryEffects": { "founder": 1, "ethical": 1 }
+        },
+        {
+          "id": "stay_distant_rebecca",
+          "label": "Sorridi, le auguri il meglio",
+          "effects": { "mentalHealth": 2, "skills": 0, "reputation": 1, "patrimony": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["polite_to_rebecca"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_rebecca_offer_back_01",
+      "title": "Rebecca porta un'offerta",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_mystery_gift",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "exit"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "investor", "retired"],
+      "requirements": {
+        "minAge": 65,
+        "flagsAll": ["partnered_with_rebecca"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Cinque anni dopo la partnership. Rebecca arriva con un'offerta dei cinesi per la holding congiunta. Cifra fuori scala. Lei vuole vendere. Tu decidi.",
+      "choices": [
+        {
+          "id": "sell_rebecca",
+          "label": "Vendi insieme a lei",
+          "effects": { "patrimony": 45, "reputation": 1, "mentalHealth": 1, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "up2", "reputation": "up", "mentalHealth": "up", "time": "low" },
+          "flags": { "add": ["sold_rebecca_holding", "exit_done"], "remove": [] },
+          "statusSet": "investor",
+          "trajectoryEffects": { "corporate": 2 }
+        },
+        {
+          "id": "buy_out_rebecca",
+          "label": "La liquidi, tieni la holding",
+          "effects": { "patrimony": -20, "mentalHealth": -1, "reputation": 2, "skills": 2, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "mentalHealth": "down", "reputation": "up2", "skills": "up2", "time": "low" },
+          "flags": { "add": ["bought_out_rebecca"], "remove": [] },
+          "trajectoryEffects": { "founder": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_journalism_intern_book_01",
+      "title": "Il libro della stagista",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_intern",
+      "beat": "callback",
+      "pool": ["work", "callback", "media"],
+      "tags": ["media", "callback", "reputation"],
+      "lifePhases": ["legacy"],
+      "statusRequired": ["ceo", "investor", "executive", "retired", "public_figure"],
+      "requirements": {
+        "minAge": 65,
+        "flagsAll": ["helped_journalism_intern"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "speaker": "La stagista di allora",
+      "role": "Ora penna nota",
+      "palette": "amber",
+      "text": "Una lettera con dentro le bozze di un libro. « È diventato il mio mestiere, anche grazie a quella sua ora. Vorrei dedicarle il volume. Lei come preferisce essere nominato? »",
+      "choices": [
+        {
+          "id": "accept_dedication",
+          "label": "Accetti, dedica esplicita",
+          "effects": { "mentalHealth": 4, "reputation": 3, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["book_dedication_accepted"], "remove": [] },
+          "trajectoryEffects": { "reputation": 2, "ethical": 1 }
+        },
+        {
+          "id": "ask_anonymous_dedication",
+          "label": "Chiedi dedica senza nome",
+          "effects": { "mentalHealth": 3, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["anonymous_book_dedication"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_journalism_ignored_revenge_01",
+      "title": "L'inchiesta sull'industria",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_intern",
+      "beat": "callback",
+      "pool": ["work", "callback", "media"],
+      "tags": ["media", "callback", "risk"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "executive", "investor", "public_figure"],
+      "requirements": {
+        "minAge": 60,
+        "flagsNone": ["helped_journalism_intern", "book_dedication_accepted", "anonymous_book_dedication"],
+        "minReputation": 6
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": [
+          { "type": "stat", "add": 3, "condition": { "stat": "reputation", "operator": ">=", "value": 8 } }
+        ]
+      },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Inchiesta a firma di una giornalista di nome: cita per nome tutti i CEO che « non rispondono mai ». Il tuo nome è il terzo. Niente accuse precise, solo un pattern.",
+      "choices": [
+        {
+          "id": "give_full_interview",
+          "label": "Le concedi finalmente un'intervista",
+          "effects": { "reputation": 1, "mentalHealth": 1, "skills": 1, "patrimony": -1, "timeYears": 0.5 },
+          "preview": { "reputation": "up", "mentalHealth": "up", "skills": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["belated_interview_given"], "remove": [] }
+        },
+        {
+          "id": "ignore_article",
+          "label": "Ignori l'articolo",
+          "effects": { "reputation": -2, "mentalHealth": -1, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "reputation": "down2", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["ignored_intern_revenge"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_neighbor_kid_help_01",
+      "title": "Il ragazzo della staccionata",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_neighbor",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback"],
+      "lifePhases": ["legacy"],
+      "statusRequired": ["investor", "ceo", "executive", "retired"],
+      "requirements": {
+        "minAge": 60,
+        "flagsAll": ["mature_neighbor"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "C" },
+      "text": "Il figlio del tuo vicino bussa. Ha 24 anni, vuole fare il pasticciere, ha bisogno di 30.000 € per aprire. « Mio padre mi ha detto che lei è una persona giusta. »",
+      "choices": [
+        {
+          "id": "lend_to_neighbor_son",
+          "label": "Glieli presti a tasso zero",
+          "effects": { "patrimony": -6, "mentalHealth": 3, "reputation": 2, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["funded_neighbor_son"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3 },
+          "educationalFeedback": "Una piccola gentilezza territoriale a 45 anni produce un avvocato fedele a 65."
+        },
+        {
+          "id": "decline_neighbor_son",
+          "label": "Spieghi che non presti soldi",
+          "effects": { "mentalHealth": -1, "reputation": -1, "patrimony": 0, "skills": 1, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "down", "reputation": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["declined_neighbor_son"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_neighbor_son_payback_01",
+      "title": "La pasticceria del quartiere",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_neighbor",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "reward"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["investor", "retired", "ceo"],
+      "requirements": {
+        "minAge": 75,
+        "flagsAll": ["funded_neighbor_son"]
+      },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "text": "Una pasticceria nel tuo nome, sotto casa. « Pasticceria Brandolini ». Il pasticciere ti porta i cornetti caldi ogni domenica. Nessuna ricevuta.",
+      "choices": [
+        {
+          "id": "accept_cornetti",
+          "label": "Accetti, lo ringrazi",
+          "effects": { "mentalHealth": 5, "reputation": 1, "patrimony": 0, "skills": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["weekly_cornetti"], "remove": [] },
+          "trajectoryEffects": { "ethical": 1 }
+        },
+        {
+          "id": "pay_for_cornetti",
+          "label": "Insisti per pagare",
+          "effects": { "mentalHealth": 3, "patrimony": -1, "reputation": 2, "skills": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up2", "patrimony": "down", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["dignity_over_gratitude"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_assistant_promoted_01",
+      "title": "La tua assistente diventa CFO altrove",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_assistant",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "mentor"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "executive", "investor"],
+      "requirements": {
+        "minAge": 50,
+        "flagsAll": ["warm_assistant"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "La tua prima assistente, che hai assunto a 35 anni perché era empatica, oggi è CFO di una multinazionale. Ti scrive: « Ricordi quando mi facevi rivedere i tuoi report? Adesso li firmo io. Cena martedì? »",
+      "choices": [
+        {
+          "id": "celebrate_assistant",
+          "label": "Cenate, le racconti gli errori",
+          "effects": { "mentalHealth": 4, "reputation": 1, "skills": 1, "patrimony": -1, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["mentored_future_cfo"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        },
+        {
+          "id": "polite_decline_cena",
+          "label": "Rispondi gentile, declini",
+          "effects": { "mentalHealth": 0, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
+          "preview": { "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_efficient_assistant_steals_01",
+      "title": "L'assistente fredda apre studio",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_assistant",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "rivalry"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["founder", "ceo", "executive"],
+      "requirements": {
+        "minAge": 50,
+        "flagsAll": ["efficient_assistant"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "L'assistente efficiente che hai assunto si è dimessa due mesi fa. Oggi apre uno studio di consulenza con i tuoi tre principali clienti. Niente di illegale: lei conosceva il manuale interno meglio di te.",
+      "choices": [
+        {
+          "id": "lawsuit_assistant",
+          "label": "Causa per concorrenza sleale",
+          "effects": { "patrimony": -8, "reputation": -2, "mentalHealth": -2, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "reputation": "down2", "mentalHealth": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["sued_efficient_assistant"], "remove": [] }
+        },
+        {
+          "id": "outcompete_her",
+          "label": "Decidi di vincere sul mercato",
+          "effects": { "skills": 3, "patrimony": -4, "mentalHealth": -1, "reputation": 1, "timeYears": 1 },
+          "preview": { "skills": "up2", "patrimony": "down", "mentalHealth": "down", "reputation": "up", "time": "low" },
+          "flags": { "add": ["outcompeted_assistant"], "remove": [] },
+          "trajectoryEffects": { "founder": 1 },
+          "educationalFeedback": "Le persone congedate troppo freddamente diventano competitor naturali, non per cattiveria ma per gravità."
+        }
+      ]
+    },
+
+    {
+      "id": "arc_lottery_ruin_01",
+      "title": "Le slot della stazione",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_gambling",
+      "beat": "callback",
+      "pool": ["personal", "callback", "warning"],
+      "tags": ["personal", "callback", "addiction"],
+      "lifePhases": ["building", "consolidation"],
+      "statusRequired": ["employee", "manager", "executive"],
+      "requirements": {
+        "minAge": 35,
+        "flagsAll": ["compulsive_lottery"]
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": [
+          { "type": "stat", "add": 4, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 4 } }
+        ]
+      },
+      "limits": { "cooldownYears": 6, "maxOccurrences": 2, "priority": "A" },
+      "text": "Aspettando il treno, davanti alle slot per la quinta volta in un mese. Hai perso 800 € in dieci minuti, l'ultima. La macchinetta ti chiama ancora.",
+      "choices": [
+        {
+          "id": "self_ban_gambling",
+          "label": "Ti auto-escludi nei centri ASL",
+          "effects": { "mentalHealth": 3, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "skills": "up", "time": "low" },
+          "flags": { "add": ["self_banned_gambling"], "remove": ["compulsive_lottery"] },
+          "trajectoryEffects": { "ethical": 2 },
+          "educationalFeedback": "L'autoesclusione volontaria dalle slot è una delle pochissime forme di Ulisse contemporaneo: ti leghi all'albero prima che le sirene cantino."
+        },
+        {
+          "id": "feed_the_machine",
+          "label": "Ne provi un'altra",
+          "effects": { "patrimony": -8, "mentalHealth": -3, "skills": -1, "reputation": -1, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "mentalHealth": "down2", "skills": "down", "reputation": "down", "time": "low" },
+          "flags": { "add": ["gambling_spiral"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_marathon_finisher_01",
+      "title": "La maratona vera, dieci anni dopo",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_running",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "health"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 50,
+        "flagsAll": ["completed_charity_run"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 5, "maxOccurrences": 2, "priority": "C" },
+      "text": "Dieci anni dopo la mezza maratona. Oggi corri la New York Marathon. Le gambe ti reggono. Il fiato no. Al chilometro 37 ci sei.",
+      "choices": [
+        {
+          "id": "finish_marathon",
+          "label": "Tagli il traguardo a tutti i costi",
+          "effects": { "mentalHealth": 5, "reputation": 2, "skills": 1, "patrimony": -2, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "skills": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["finished_nyc_marathon"], "remove": ["burnout_risk"] },
+          "trajectoryEffects": { "ethical": 1 }
+        },
+        {
+          "id": "wisely_stop",
+          "label": "Ti fermi al 37, niente medaglia",
+          "effects": { "mentalHealth": 2, "skills": 2, "reputation": 1, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up", "skills": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["wise_marathon_quit"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_betrayer_kid_question_01",
+      "title": "Il figlio del traditore",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_betrayal",
+      "beat": "callback",
+      "pool": ["work", "callback", "moral"],
+      "tags": ["work", "callback", "moral"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "executive", "investor"],
+      "requirements": {
+        "minAge": 60,
+        "flagsAll": ["quiet_betrayal"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Un curriculum sulla tua scrivania. Cognome familiare: è il figlio del tuo ex braccio destro, quello che ti aveva tradito. È bravo, indipendente, non sa cosa è successo fra te e suo padre.",
+      "choices": [
+        {
+          "id": "hire_betrayer_kid",
+          "label": "Lo assumi, niente verità retroattive",
+          "effects": { "mentalHealth": 2, "reputation": 1, "skills": 1, "patrimony": -2, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["hired_betrayer_son"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3 },
+          "educationalFeedback": "Decidere se la colpa di un padre vale anche per il figlio è uno dei test morali più sottovalutati del management."
+        },
+        {
+          "id": "reject_betrayer_kid",
+          "label": "Lo scarti senza colloquio",
+          "effects": { "mentalHealth": -2, "skills": 0, "reputation": -1, "patrimony": 1, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "down", "reputation": "down", "patrimony": "up", "time": "low" },
+          "flags": { "add": ["rejected_betrayer_son"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_paycheck_celebrant_01",
+      "title": "I tuoi vecchi colleghi di vent'anni fa",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_first_paycheck",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "friendship"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 45,
+        "flagsAll": ["celebrated_paycheck"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "C" },
+      "text": "I tre che cenarono con te per la tua prima busta paga ti invitano per il loro 50° compleanno. Stesso ristorante di allora. Uno è insegnante in pensione anticipata, uno è dirigente sanitario, uno è disoccupato dopo un crollo aziendale.",
+      "choices": [
+        {
+          "id": "pay_dinner_old_friends",
+          "label": "Paghi tu, senza farlo pesare",
+          "effects": { "patrimony": -2, "mentalHealth": 4, "reputation": 1, "skills": 0, "timeYears": 0.2 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["paid_for_old_friends"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        },
+        {
+          "id": "split_evenly_dinner",
+          "label": "Divide alla romana, niente cose strane",
+          "effects": { "mentalHealth": 3, "skills": 1, "reputation": 1, "patrimony": -1, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "skills": "up", "reputation": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["split_evenly"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_offshore_audit_01",
+      "title": "L'avvocato dell'offshore è sotto inchiesta",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_offshore",
+      "beat": "callback",
+      "pool": ["finance", "callback", "warning"],
+      "tags": ["finance", "callback", "risk"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["founder", "ceo", "executive", "investor"],
+      "requirements": {
+        "minAge": 50,
+        "flagsAll": ["used_offshore_scheme"],
+        "flagsNone": ["tax_regularized"]
+      },
+      "weight": { "base": 6, "modifiers": [] },
+      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "A" },
+      "speaker": "Procura",
+      "role": "Notifica formale",
+      "palette": "ink",
+      "text": "L'avvocato Ricciardelli che ti vendette lo schema offshore è arrestato. Le sue agende sono sequestrate. La Procura sta scrivendo a tutti i suoi clienti.",
+      "choices": [
+        {
+          "id": "voluntary_disclosure_late",
+          "label": "Voluntary disclosure tardiva, paghi tutto",
+          "effects": { "patrimony": -25, "mentalHealth": 3, "reputation": 1, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["voluntary_disclosure_late_done"], "remove": ["used_offshore_scheme", "audit_risk"] },
+          "trajectoryEffects": { "ethical": 3 },
+          "educationalFeedback": "Anticipare la procura costa molto. Aspettarla, di più. È quasi sempre matematica, non morale."
+        },
+        {
+          "id": "deny_everything_offshore",
+          "label": "Neghi, fai testa con avvocati top",
+          "effects": { "patrimony": -8, "mentalHealth": -4, "reputation": -3, "skills": 1, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "down2", "reputation": "down2", "skills": "up", "time": "low" },
+          "flags": { "add": ["denied_offshore_to_da", "public_scandal"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_train_widow_legacy_01",
+      "title": "Le carte di Vincenzo",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_train_stranger",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "legacy"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["ceo", "investor", "executive", "retired"],
+      "requirements": {
+        "minAge": 70,
+        "flagsAll": ["met_vincenzo_widow"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "text": "La vedova di Vincenzo è morta. Il notaio ti chiama: lei ha lasciato a te i quaderni del marito. Trent'anni di appunti sull'arte di rendere semplici le cose complesse.",
+      "choices": [
+        {
+          "id": "publish_vincenzo_notes",
+          "label": "Pubblichi i quaderni a tue spese",
+          "effects": { "patrimony": -6, "mentalHealth": 4, "reputation": 3, "skills": 2, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up2", "skills": "up2", "time": "low" },
+          "flags": { "add": ["published_vincenzo_legacy"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3, "reputation": 2 }
+        },
+        {
+          "id": "keep_vincenzo_private",
+          "label": "Li tieni per te, in studio",
+          "effects": { "mentalHealth": 3, "skills": 2, "patrimony": 0, "reputation": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "skills": "up2", "time": "low" },
+          "flags": { "add": ["kept_vincenzo_private"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_burnout_relapse_01",
+      "title": "Ricaduta nel burnout",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_burnout",
+      "beat": "callback",
+      "pool": ["personal", "callback", "warning"],
+      "tags": ["health", "callback", "warning"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["manager", "executive", "founder", "ceo"],
+      "requirements": {
+        "minAge": 48,
+        "flagsAll": ["ignored_burnout_warning"]
+      },
+      "weight": {
+        "base": 6,
+        "modifiers": [
+          { "type": "stat", "add": 5, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 3 } }
+        ]
+      },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "A" },
+      "text": "Pronto soccorso, ore 3 del mattino. Non è ansia: è infarto miocardico minore. Il medico è chiaro: o cambi vita ora, o la prossima è la grande.",
+      "choices": [
+        {
+          "id": "real_lifestyle_change",
+          "label": "Lascia il ruolo, vita ricostruita",
+          "effects": { "patrimony": -12, "mentalHealth": 6, "reputation": -1, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "down", "time": "low" },
+          "flags": { "add": ["heart_event_lesson"], "remove": ["burnout_risk", "ignored_burnout_warning"] },
+          "statusSet": "investor",
+          "trajectoryEffects": { "ethical": 3 },
+          "educationalFeedback": "Il primo infarto è un appuntamento. Il secondo è un addio. Pochi convertono il primo in cambiamento."
+        },
+        {
+          "id": "back_to_office_after_heart",
+          "label": "Una settimana di riposo, poi torni",
+          "effects": { "patrimony": 4, "mentalHealth": -4, "skills": 0, "reputation": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up", "mentalHealth": "down2", "risk": "extreme", "time": "low" },
+          "flags": { "add": ["ignored_heart_event"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_resort_collapse_01",
+      "title": "La costa che hai finanziato",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_resort",
+      "beat": "callback",
+      "pool": ["finance", "callback"],
+      "tags": ["finance", "callback", "moral"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 55,
+        "flagsAll": ["resort_investor"]
+      },
+      "weight": { "base": 5, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "A" },
+      "text": "Il complesso turistico è abusivo. Una sentenza ne ordina la demolizione. I tuoi 15 quote sono andate, e il tuo nome è nei giornali insieme a quello degli speculatori.",
+      "choices": [
+        {
+          "id": "fund_coastal_restoration",
+          "label": "Finanzi tu la ricostruzione del litorale",
+          "effects": { "patrimony": -22, "reputation": 4, "mentalHealth": 2, "skills": 1, "timeYears": 2 },
+          "preview": { "patrimony": "down2", "reputation": "up2", "mentalHealth": "up", "skills": "up", "time": "medium" },
+          "flags": { "add": ["redeemed_coast"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3, "reputation": 2 }
+        },
+        {
+          "id": "blame_others_resort",
+          "label": "Dichiari che eri stato ingannato",
+          "effects": { "reputation": -4, "mentalHealth": -2, "skills": 0, "patrimony": 0, "timeYears": 0.5 },
+          "preview": { "reputation": "down2", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["blamed_resort_brokers", "public_scandal"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_silent_partner_breakup_01",
+      "title": "Il socio rivelato vuole uscire",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_silent_partner",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "finance"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 55,
+        "flagsAll": ["silent_partner_revealed"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Il tuo ex compagno di università, il socio occulto reso ufficiale, vuole uscire. È malato, ha bisogno di liquidità. Vale 4M la sua quota.",
+      "choices": [
+        {
+          "id": "pay_full_silent",
+          "label": "Lo paghi al valore pieno",
+          "effects": { "patrimony": -18, "mentalHealth": 4, "reputation": 2, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["paid_silent_partner_full"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3 },
+          "educationalFeedback": "Negoziare al ribasso con un malato di solito risparmia denaro e brucia la nota interiore."
+        },
+        {
+          "id": "negotiate_down_silent",
+          "label": "Negozi al ribasso, è il mercato",
+          "effects": { "patrimony": -10, "mentalHealth": -3, "reputation": -1, "skills": 1, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "mentalHealth": "down2", "reputation": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["negotiated_silent_down"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_unpaid_friend_revenge_01",
+      "title": "Il prestito mai restituito",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_friend_loan",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "betrayal"],
+      "lifePhases": ["consolidation"],
+      "statusRequired": ["employee", "manager", "executive", "founder", "ceo"],
+      "requirements": {
+        "minAge": 50,
+        "flagsAll": ["friend_lost_money"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "text": "Sono passati 10 anni dal prestito mai restituito. Vedi su LinkedIn che lui ha appena venduto la sua nuova società. Ha incassato. Non ti ha mai scritto.",
+      "choices": [
+        {
+          "id": "send_friendly_msg",
+          "label": "Un messaggio cordiale: « Felice per te. »",
+          "effects": { "mentalHealth": 3, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["dignity_over_money_friend"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3 }
+        },
+        {
+          "id": "demand_old_money",
+          "label": "Lo chiami: « Adesso puoi restituirli. »",
+          "effects": { "patrimony": 8, "reputation": -1, "mentalHealth": -2, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "up", "reputation": "down", "mentalHealth": "down", "time": "low" },
+          "flags": { "add": ["got_old_loan_back"], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_biographer_fallout_01",
+      "title": "La biografia diventa un caso",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_biographer",
+      "beat": "callback",
+      "pool": ["personal", "callback", "media"],
+      "tags": ["media", "callback", "reputation"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["retired", "investor", "ceo", "public_figure"],
+      "requirements": {
+        "minAge": 70,
+        "flagsAll": ["mentored_biographer"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Il biografo è in tendenza: un'università apre un corso sul suo metodo. Lui ti dedica la lectio inaugurale. Ti chiama: « Verrebbe a parlarci, una sera? »",
+      "choices": [
+        {
+          "id": "go_lecture_biographer",
+          "label": "Vai, parli da pari",
+          "effects": { "mentalHealth": 4, "reputation": 3, "skills": 1, "patrimony": -1, "timeYears": 0.5 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "skills": "up", "patrimony": "down", "time": "low" },
+          "flags": { "add": ["closed_biographer_circle"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2, "reputation": 2 }
+        },
+        {
+          "id": "polite_no_biographer",
+          "label": "Rifiuti per discrezione",
+          "effects": { "mentalHealth": 2, "reputation": 1, "skills": 0, "patrimony": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up", "reputation": "up", "time": "low" },
+          "flags": { "add": [], "remove": [] }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_first_employee_legacy_01",
+      "title": "La fondazione delle origini",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_first_employee",
+      "beat": "callback",
+      "pool": ["work", "callback"],
+      "tags": ["work", "callback", "legacy"],
+      "lifePhases": ["legacy", "decline"],
+      "statusRequired": ["retired", "investor", "ceo"],
+      "requirements": {
+        "minAge": 70,
+        "flagsAll": ["honored_first_employee"]
+      },
+      "weight": { "base": 4, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "text": "La tua prima dipendente, ora 75enne, propone una piccola fondazione comune: borse di studio per ragazze del sud che vogliono fare le ingegnere. 200.000 € seed, il tuo nome accanto al suo.",
+      "choices": [
+        {
+          "id": "co_found_foundation",
+          "label": "Sì, lo facciamo insieme",
+          "effects": { "patrimony": -10, "mentalHealth": 5, "reputation": 3, "skills": 0, "timeYears": 1 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["co_founded_legacy_foundation"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3, "reputation": 2 }
+        },
+        {
+          "id": "fund_solo_foundation",
+          "label": "Le doni la cifra, ne diventa direttrice",
+          "effects": { "patrimony": -8, "mentalHealth": 3, "reputation": 1, "skills": 0, "timeYears": 0.5 },
+          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "time": "low" },
+          "flags": { "add": ["funded_first_employee_foundation"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_offshore_redeemed_recognition_01",
+      "title": "Onorificenza della Repubblica",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_offshore",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "redemption"],
+      "lifePhases": ["legacy"],
+      "statusRequired": ["ceo", "investor", "retired", "public_figure"],
+      "requirements": {
+        "minAge": 68,
+        "flagsAll": ["voluntary_disclosure_late_done"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "text": "Una telefonata dal Quirinale. Niente clamore: un'onorificenza per « contributo alla trasparenza fiscale », a riconoscere chi ha collaborato attivamente con la Procura. Cerimonia privata.",
+      "choices": [
+        {
+          "id": "accept_recognition",
+          "label": "Accetti, vai alla cerimonia",
+          "effects": { "mentalHealth": 4, "reputation": 3, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up2", "reputation": "up2", "time": "low" },
+          "flags": { "add": ["received_quirinale_honor"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2, "reputation": 2 }
+        },
+        {
+          "id": "decline_recognition",
+          "label": "Declini, era una scelta, non un merito",
+          "effects": { "mentalHealth": 5, "reputation": 2, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["declined_quirinale_honor"], "remove": [] },
+          "trajectoryEffects": { "ethical": 3 }
+        }
+      ]
+    },
+
+    {
+      "id": "arc_old_classmate_help_request_01",
+      "title": "Dopo la rimpatriata, una richiesta",
+      "source": { "contentPackId": "dynasty_ceo_block_19_narrative_arcs", "block": 19 },
+      "storyline": "arc_reunion",
+      "beat": "callback",
+      "pool": ["personal", "callback"],
+      "tags": ["personal", "callback", "friendship"],
+      "lifePhases": ["consolidation", "legacy"],
+      "statusRequired": ["executive", "founder", "ceo", "investor"],
+      "requirements": {
+        "minAge": 52,
+        "flagsAll": ["went_to_reunion"]
+      },
+      "weight": { "base": 3, "modifiers": [] },
+      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "C" },
+      "text": "Un mese dopo la rimpatriata, ti scrive un compagno che ricordavi vagamente. Sua figlia ha 22 anni, vuole entrare in finanza. Lui chiede solo un colloquio informativo, non favoritismi.",
+      "choices": [
+        {
+          "id": "meet_classmate_daughter",
+          "label": "Sì, mezz'ora vera",
+          "effects": { "mentalHealth": 2, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.2 },
+          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up", "time": "low" },
+          "flags": { "add": ["helped_classmate_daughter"], "remove": [] },
+          "trajectoryEffects": { "ethical": 2 }
+        },
+        {
+          "id": "decline_classmate_request",
+          "label": "Niente conflitti di interesse",
+          "effects": { "mentalHealth": -1, "reputation": -1, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
+          "preview": { "mentalHealth": "down", "reputation": "down", "skills": "up", "time": "low" },
+          "flags": { "add": ["declined_classmate_request"], "remove": [] }
+        }
+      ]
+    }
+
+  ]
+}

@@ -7,6 +7,7 @@ import { GameOverScreen } from '../components/screens/GameOverScreen';
 import { VictoryScreen } from '../components/screens/VictoryScreen';
 import { DynastyArchive } from '../components/screens/DynastyArchive';
 import { CVScreen } from '../components/screens/CVScreen';
+import { DeathScreen } from '../components/screens/DeathScreen';
 
 export default function App() {
   const init = useGameStore((s) => s.init);
@@ -31,6 +32,7 @@ export default function App() {
           {screen === 'victory' && <VictoryScreen />}
           {screen === 'archive' && <DynastyArchive />}
           {screen === 'cv' && <CVScreen />}
+          {screen === 'dying' && <DeathScreen />}
         </>
       )}
     </div>

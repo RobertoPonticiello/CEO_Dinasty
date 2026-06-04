@@ -35,7 +35,14 @@ body {
 }
 
 /* design system helpers */
-.serif { font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif; font-feature-settings: 'liga','dlig','kern'; }
+/* Newsreader: serif disegnata da Production Type per la lettura su schermo.
+   Aste calde, contrasto medio, italico genuinamente espressivo. Opsz variabile
+   adatta la grazia alla dimensione. Fit perfetto per la voce dinastica del gioco. */
+.serif {
+  font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  font-feature-settings: 'liga','dlig','kern','calt';
+  font-variation-settings: 'opsz' 24;
+}
 .mono  { font-family: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace; font-feature-settings: 'tnum','zero'; }
 .caps  { text-transform: uppercase; letter-spacing: 0.14em; }
 
@@ -46,13 +53,20 @@ button { font-family: inherit; color: inherit; background: none; border: none; p
 @keyframes dyn-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes dyn-pulse-gold { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
 @keyframes dyn-slide-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes dyn-enterprise-glow {
+@keyframes dyn-npc-glow {
   0%, 100% { opacity: 0.55; transform: scale(1); }
-  50%      { opacity: 0.95; transform: scale(1.04); }
+  50%      { opacity: 0.95; transform: scale(1.035); }
 }
-@keyframes dyn-enterprise-border {
-  0%, 100% { box-shadow: 0 0 0 1.5px rgba(255,180,90,0.55), 0 0 18px 4px rgba(255,120,40,0.30); }
-  50%      { box-shadow: 0 0 0 2px   rgba(255,200,120,1.0), 0 0 32px 10px rgba(255,140,40,0.55); }
+@keyframes dyn-emblem-banner {
+  0%   { opacity: 0; transform: translateY(-12px) scale(0.92); }
+  8%   { opacity: 1; transform: translateY(0)      scale(1);    }
+  88%  { opacity: 1; transform: translateY(0)      scale(1);    }
+  100% { opacity: 0; transform: translateY(-6px)   scale(0.97); }
+}
+@keyframes dyn-emblem-icon-pop {
+  0%   { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  60%  { opacity: 1; transform: scale(1.15) rotate(4deg);  }
+  100% { opacity: 1; transform: scale(1)    rotate(0);     }
 }
 
 .dyn-noise {

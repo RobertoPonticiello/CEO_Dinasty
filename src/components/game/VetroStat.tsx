@@ -48,25 +48,64 @@ export function VetroStat({ kind, value, showNumbers = false }: { kind: StatKey;
   const pct = Math.max(0, Math.min(1, value / m.max));
   const crit = (kind === 'patrimony' ? value <= 15 : value <= 2);
   const c = crit ? '#D27272' : m.color;
+
+  // Anello SVG attorno all'icona — sostituisce la barra orizzontale.
+  // Geometria: cerchio centrato, raggio 17, spessore 3, parte dall'alto (rotate -90).
+  const R = 17;
+  const STROKE = 3;
+  const SIZE = (R + STROKE) * 2; // 40px
+  const CIRC = 2 * Math.PI * R;
+  const dash = pct * CIRC;
+
   return (
     <div style={{
-      flex: 1, padding: '8px 4px', textAlign: 'center',
+      flex: 1, padding: '8px 4px 6px', textAlign: 'center',
       borderRadius: 12, position: 'relative',
-      background: `radial-gradient(circle at 50% 30%, ${withAlpha(c, 0.18)}, transparent 70%)`,
+      background: `radial-gradient(circle at 50% 35%, ${withAlpha(c, 0.18)}, transparent 70%)`,
     }}>
       <div style={{
-        width: 30, height: 30, margin: '0 auto 4px', borderRadius: 15,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: 'rgba(255,255,255,0.04)',
-        border: `1px solid ${crit ? withAlpha(c, 0.5) : 'rgba(255,255,255,0.12)'}`,
-        boxShadow: crit ? `0 0 12px ${withAlpha(c, 0.5)}` : 'none',
+        width: SIZE, height: SIZE, margin: '0 auto 4px',
         position: 'relative',
       }}>
-        <StatGlyph kind={kind} color={c} />
+        {/* Anello: traccia di sfondo + arco progresso */}
+        <svg
+          width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}
+          style={{
+            position: 'absolute', inset: 0,
+            transform: 'rotate(-90deg)',
+            filter: crit ? `drop-shadow(0 0 6px ${withAlpha(c, 0.7)})` : undefined,
+          }}
+          aria-hidden
+        >
+          <circle
+            cx={SIZE / 2} cy={SIZE / 2} r={R}
+            fill="none"
+            stroke="rgba(255,255,255,0.10)"
+            strokeWidth={STROKE}
+          />
+          <circle
+            cx={SIZE / 2} cy={SIZE / 2} r={R}
+            fill="none"
+            stroke={c}
+            strokeWidth={STROKE}
+            strokeLinecap="round"
+            strokeDasharray={`${dash} ${CIRC}`}
+            style={{ transition: 'stroke-dasharray .45s ease' }}
+          />
+        </svg>
+        {/* Glyph al centro */}
+        <div style={{
+          position: 'absolute', inset: 0,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          <StatGlyph kind={kind} color={c} />
+        </div>
+        {/* Pallino critico in alto-destra fuori dall'anello */}
         {crit && (
           <span style={{
-            position: 'absolute', top: -2, right: -2,
+            position: 'absolute', top: -1, right: -1,
             width: 6, height: 6, borderRadius: 6, background: c,
+            boxShadow: `0 0 6px ${c}`,
             animation: 'dyn-pulse-gold 1.4s infinite ease-in-out',
           }} />
         )}
@@ -92,16 +131,6 @@ export function VetroStat({ kind, value, showNumbers = false }: { kind: StatKey;
             fontSize: 11, color: 'rgba(255,255,255,0.22)', lineHeight: 1, letterSpacing: 1,
           }}>· · ·</span>
         )}
-      </div>
-      <div style={{
-        height: 3, marginTop: 4, borderRadius: 2,
-        background: 'rgba(255,255,255,0.10)', overflow: 'hidden',
-      }}>
-        <div style={{
-          width: `${pct * 100}%`, height: '100%',
-          background: c, boxShadow: `0 0 6px ${withAlpha(c, 0.7)}`,
-          transition: 'width .4s ease',
-        }} />
       </div>
     </div>
   );

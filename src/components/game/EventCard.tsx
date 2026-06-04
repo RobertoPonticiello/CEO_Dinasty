@@ -1,15 +1,22 @@
 // EventCard "Vetro" — wrapper swipeable + carta visiva.
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import type { Card, Choice, StatKey } from '../../game/gameTypes';
 import { CardScene } from './CardScene';
 import { directionToGlyph, effectsToPreview, STAT_COLORS, STAT_KEYS, STAT_SHORT } from './previewIcons';
+import { getNpcGlow } from './npcStyles';
 
 interface EventCardProps {
   card: Card;
   onChoose: (choiceId: string) => void;
   enabled?: boolean;
-  /** Quando true, mostra il bagliore arancione pulsante della Modalità IMPRESA. */
-  enterpriseGlow?: boolean;
+  // Quando true, la carta si dimensiona riempiendo l'altezza del wrapper
+  // (height 100% + aspectRatio) invece della larghezza. Utile per il GameScreen
+  // dove vogliamo che tutto entri nel viewport senza scroll.
+  fitHeight?: boolean;
+  // Mostra le freccette di direzione (↑/↓) sulle pill d'impatto. Sbloccato solo
+  // con la Maturità: senza, le pill si illuminano per indicare QUALI stat sono
+  // toccate ma non IN CHE MODO.
+  showDirections?: boolean;
 }
 
 const SWIPE_THRESHOLD = 80;
@@ -97,53 +104,51 @@ function PillStat({ icon, label, color, bright }: {
 }
 
 /**
- * Overlay della scelta che appare gradualmente SOPRA l'immagine della carta.
- * NON copre la zona AREE D'IMPATTO né il footer speaker.
- * Coordinate approssimative: image area = top 14% → 56%.
+ * Overlay della scelta in stile Tinder: appare nell'angolo SUPERIORE della carta,
+ * a sinistra (scelta A) o a destra (scelta B), durante lo swipe. Inclinato di
+ * pochi gradi come una stampigliatura, traslucido sul titolo della card.
  */
 function ChoiceLabelOverlay({ side, choice, opacity }: { side: 'left' | 'right'; choice: Choice; opacity: number }) {
   if (opacity <= 0.02) return null;
+  // Ramp più aggressiva: l'etichetta diventa subito leggibile col primo accenno di swipe.
+  const o = Math.min(1, opacity * 2.2);
   const color = side === 'left' ? '#FFB8B8' : '#B8E8C8';
   const tintRgb = side === 'left' ? '255,184,184' : '184,232,200';
+  // Rotazione minima: con 12° l'angolo opposto esce dalla carta e viene tagliato dall'overflow:hidden.
+  const rotate = side === 'left' ? -4 : 4;
+  const horizPos = side === 'left' ? { left: 12 } : { right: 12 };
   return (
     <div style={{
-      // Box ristretto: copre solo la zona dell'immagine, NON gli impact pills sotto.
-      position: 'absolute', left: 14, right: 14, top: 60, height: 152,
-      pointerEvents: 'none', zIndex: 4,
-      opacity,
-      transition: 'opacity .14s ease',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      borderRadius: 16,
+      // Sotto al titolo, sopra all'immagine — area visibile e non tagliata.
+      position: 'absolute', top: 78, ...horizPos,
+      pointerEvents: 'none', zIndex: 5,
+      opacity: o,
+      transform: `rotate(${rotate}deg)`,
+      transformOrigin: side === 'left' ? 'top left' : 'top right',
+      transition: 'opacity .12s ease',
+      borderRadius: 12,
+      padding: '10px 14px 11px',
+      maxWidth: '62%',
+      background: `rgba(10,11,20,${0.72 + 0.18 * o})`,
+      backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
+      border: `2px solid ${color}`,
+      boxShadow: `0 12px 26px rgba(0,0,0,0.55), 0 0 22px rgba(${tintRgb},${0.35 * o})`,
+      textAlign: side === 'left' ? 'left' : 'right',
     }}>
-      {/* tinta direzionale solo sopra l'immagine */}
-      <div style={{
-        position: 'absolute', inset: 0, borderRadius: 16,
-        background: side === 'left'
-          ? `linear-gradient(135deg, rgba(${tintRgb},${0.40 * opacity}) 0%, rgba(${tintRgb},${0.10 * opacity}) 100%)`
-          : `linear-gradient(225deg, rgba(${tintRgb},${0.40 * opacity}) 0%, rgba(${tintRgb},${0.10 * opacity}) 100%)`,
-      }} />
-      <div style={{
-        position: 'relative',
-        padding: '12px 16px',
-        borderRadius: 10,
-        background: 'rgba(10,11,20,0.78)',
-        backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
-        border: `1px solid ${color}`,
-        boxShadow: `0 12px 30px rgba(0,0,0,0.5), 0 0 30px rgba(${tintRgb},${0.30 * opacity})`,
-        maxWidth: '90%',
-        textAlign: 'center',
+      <div className="mono caps" style={{
+        fontSize: 9, letterSpacing: '0.32em', color, opacity: 0.9, marginBottom: 4,
       }}>
-        <div className="mono caps" style={{
-          fontSize: 8.5, letterSpacing: '0.32em', color, opacity: 0.85, marginBottom: 6,
-        }}>
-          {side === 'left' ? '◂ SCELTA A' : 'SCELTA B ▸'}
-        </div>
-        <div className="serif" style={{
-          fontSize: 17, fontWeight: 500, lineHeight: 1.15, fontStyle: 'italic',
-          letterSpacing: -0.2, color: '#fff',
-        }}>
-          « {choice.label} »
-        </div>
+        {side === 'left' ? 'SCELTA A' : 'SCELTA B'}
+      </div>
+      <div className="serif" style={{
+        fontSize: 16, fontWeight: 500, lineHeight: 1.2, fontStyle: 'italic',
+        letterSpacing: -0.2, color: '#fff',
+        display: '-webkit-box',
+        WebkitLineClamp: 3 as unknown as number,
+        WebkitBoxOrient: 'vertical' as React.CSSProperties['WebkitBoxOrient'],
+        overflow: 'hidden',
+      }}>
+        {choice.label}
       </div>
     </div>
   );
@@ -153,9 +158,10 @@ interface CardVisualProps {
   card: Card;
   leftOverlay?: number;
   rightOverlay?: number;
+  showDirections?: boolean;
 }
 
-export function VetroCardVisual({ card, leftOverlay = 0, rightOverlay = 0 }: CardVisualProps) {
+export function VetroCardVisual({ card, leftOverlay = 0, rightOverlay = 0, showDirections = false }: CardVisualProps) {
   const choiceA = card.choices[0];
   const choiceB = card.choices[1];
   const activeOverlay = Math.max(leftOverlay, rightOverlay);
@@ -208,20 +214,30 @@ export function VetroCardVisual({ card, leftOverlay = 0, rightOverlay = 0 }: Car
         }}>EVT · {cardIdShort}</span>
       </div>
 
-      <div style={{ padding: '8px 18px 6px', position: 'relative', zIndex: 2 }}>
+      {/* Titolo — altezza massima FISSA: max 2 righe, ellipsis se eccede */}
+      <div style={{
+        padding: '8px 18px 6px', position: 'relative', zIndex: 2,
+        height: 60,
+        display: 'flex', flexDirection: 'column', justifyContent: 'flex-start',
+      }}>
         <div className="serif" style={{
-          fontSize: 22, lineHeight: 1.05, color: '#fff', fontWeight: 500,
+          fontSize: 22, lineHeight: 1.08, color: '#fff', fontWeight: 500,
           letterSpacing: -0.3, fontStyle: 'italic',
+          display: '-webkit-box',
+          WebkitLineClamp: 2 as unknown as number,
+          WebkitBoxOrient: 'vertical' as React.CSSProperties['WebkitBoxOrient'],
+          overflow: 'hidden',
         }}>{card.title}</div>
-        <div style={{ width: 28, height: 1, background: '#C9A86A', marginTop: 7, opacity: 0.85 }} />
+        <div style={{ width: 28, height: 1, background: '#C9A86A', marginTop: 'auto', opacity: 0.85 }} />
       </div>
 
       <div style={{
-        margin: '6px 14px 0', height: 148,
+        margin: '4px 14px 0', height: 138,
         borderRadius: 16, overflow: 'hidden',
         background: 'rgba(255,255,255,0.04)',
         border: '1px solid rgba(255,255,255,0.10)',
         position: 'relative', zIndex: 2,
+        flexShrink: 0,
       }}>
         <CardScene card={card} />
         <div style={{
@@ -235,9 +251,6 @@ export function VetroCardVisual({ card, leftOverlay = 0, rightOverlay = 0 }: Car
         padding: '12px 14px 4px', position: 'relative', zIndex: 2,
         display: 'flex', flexDirection: 'column', gap: 8,
       }}>
-        <div className="mono caps" style={{
-          fontSize: 7.5, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.24em',
-        }}>{previewing ? (activeSide === 'left' ? '◂ A' : 'B ▸') : "AREE D'IMPATTO"}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
           <PillStat
             icon={<span style={{ fontSize: 10 }}>⏳</span>}
@@ -248,14 +261,18 @@ export function VetroCardVisual({ card, leftOverlay = 0, rightOverlay = 0 }: Car
           {stats.map((s) => {
             const color = STAT_COLORS[s];
             const dirRaw = previewing ? activePreview[s] : undefined;
-            const glyph = previewing && dirRaw !== undefined ? directionToGlyph(dirRaw) : null;
+            const impacted = previewing && dirRaw !== undefined;
+            const glyph = impacted ? directionToGlyph(dirRaw) : null;
+            // Con Maturità: mostra la freccetta (↑/↓ = in che modo).
+            // Senza: la pill si illumina (quale stat) ma resta col nome breve.
+            const label = showDirections ? (glyph ?? STAT_SHORT[s]) : STAT_SHORT[s];
             return (
               <PillStat
                 key={s}
-                icon={<StatGlyph kind={s} color={previewing && glyph ? color : 'rgba(255,255,255,0.55)'} size={12} />}
-                label={glyph ?? STAT_SHORT[s]}
+                icon={<StatGlyph kind={s} color={impacted ? color : 'rgba(255,255,255,0.55)'} size={12} />}
+                label={label}
                 color={color}
-                bright={previewing && !!glyph}
+                bright={impacted}
               />
             );
           })}
@@ -302,7 +319,7 @@ export function VetroCardVisual({ card, leftOverlay = 0, rightOverlay = 0 }: Car
   );
 }
 
-export function EventCard({ card, onChoose, enabled = true, enterpriseGlow = false }: EventCardProps) {
+export function EventCard({ card, onChoose, enabled = true, fitHeight = false, showDirections = false }: EventCardProps) {
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [exiting, setExiting] = useState<'left' | 'right' | null>(null);
@@ -345,23 +362,28 @@ export function EventCard({ card, onChoose, enabled = true, enterpriseGlow = fal
   const leftOverlay  = Math.min(1, Math.max(0, -dx / SWIPE_THRESHOLD));
   const rightOverlay = Math.min(1, Math.max(0,  dx / SWIPE_THRESHOLD));
 
+  const npcGlow = getNpcGlow(card);
+
+  const wrapperStyle: CSSProperties = fitHeight
+    ? { position: 'relative', height: '100%', width: 'auto', aspectRatio: '290 / 380', maxWidth: '100%', margin: '0 auto' }
+    : { position: 'relative', width: '100%', maxWidth: 320, aspectRatio: '290 / 380', margin: '0 auto' };
+
   return (
-    <div style={{ position: 'relative', width: '100%', maxWidth: 320, aspectRatio: '290 / 380', margin: '0 auto' }}>
-      {enterpriseGlow && (
+    <div style={wrapperStyle}>
+      {npcGlow && (
         <>
-          {/* Bagliore arancione pulsante: layer dietro la carta */}
+          {/* Bagliore caratteristico dell'NPC: layer dietro la carta */}
           <div style={{
-            position: 'absolute', inset: -14, borderRadius: 36,
-            background: 'radial-gradient(closest-side, rgba(255,140,40,0.55), rgba(255,80,0,0.05) 70%, transparent 100%)',
-            filter: 'blur(16px)',
-            animation: 'dyn-enterprise-glow 2.4s ease-in-out infinite',
+            position: 'absolute', inset: -16, borderRadius: 40,
+            background: `radial-gradient(closest-side, rgba(${npcGlow.rgb},0.55), rgba(${npcGlow.rgb},0.05) 70%, transparent 100%)`,
+            filter: 'blur(18px)',
+            animation: 'dyn-npc-glow 2.6s ease-in-out infinite',
             zIndex: 0, pointerEvents: 'none',
           }} />
           <div style={{
             position: 'absolute', inset: -2, borderRadius: 28,
-            boxShadow: '0 0 0 1.5px rgba(255,180,90,0.85), 0 0 24px 6px rgba(255,120,40,0.45)',
+            boxShadow: `0 0 0 1.5px ${npcGlow.color}AA, 0 0 26px 6px rgba(${npcGlow.rgb},0.45)`,
             zIndex: 1, pointerEvents: 'none',
-            animation: 'dyn-enterprise-border 2.4s ease-in-out infinite',
           }} />
         </>
       )}
@@ -381,7 +403,7 @@ export function EventCard({ card, onChoose, enabled = true, enterpriseGlow = fal
           zIndex: 2,
         }}
       >
-        <VetroCardVisual card={card} leftOverlay={leftOverlay} rightOverlay={rightOverlay} />
+        <VetroCardVisual card={card} leftOverlay={leftOverlay} rightOverlay={rightOverlay} showDirections={showDirections} />
       </div>
     </div>
   );

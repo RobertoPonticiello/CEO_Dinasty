@@ -20,7 +20,7 @@ export function GameOverScreen() {
   const causeShort = gameState.exitReason ?? 'estinta';
 
   return (
-    <VetroBackdrop mood="crimson">
+    <VetroBackdrop mood="crimson" scrollable>
       <div className="safe-top" />
       <div style={{ height: 50 }} />
       <div style={{ padding: '36px 28px 0', textAlign: 'center' }}>

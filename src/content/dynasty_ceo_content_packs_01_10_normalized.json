@@ -18389,7 +18389,6 @@
           },
           "preview": {
             "patrimony": "up",
-            "reputation": "unknown",
             "mentalHealth": "up",
             "time": "low"
           },
@@ -18922,7 +18921,6 @@
             "timeYears": 0.5
           },
           "preview": {
-            "reputation": "unknown",
             "mentalHealth": "up",
             "patrimony": "down",
             "time": "low"
@@ -35235,6 +35233,7 @@
             "remove": []
           },
           "trajectoryEffects": {},
+          "statusSet": "unemployed",
           "educationalFeedback": "Fallire bene è diverso da fallire nel caos: preserva più opzioni future."
         },
         {
@@ -35261,6 +35260,7 @@
             "remove": []
           },
           "trajectoryEffects": {},
+          "statusSet": "unemployed",
           "educationalFeedback": "Negare il fallimento spesso distrugge più valore del fallimento stesso."
         }
       ],
@@ -35600,13 +35600,13 @@
       "choices": [
         {
           "id": "commit",
-          "label": "Costruisci qualcosa di stabile",
+          "label": "Costruisci una famiglia con questa persona",
           "effects": {
             "patrimony": -3,
             "reputation": 1,
             "mentalHealth": 1,
             "skills": 0,
-            "timeYears": 1
+            "timeYears": 2
           },
           "preview": {
             "mentalHealth": "up",
@@ -35616,11 +35616,13 @@
           },
           "flags": {
             "add": [
-              "stable_partner"
+              "stable_partner",
+              "married"
             ],
             "remove": []
           },
-          "trajectoryEffects": {},
+          "spawnHeir": true,
+          "trajectoryEffects": { "heir": 2, "ethical": 1 },
           "educationalFeedback": "Le relazioni stabili possono ridurre fragilità mentale e aumentare continuità dinastica, ma richiedono tempo e risorse."
         },
         {
@@ -35722,7 +35724,7 @@
         "maxOccurrences": 3,
         "priority": "A"
       },
-      "text": "La tua carriera sta accelerando, ma la possibilità di avere un erede non resterà aperta per sempre. Il tempo inizia a essere una variabile concreta.",
+      "text": "L’idea di un erede inizia ad affiorare. Forse è il momento di trovare un partner, o di non rimandare oltre con chi è già al tuo fianco.",
       "choices": [
         {
           "id": "have_child",
@@ -35754,7 +35756,8 @@
           "heirEffect": {
             "create": true,
             "bornAtCurrentAge": true
-          }
+          },
+          "spawnHeir": true
         },
         {
           "id": "postpone_child",
@@ -35881,7 +35884,8 @@
           "heirEffect": {
             "create": true,
             "bornAtCurrentAge": true
-          }
+          },
+          "spawnHeir": true
         },
         {
           "id": "no_heir_focus",
@@ -37612,7 +37616,6 @@
           },
           "preview": {
             "mentalHealth": "up",
-            "reputation": "stable",
             "patrimony": "down",
             "heir": "up",
             "time": "low"
@@ -39984,29 +39987,30 @@
       "choices": [
         {
           "id": "search_heir_path",
-          "label": "Cerchi una soluzione familiare",
+          "label": "Adotti un successore e lo prepari",
           "effects": {
-            "patrimony": -5,
+            "patrimony": -8,
             "reputation": 0,
-            "mentalHealth": -1,
+            "mentalHealth": 2,
             "skills": 0,
-            "timeYears": 2
+            "timeYears": 3
           },
           "preview": {
             "heir": "up",
             "patrimony": "down",
-            "mentalHealth": "down",
-            "risk": "medium",
+            "mentalHealth": "up",
             "time": "medium"
           },
           "flags": {
             "add": [
-              "heir_search_active"
+              "heir_search_active",
+              "adopted_successor"
             ],
             "remove": []
           },
-          "trajectoryEffects": {},
-          "educationalFeedback": "Quando manca un erede, il rischio dinastico diventa prioritario rispetto all’efficienza personale."
+          "spawnHeir": true,
+          "trajectoryEffects": { "heir": 3, "ethical": 2 },
+          "educationalFeedback": "Quando manca un erede biologico, adottare un successore diventa l'unica via per evitare l'estinzione del cognome."
         },
         {
           "id": "accept_extinction_risk",
@@ -40126,7 +40130,8 @@
           "heirEffect": {
             "create": true,
             "bornAtCurrentAge": true
-          }
+          },
+          "spawnHeir": true
         },
         {
           "id": "keep_bloodline_only",

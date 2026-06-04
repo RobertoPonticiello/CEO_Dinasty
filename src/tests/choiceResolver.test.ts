@@ -3,6 +3,46 @@ import { applyChoice, computeSuccessChance, performSuccession } from '../game/ch
 import { baseState, mkCard } from './_helpers';
 import type { Choice, SuccessCheck } from '../game/gameTypes';
 
+describe('applyChoice — scaling +1 stat 0-10', () => {
+  // Regressione: prima del fix, un effetto +1 su una stat 4-7 veniva azzerato
+  // dalla curva di smorzamento. Risultato: pill illuminate, valori invariati.
+  it('+1 reputation con valore 5 sale a 6', () => {
+    const state = baseState({ reputation: 5 });
+    const card = mkCard({
+      id: 'c',
+      choices: [
+        { id: 'a', label: 'A', effects: { reputation: 1, timeYears: 1 } },
+        { id: 'b', label: 'B', effects: { timeYears: 1 } },
+      ],
+    });
+    expect(applyChoice(state, card, card.choices[0]).reputation).toBe(6);
+  });
+
+  it('+1 skills con valore 7 sale a 8', () => {
+    const state = baseState({ skills: 7 });
+    const card = mkCard({
+      id: 'c',
+      choices: [
+        { id: 'a', label: 'A', effects: { skills: 1, timeYears: 1 } },
+        { id: 'b', label: 'B', effects: { timeYears: 1 } },
+      ],
+    });
+    expect(applyChoice(state, card, card.choices[0]).skills).toBe(8);
+  });
+
+  it('+1 ignorato solo quando stat è già a 10', () => {
+    const state = baseState({ reputation: 10 });
+    const card = mkCard({
+      id: 'c',
+      choices: [
+        { id: 'a', label: 'A', effects: { reputation: 1, timeYears: 1 } },
+        { id: 'b', label: 'B', effects: { timeYears: 1 } },
+      ],
+    });
+    expect(applyChoice(state, card, card.choices[0]).reputation).toBe(10);
+  });
+});
+
 describe('applyChoice — effetti, clamp, flag, trajectory', () => {
   it('applica effetti e clampa', () => {
     const state = baseState({ mentalHealth: 5, patrimony: 10, reputation: 5, skills: 0 });
@@ -15,7 +55,8 @@ describe('applyChoice — effetti, clamp, flag, trajectory', () => {
     });
     const next = applyChoice(state, card, card.choices[0]);
     expect(next.mentalHealth).toBe(0);
-    expect(next.patrimony).toBe(100);
+    // Patrimonio NON è più clampato a 100: il valore reale può crescere liberamente.
+    expect(next.patrimony).toBe(210);
   });
 
   it('aggiunge/rimuove flag senza duplicare', () => {
@@ -103,8 +144,9 @@ describe('applyChoice — status', () => {
   });
 });
 
-describe('applyChoice — vittoria e morti', () => {
-  it('vittoria numerica quando patrimony>=100, reputation>=8, erede esiste', () => {
+describe('applyChoice — esito di vita e morti', () => {
+  it('NON dichiara vittoria anche con patrimony alto + reputation alta + erede', () => {
+    // La dinastia non vince mai: il gioco prosegue finché la casata non si estingue.
     const state = baseState({
       patrimony: 95, reputation: 8, heir: { exists: true, bornAtParentAge: 30 }, age: 60,
     });
@@ -116,10 +158,10 @@ describe('applyChoice — vittoria e morti', () => {
       ],
     });
     const next = applyChoice(state, card, card.choices[0]);
-    expect(next.gameStatus).toBe('victory');
+    expect(next.gameStatus).toBe('playing');
   });
 
-  it('vittoria via flag victory_dynasty_dominant (con condizioni numeriche)', () => {
+  it('il flag victory_dynasty_dominant non interrompe la partita', () => {
     const state = baseState({
       patrimony: 100, reputation: 9, heir: { exists: true, bornAtParentAge: 35 }, age: 70,
     });
@@ -130,10 +172,10 @@ describe('applyChoice — vittoria e morti', () => {
         { id: 'b', label: 'B', effects: { timeYears: 1 } },
       ],
     });
-    expect(applyChoice(state, card, card.choices[0]).gameStatus).toBe('victory');
+    expect(applyChoice(state, card, card.choices[0]).gameStatus).toBe('playing');
   });
 
-  it('game_over senza erede su mental_collapse', () => {
+  it('dying senza erede su mental_collapse (death sequence)', () => {
     const state = baseState({ mentalHealth: 1, age: 40 });
     const card = mkCard({
       id: 'c',
@@ -143,11 +185,11 @@ describe('applyChoice — vittoria e morti', () => {
       ],
     });
     const next = applyChoice(state, card, card.choices[0]);
-    expect(next.gameStatus).toBe('game_over');
+    expect(next.gameStatus).toBe('dying');
     expect(next.exitReason).toBe('mental_collapse');
   });
 
-  it('succession con erede', () => {
+  it('dying con erede su collasso economico (poi diventa succession)', () => {
     const state = baseState({
       patrimony: 1, age: 40, heir: { exists: true, bornAtParentAge: 30 },
     });
@@ -158,7 +200,9 @@ describe('applyChoice — vittoria e morti', () => {
         { id: 'b', label: 'B', effects: { timeYears: 1 } },
       ],
     });
-    expect(applyChoice(state, card, card.choices[0]).gameStatus).toBe('succession');
+    const next = applyChoice(state, card, card.choices[0]);
+    expect(next.gameStatus).toBe('dying');
+    expect(next.exitReason).toBe('economic_collapse');
   });
 
   it('salva entry in cardHistory con shownAtAge pre-avanzamento', () => {
@@ -254,7 +298,7 @@ describe('performSuccession', () => {
     expect(next.gameStatus).toBe('playing');
     expect(next.generation).toBe(3);
     expect(next.age).toBe(35);
-    expect(next.mentalHealth).toBe(5);
+    expect(next.mentalHealth).toBe(8);
     expect(next.skills).toBe(0);
     expect(next.patrimony).toBe(70);
     expect(next.reputation).toBe(7);

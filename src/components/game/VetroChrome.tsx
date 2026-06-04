@@ -7,6 +7,9 @@ export type Mood = 'noir' | 'crimson' | 'gold' | 'archive';
 interface BackdropProps {
   mood?: Mood;
   className?: string;
+  // Abilita scroll verticale del contenuto quando supera il viewport
+  // (necessario su schermi mobile per Game Over / Death con molti elementi).
+  scrollable?: boolean;
 }
 
 const MOODS: Record<Mood, Array<{ w: number; h: number; x: number | string; y: number | string; c: string }>> = {
@@ -32,12 +35,15 @@ const MOODS: Record<Mood, Array<{ w: number; h: number; x: number | string; y: n
   ],
 };
 
-export function VetroBackdrop({ mood = 'noir', children, className }: PropsWithChildren<BackdropProps>) {
+export function VetroBackdrop({ mood = 'noir', children, className, scrollable = false }: PropsWithChildren<BackdropProps>) {
   return (
     <div
       className={className}
       style={{
-        width: '100%', height: '100%', position: 'relative', overflow: 'hidden',
+        width: '100%', height: '100%', position: 'relative',
+        overflowX: 'hidden',
+        overflowY: scrollable ? 'auto' : 'hidden',
+        WebkitOverflowScrolling: 'touch' as CSSProperties['WebkitOverflowScrolling'],
         background: '#0A0B14',
         color: '#fff',
       }}

@@ -33,7 +33,11 @@ export type TrajectoryKey =
   | 'ethical'
   | 'heir';
 
-export type GameStatus = 'playing' | 'succession' | 'game_over' | 'victory';
+/**
+ * Stati di gioco. `dying` è una transizione: il personaggio è morto ma mostriamo
+ * prima una death-card narrativa, poi al tap si passa a `game_over` o `succession`.
+ */
+export type GameStatus = 'playing' | 'dying' | 'succession' | 'game_over' | 'victory';
 
 export type ExitReason =
   | 'mental_collapse'
@@ -233,18 +237,6 @@ export interface RunStats {
   generationsReached: number;
 }
 
-/**
- * Modalità IMPRESA: si attiva quando il personaggio fonda/guida un'impresa.
- * Mentre è attiva, l'EventCard mostra un bagliore arancione e le carte enterprise
- * pesano di più. Due successCheck falliti consecutivi → exit forzato.
- */
-export interface EnterpriseModeState {
-  active: boolean;
-  sinceAge: number | null;
-  stage: 'idea' | 'mvp' | 'first_users' | 'growth' | 'scaling' | 'exit' | null;
-  failedChecks: number;
-}
-
 export interface GameState {
   dynasty: DynastyState;
   generation: number;
@@ -266,13 +258,15 @@ export interface GameState {
   exitReason?: ExitReason | null;
   runStats: RunStats;
 
-  // ── Nuovi sistemi ─────────────────────────────────────────
+  // ── Sistema Debito ────────────────────────────────────────
   /** Capitale dovuto. Decade patrimonio finché > 0. */
   debt: number;
-  /** Età in cui è apparsa l'ultima carta "Estingui debito" — per cooldown 5y. */
+  /** Età in cui è apparsa l'ultima carta "Estingui debito". */
   lastDebtRepayAge: number | null;
-  /** Modalità IMPRESA. */
-  enterpriseMode: EnterpriseModeState;
+  /** Carte giocate dall'ultima opportunità di repay. Ogni 5 forza la carta. */
+  cardsSinceLastRepayOffer: number;
+  /** Emblema appena sbloccato (per banner UI). Si auto-pulisce dopo la mostra. */
+  pendingEmblemBanner: string | null;
 }
 
 export interface EventLogEntry {
