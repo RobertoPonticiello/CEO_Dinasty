@@ -5,1189 +5,3127 @@
   "title": "Blocco 16 - Varietà XL: vita, lavoro, scelte morali, sliding doors",
   "description": "30 carte bonus pensate per evitare la saturazione: ogni partita dovrebbe pescarne un sottoinsieme diverso. Coprono adolescenza, vita lavorativa quotidiana, decisioni morali grigie, eventi imprevisti, vita matura, vecchiaia. Pesi modulati su flag e stat.",
   "cards": [
-
     {
       "id": "v16_sport_team_choice_01",
       "title": "La squadra del paese",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_youth",
       "beat": "self",
-      "pool": ["personal", "youth", "bonus"],
-      "tags": ["personal", "sport", "youth"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
+      "pool": [
+        "personal",
+        "youth",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "sport",
+        "youth"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
       "requirements": {
-        "minAge": 14, "maxAge": 18,
-        "flagsNone": ["joined_sport_team"]
+        "minAge": 14,
+        "maxAge": 18,
+        "flagsNone": [
+          "joined_sport_team"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "L'allenatore della squadra locale ti chiede di provare. Tre allenamenti a settimana, partita la domenica. Significa togliere tempo allo studio.",
       "choices": [
         {
           "id": "join_sport",
           "label": "Entri in squadra",
-          "effects": { "patrimony": -1, "mentalHealth": 3, "reputation": 1, "skills": -1, "timeYears": 1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "down", "time": "low" },
-          "flags": { "add": ["joined_sport_team"], "remove": [] },
+          "effects": {
+            "patrimony": -1,
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "joined_sport_team"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Lo sport di squadra a 15 anni insegna negoziazione e fatica condivisa più di qualsiasi materia scolastica."
         },
         {
           "id": "stay_focused_study",
           "label": "Resti sui libri",
-          "effects": { "skills": 2, "mentalHealth": -1, "patrimony": 0, "reputation": 0, "timeYears": 1 },
-          "preview": { "skills": "up2", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["studied_only_teen"], "remove": [] }
+          "effects": {
+            "skills": 2,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "studied_only_teen"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_summer_job_01",
       "title": "Il lavoretto estivo",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_youth",
       "beat": "self",
-      "pool": ["personal", "youth", "bonus"],
-      "tags": ["personal", "money", "youth"],
-      "lifePhases": ["adolescence", "formation"],
-      "statusRequired": ["student"],
+      "pool": [
+        "personal",
+        "youth",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "money",
+        "youth"
+      ],
+      "lifePhases": [
+        "adolescence",
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
       "requirements": {
-        "minAge": 16, "maxAge": 22,
-        "flagsNone": ["had_summer_job"]
+        "minAge": 16,
+        "maxAge": 22,
+        "flagsNone": [
+          "had_summer_job"
+        ]
       },
       "weight": {
         "base": 4,
         "modifiers": [
-          { "type": "stat", "add": 3, "condition": { "stat": "patrimony", "operator": "<=", "value": 18 } }
+          {
+            "type": "stat",
+            "add": 3,
+            "condition": {
+              "stat": "patrimony",
+              "operator": "<=",
+              "value": 18
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Un bar al mare offre stagione completa, paga modesta ma mance generose. Tre mesi senza weekend.",
       "choices": [
         {
           "id": "take_summer_job",
           "label": "Accetti, fai la stagione",
-          "effects": { "patrimony": 5, "mentalHealth": -1, "skills": 2, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "skills": "up2", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["had_summer_job"], "remove": [] },
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": -1,
+            "skills": 2,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "had_summer_job"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "I primi soldi guadagnati con il corpo cambiano il modo in cui spendi tutto il resto della vita."
         },
         {
           "id": "skip_summer_job",
           "label": "Resti in città a studiare",
-          "effects": { "skills": 1, "mentalHealth": 1, "patrimony": -1, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "skills": "up", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "patrimony": -1,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_university_choice_01",
       "title": "Università locale o lontana",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_formation",
       "beat": "self",
-      "pool": ["personal", "education", "bonus"],
-      "tags": ["education", "youth", "lifestyle"],
-      "lifePhases": ["formation"],
-      "statusRequired": ["student"],
+      "pool": [
+        "personal",
+        "education",
+        "bonus"
+      ],
+      "tags": [
+        "education",
+        "youth",
+        "lifestyle"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
       "requirements": {
-        "minAge": 18, "maxAge": 21,
-        "flagsNone": ["chose_university"]
+        "minAge": 18,
+        "maxAge": 21,
+        "flagsNone": [
+          "chose_university"
+        ]
       },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Università sotto casa, costo zero. Oppure trasferimento in un'altra città, costo alto, network nuovo. La scadenza dell'iscrizione è dopodomani.",
       "choices": [
         {
           "id": "move_for_uni",
           "label": "Te ne vai in un'altra città",
-          "effects": { "patrimony": -6, "mentalHealth": -1, "skills": 2, "reputation": 1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "skills": "up2", "reputation": "up", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["chose_university", "studied_away_from_home"], "remove": [] },
+          "effects": {
+            "patrimony": -6,
+            "mentalHealth": -1,
+            "skills": 2,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "chose_university",
+              "studied_away_from_home"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Cambiare città a 19 anni è il modo più efficace per scoprire chi sei senza l'aiuto delle abitudini."
         },
         {
           "id": "stay_local_uni",
           "label": "Studi sotto casa",
-          "effects": { "patrimony": 2, "mentalHealth": 1, "skills": 1, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up", "mentalHealth": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["chose_university", "studied_local"], "remove": [] }
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 1,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "chose_university",
+              "studied_local"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_first_apartment_lease_01",
       "title": "La firma del contratto",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_formation",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "milestone"],
-      "lifePhases": ["formation"],
-      "statusRequired": ["student", "unemployed", "employee"],
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "milestone"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee"
+      ],
       "requirements": {
-        "minAge": 21, "maxAge": 27,
-        "flagsNone": ["first_apartment_signed"]
+        "minAge": 21,
+        "maxAge": 27,
+        "flagsNone": [
+          "first_apartment_signed"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Primo appartamento da solo. L'agente ti spinge a firmare al volo, il contratto contiene una clausola che non hai capito bene.",
       "choices": [
         {
           "id": "read_before_signing",
           "label": "Chiedi 24 ore per leggerlo",
-          "effects": { "patrimony": 0, "mentalHealth": 2, "skills": 2, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "skills": "up2", "time": "low" },
-          "flags": { "add": ["first_apartment_signed", "reads_contracts"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "patrimony": 0,
+            "mentalHealth": 2,
+            "skills": 2,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "first_apartment_signed",
+              "reads_contracts"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Le clausole che non capisci sono esattamente quelle scritte per qualcuno che non sei tu."
         },
         {
           "id": "sign_blindly",
           "label": "Firmi al volo, vuoi le chiavi",
-          "effects": { "patrimony": -2, "mentalHealth": 1, "skills": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "mentalHealth": "up", "risk": "up", "time": "low" },
-          "flags": { "add": ["first_apartment_signed"], "remove": [] }
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "first_apartment_signed"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_open_source_contribution_01",
       "title": "Il merge sul repo pubblico",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_career",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "reputation", "tech"],
-      "lifePhases": ["formation", "building"],
-      "statusRequired": ["student", "employee", "manager"],
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "reputation",
+        "tech"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "manager"
+      ],
       "requirements": {
-        "minAge": 22, "maxAge": 40,
+        "minAge": 22,
+        "maxAge": 40,
         "minSkills": 3
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 6, "maxOccurrences": 2, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 6,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "Un progetto open source di rilievo accetta la tua pull request. La community ti chiede se vuoi diventare maintainer.",
       "choices": [
         {
           "id": "become_maintainer",
           "label": "Accetti, due ore al giorno",
-          "effects": { "patrimony": -1, "skills": 2, "reputation": 2, "mentalHealth": -1, "timeYears": 1 },
-          "preview": { "skills": "up2", "reputation": "up2", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["oss_maintainer"], "remove": [] },
-          "trajectoryEffects": { "founder": 1, "ethical": 1 },
+          "effects": {
+            "patrimony": -1,
+            "skills": 2,
+            "reputation": 2,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "oss_maintainer"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": 1
+          },
           "educationalFeedback": "Il lavoro pubblico ben fatto è il CV che si scrive da solo."
         },
         {
           "id": "decline_maintainer",
           "label": "Declini, non hai tempo",
-          "effects": { "skills": 1, "mentalHealth": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.2 },
-          "preview": { "skills": "up", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_unjust_firing_01",
       "title": "Il licenziamento ingiusto",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_career",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "moral", "legal"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager"],
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "moral",
+        "legal"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
       "requirements": {
         "minAge": 28,
-        "flagsNone": ["was_fired_unjustly"]
+        "flagsNone": [
+          "was_fired_unjustly"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Un collega viene licenziato senza giusta causa. Ti chiedono di testimoniare nella causa contro l'azienda — dove lavori ancora.",
       "choices": [
         {
           "id": "testify_for_colleague",
           "label": "Testimoni",
-          "effects": { "patrimony": -2, "mentalHealth": 2, "reputation": 2, "skills": 1, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "mentalHealth": "up", "reputation": "up2", "skills": "up", "risk": "up", "time": "low" },
-          "flags": { "add": ["was_fired_unjustly", "testified_for_colleague"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
-          "successCheck": {
-            "type": "weighted", "baseChance": 60, "difficulty": 10,
-            "statModifiers": { "reputation": 2, "skills": 2 },
-            "minChance": 20, "maxChance": 88
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 2,
+            "reputation": 2,
+            "skills": 1,
+            "timeYears": 0.5
           },
-          "successEffects": { "reputation": 1, "flagsAdd": ["respected_for_courage"] },
-          "failureEffects": { "patrimony": -6, "reputation": -1, "flagsAdd": ["fired_for_testifying"] },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "reputation": "up2",
+            "skills": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "was_fired_unjustly",
+              "testified_for_colleague"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 60,
+            "difficulty": 10,
+            "statModifiers": {
+              "reputation": 2,
+              "skills": 2
+            },
+            "minChance": 20,
+            "maxChance": 88
+          },
+          "successEffects": {
+            "reputation": 1,
+            "flagsAdd": [
+              "respected_for_courage"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -6,
+            "reputation": -1,
+            "flagsAdd": [
+              "fired_for_testifying"
+            ]
+          },
           "educationalFeedback": "Le persone che testimoniano contro il proprio datore di lavoro raramente fanno carriera nello stesso posto. Ma raramente la fanno anche da altre parti se non lo fanno."
         },
         {
           "id": "stay_silent",
           "label": "Resti zitto",
-          "effects": { "mentalHealth": -2, "reputation": 0, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down2", "time": "low" },
-          "flags": { "add": ["was_fired_unjustly", "stayed_silent"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "reputation": 0,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "was_fired_unjustly",
+              "stayed_silent"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_company_party_drunk_01",
       "title": "La festa aziendale",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_career",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "reputation", "humor"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive"],
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "reputation",
+        "humor"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive"
+      ],
       "requirements": {
-        "minAge": 26, "maxAge": 45,
-        "flagsNone": ["had_party_incident"]
+        "minAge": 26,
+        "maxAge": 45,
+        "flagsNone": [
+          "had_party_incident"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Festa di fine anno. Il CFO ubriaco ti racconta numeri che non dovresti sapere. Tre persone hanno sentito.",
       "choices": [
         {
           "id": "pretend_forget",
           "label": "Fingi di aver dimenticato",
-          "effects": { "mentalHealth": 1, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["had_party_incident", "kept_confidence"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "had_party_incident",
+              "kept_confidence"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Le carriere si decidono spesso nei dettagli che non racconti."
         },
         {
           "id": "use_info",
           "label": "Usi l'informazione",
-          "effects": { "patrimony": 6, "reputation": -2, "mentalHealth": -2, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "reputation": "down2", "mentalHealth": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["had_party_incident", "used_inside_info", "audit_risk"], "remove": [] }
+          "effects": {
+            "patrimony": 6,
+            "reputation": -2,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "had_party_incident",
+              "used_inside_info",
+              "audit_risk"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_burnout_resignation_01",
       "title": "Vuoi mollare tutto",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_career",
       "beat": "self",
-      "pool": ["work", "bonus", "warning"],
-      "tags": ["work", "health", "moral"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo"],
+      "pool": [
+        "work",
+        "bonus",
+        "warning"
+      ],
+      "tags": [
+        "work",
+        "health",
+        "moral"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo"
+      ],
       "requirements": {
-        "minAge": 35, "maxMentalHealth": 3
+        "minAge": 35,
+        "maxMentalHealth": 3
       },
       "weight": {
         "base": 5,
         "modifiers": [
-          { "type": "stat", "add": 5, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 2 } }
+          {
+            "type": "stat",
+            "add": 5,
+            "condition": {
+              "stat": "mentalHealth",
+              "operator": "<=",
+              "value": 2
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "A" },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 2,
+        "priority": "A"
+      },
       "text": "Hai aperto il documento delle dimissioni tre volte questa settimana. Lo sguardo di tua moglie dice tutto.",
       "choices": [
         {
           "id": "actually_resign",
           "label": "Lasci. Anno sabbatico vero.",
-          "effects": { "patrimony": -12, "mentalHealth": 5, "reputation": -2, "skills": 1, "timeYears": 2 },
-          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "down", "time": "medium" },
-          "flags": { "add": ["took_real_sabbatical", "burnout_addressed"], "remove": ["burnout_risk"] },
+          "effects": {
+            "patrimony": -12,
+            "mentalHealth": 5,
+            "reputation": -2,
+            "skills": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up2",
+            "reputation": "down",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "took_real_sabbatical",
+              "burnout_addressed"
+            ],
+            "remove": [
+              "burnout_risk"
+            ]
+          },
           "statusSet": "unemployed",
-          "trajectoryEffects": { "ethical": 2 },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Tornare in carriera dopo un anno è possibile. Tornare in vita dopo un crollo è molto più difficile."
         },
         {
           "id": "push_through",
           "label": "Resisti, troppi obblighi",
-          "effects": { "patrimony": 2, "mentalHealth": -3, "reputation": 0, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up", "mentalHealth": "down2", "risk": "extreme", "time": "low" },
-          "flags": { "add": ["pushed_through_burnout"], "remove": [] }
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": -3,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "risk": "extreme",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "pushed_through_burnout"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_buy_first_house_01",
       "title": "Il mutuo della prima casa",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_life",
       "beat": "self",
-      "pool": ["personal", "bonus", "milestone"],
-      "tags": ["personal", "milestone", "finance"],
-      "lifePhases": ["building"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo"],
+      "pool": [
+        "personal",
+        "bonus",
+        "milestone"
+      ],
+      "tags": [
+        "personal",
+        "milestone",
+        "finance"
+      ],
+      "lifePhases": [
+        "building"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo"
+      ],
       "requirements": {
-        "minAge": 28, "maxAge": 45,
+        "minAge": 28,
+        "maxAge": 45,
         "minPatrimony": 25,
-        "flagsNone": ["bought_first_house"]
+        "flagsNone": [
+          "bought_first_house"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Il momento è arrivato. La banca ti propone tre opzioni: rata bassa lunga, rata media bilanciata, rata alta breve.",
       "choices": [
         {
           "id": "house_long_mortgage",
           "label": "30 anni, rata bassa",
-          "effects": { "patrimony": -12, "mentalHealth": 1, "reputation": 1, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down2", "mentalHealth": "up", "reputation": "up", "time": "low" },
-          "flags": { "add": ["bought_first_house", "long_mortgage", "education_debt"], "remove": [] },
+          "effects": {
+            "patrimony": -12,
+            "mentalHealth": 1,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "bought_first_house",
+              "long_mortgage",
+              "education_debt"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Il mutuo lungo costa di più ma compra libertà di cassa adesso. È un acquisto di tempo, non di pietra."
         },
         {
           "id": "house_short_mortgage",
           "label": "15 anni, rata pesante",
-          "effects": { "patrimony": -18, "mentalHealth": -1, "reputation": 1, "skills": 1, "timeYears": 1 },
-          "preview": { "patrimony": "down2", "mentalHealth": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["bought_first_house", "short_mortgage"], "remove": [] }
+          "effects": {
+            "patrimony": -18,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "bought_first_house",
+              "short_mortgage"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_freelance_year_offer_01",
       "title": "L'offerta freelance",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_career",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "career", "risk"],
-      "lifePhases": ["building"],
-      "statusRequired": ["employee", "manager"],
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "career",
+        "risk"
+      ],
+      "lifePhases": [
+        "building"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
       "requirements": {
-        "minAge": 28, "maxAge": 42, "minSkills": 4
+        "minAge": 28,
+        "maxAge": 42,
+        "minSkills": 4
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Un cliente importante ti offre un contratto da freelance per un anno: paga il triplo del tuo stipendio, ma zero rete di sicurezza.",
       "choices": [
         {
           "id": "go_freelance",
           "label": "Mandi le dimissioni",
-          "effects": { "patrimony": 4, "mentalHealth": -1, "skills": 3, "reputation": 1, "timeYears": 1 },
-          "preview": { "patrimony": "up", "skills": "up2", "reputation": "up", "risk": "up", "time": "low" },
-          "flags": { "add": ["went_freelance"], "remove": [] },
-          "statusSet": "founder",
-          "trajectoryEffects": { "founder": 2 },
-          "successCheck": {
-            "type": "weighted", "baseChance": 55, "difficulty": 12,
-            "statModifiers": { "skills": 4, "reputation": 2 },
-            "minChance": 20, "maxChance": 85
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": -1,
+            "skills": 3,
+            "reputation": 1,
+            "timeYears": 1
           },
-          "successEffects": { "patrimony": 15, "flagsAdd": ["freelance_succeeded"] },
-          "failureEffects": { "patrimony": -8, "mentalHealth": -2, "flagsAdd": ["freelance_failed"] },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up2",
+            "reputation": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "went_freelance"
+            ],
+            "remove": []
+          },
+          "statusSet": "founder",
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 55,
+            "difficulty": 12,
+            "statModifiers": {
+              "skills": 4,
+              "reputation": 2
+            },
+            "minChance": 20,
+            "maxChance": 85
+          },
+          "successEffects": {
+            "patrimony": 15,
+            "flagsAdd": [
+              "freelance_succeeded"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "freelance_failed"
+            ]
+          },
           "educationalFeedback": "Il primo anno da freelance ti dice se hai un'azienda o solo un lavoro più costoso."
         },
         {
           "id": "stay_employee",
           "label": "Resti dipendente",
-          "effects": { "patrimony": 2, "mentalHealth": 1, "skills": 1, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up", "mentalHealth": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["stayed_employee"], "remove": [] }
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 1,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "stayed_employee"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_chronic_back_pain_01",
       "title": "Il mal di schiena cronico",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_health",
       "beat": "self",
-      "pool": ["personal", "health", "bonus"],
-      "tags": ["health", "personal"],
-      "lifePhases": ["consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "personal",
+        "health",
+        "bonus"
+      ],
+      "tags": [
+        "health",
+        "personal"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "minAge": 45, "maxAge": 60
+        "minAge": 45,
+        "maxAge": 60
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 2,
+        "priority": "B"
+      },
       "text": "Il mal di schiena non passa più da otto mesi. Il fisiatra ti dice: o cambi sedia e routine, o passi al chirurgico.",
       "choices": [
         {
           "id": "change_routine",
           "label": "Cambi sedia, palestra, riunioni in piedi",
-          "effects": { "patrimony": -3, "mentalHealth": 2, "skills": 0, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["health_routine_changed"], "remove": [] },
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": 2,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "health_routine_changed"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "A 50 anni il corpo manda i conti del decennio precedente. Pagarli a rate è meglio che ignorarli."
         },
         {
           "id": "go_surgical",
           "label": "Operazione, senza pause",
-          "effects": { "patrimony": -8, "mentalHealth": -1, "skills": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "mentalHealth": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["had_back_surgery"], "remove": [] }
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": -1,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "had_back_surgery"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_inheritance_distant_relative_01",
       "title": "Lo zio d'America",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_serendipity",
       "beat": "self",
-      "pool": ["personal", "bonus", "windfall"],
-      "tags": ["personal", "family", "windfall"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "personal",
+        "bonus",
+        "windfall"
+      ],
+      "tags": [
+        "personal",
+        "family",
+        "windfall"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "minAge": 35, "maxAge": 60,
-        "flagsNone": ["got_distant_inheritance"]
+        "minAge": 35,
+        "maxAge": 60,
+        "flagsNone": [
+          "got_distant_inheritance"
+        ]
       },
-      "weight": { "base": 2, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 2,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Un notaio ti scrive: uno zio che non hai mai conosciuto ti ha lasciato una quota di un'azienda agricola in Argentina. Vendibile, ma complicato.",
       "choices": [
         {
           "id": "sell_inheritance",
           "label": "Liquidi tutto subito",
-          "effects": { "patrimony": 14, "mentalHealth": 1, "skills": 1, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up2", "mentalHealth": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["got_distant_inheritance", "sold_inheritance"], "remove": [] }
+          "effects": {
+            "patrimony": 14,
+            "mentalHealth": 1,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "got_distant_inheritance",
+              "sold_inheritance"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "keep_inheritance",
           "label": "Tieni la quota e impari il business",
-          "effects": { "patrimony": 4, "mentalHealth": 0, "skills": 3, "reputation": 1, "timeYears": 2 },
-          "preview": { "patrimony": "up", "skills": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["got_distant_inheritance", "kept_inheritance"], "remove": [] },
-          "trajectoryEffects": { "founder": 1 },
+          "effects": {
+            "patrimony": 4,
+            "mentalHealth": 0,
+            "skills": 3,
+            "reputation": 1,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "got_distant_inheritance",
+              "kept_inheritance"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 1
+          },
           "educationalFeedback": "Un asset ereditato è una scuola pagata: chi lo liquida subito non ha guardato la lezione."
         }
       ]
     },
-
     {
       "id": "v16_neighbor_dispute_01",
       "title": "La lite con il vicino",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_life",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "moral", "humor"],
-      "lifePhases": ["building", "consolidation", "legacy"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired"],
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "moral",
+        "humor"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
       "requirements": {
         "minAge": 35
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 2, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "Il vicino di pianerottolo ha messo la scarpiera fuori dalla porta. Tre settimane che non saluta più. Tua moglie dice di lasciar perdere.",
       "choices": [
         {
           "id": "knock_and_talk",
           "label": "Bussi e parli di persona",
-          "effects": { "mentalHealth": 2, "reputation": 1, "patrimony": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "time": "low" },
-          "flags": { "add": ["resolved_neighbor"], "remove": [] },
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "resolved_neighbor"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Le piccole tensioni risolte di persona sono il vaccino contro le grandi liti legali."
         },
         {
           "id": "report_to_admin",
           "label": "Mail formale all'amministratore",
-          "effects": { "mentalHealth": -1, "reputation": -1, "patrimony": 0, "skills": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down", "reputation": "down", "time": "low" },
-          "flags": { "add": ["escalated_neighbor"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": -1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "escalated_neighbor"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_cousin_business_proposal_01",
       "title": "Il cugino che ha un'idea",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_family",
       "beat": "self",
-      "pool": ["personal", "bonus", "family"],
-      "tags": ["family", "money", "moral"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "personal",
+        "bonus",
+        "family"
+      ],
+      "tags": [
+        "family",
+        "money",
+        "moral"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "minAge": 35, "minPatrimony": 35
+        "minAge": 35,
+        "minPatrimony": 35
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": 12, "maxOccurrences": 2, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 12,
+        "maxOccurrences": 2,
+        "priority": "B"
+      },
       "text": "Tuo cugino di secondo grado ha aperto un'attività che parte male. Vuole 30.000 in prestito a tasso zero. Tua zia ti guarda con aspettativa.",
       "choices": [
         {
           "id": "lend_cousin",
           "label": "Glieli presti, con contratto",
-          "effects": { "patrimony": -12, "mentalHealth": -1, "reputation": 1, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down2", "mentalHealth": "down", "reputation": "up", "risk": "up", "time": "low" },
-          "flags": { "add": ["lent_to_cousin"], "remove": [] },
-          "successCheck": {
-            "type": "weighted", "baseChance": 35, "difficulty": 8,
-            "statModifiers": { "reputation": 1 },
-            "minChance": 10, "maxChance": 70
+          "effects": {
+            "patrimony": -12,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 1
           },
-          "successEffects": { "patrimony": 10, "flagsAdd": ["cousin_repaid"] },
-          "failureEffects": { "mentalHealth": -2, "reputation": -1, "flagsAdd": ["cousin_lost_money", "family_tension"] },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "reputation": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "lent_to_cousin"
+            ],
+            "remove": []
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 35,
+            "difficulty": 8,
+            "statModifiers": {
+              "reputation": 1
+            },
+            "minChance": 10,
+            "maxChance": 70
+          },
+          "successEffects": {
+            "patrimony": 10,
+            "flagsAdd": [
+              "cousin_repaid"
+            ]
+          },
+          "failureEffects": {
+            "mentalHealth": -2,
+            "reputation": -1,
+            "flagsAdd": [
+              "cousin_lost_money",
+              "family_tension"
+            ]
+          },
           "educationalFeedback": "Prestare in famiglia significa accettare di perdere sia i soldi sia la persona. Sapere questo prima riduce la sorpresa, non il dolore."
         },
         {
           "id": "refuse_cousin",
           "label": "Spieghi che non puoi",
-          "effects": { "mentalHealth": -1, "reputation": -1, "patrimony": 0, "skills": 1, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down", "reputation": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["refused_cousin"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": -1,
+            "patrimony": 0,
+            "skills": 1,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "reputation": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "refused_cousin"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_traffic_accident_witness_01",
       "title": "L'incidente al semaforo",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_life",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "moral", "chance_encounter"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "moral",
+        "chance_encounter"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "minAge": 30, "maxAge": 65
+        "minAge": 30,
+        "maxAge": 65
       },
-      "weight": { "base": 2, "modifiers": [] },
-      "limits": { "cooldownYears": 15, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 2,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 15,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Vedi un motociclista a terra dopo un tamponamento. Sei già in ritardo per una riunione. Nessuno si è fermato.",
       "choices": [
         {
           "id": "stop_and_help",
           "label": "Ti fermi e chiami i soccorsi",
-          "effects": { "mentalHealth": 3, "reputation": 1, "patrimony": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["stopped_at_accident"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "stopped_at_accident"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Le scelte morali quando nessuno ti vede sono le uniche che contano davvero."
         },
         {
           "id": "drive_past",
           "label": "Tiri dritto, ci pensano altri",
-          "effects": { "mentalHealth": -3, "skills": 1, "patrimony": 1, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down2", "skills": "up", "time": "low" },
-          "flags": { "add": ["drove_past_accident"], "remove": [] }
+          "effects": {
+            "mentalHealth": -3,
+            "skills": 1,
+            "patrimony": 1,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "drove_past_accident"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_volunteering_request_01",
       "title": "La parrocchia chiama",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_life",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "community", "ethical"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor", "retired"],
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "community",
+        "ethical"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
       "requirements": {
-        "minAge": 48, "minReputation": 4
+        "minAge": 48,
+        "minReputation": 4
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 5, "maxOccurrences": 3, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 5,
+        "maxOccurrences": 3,
+        "priority": "C"
+      },
       "text": "Un'associazione di quartiere chiede aiuto manageriale per ristrutturare il loro doposcuola. Niente compenso, due ore alla settimana.",
       "choices": [
         {
           "id": "volunteer_skills",
           "label": "Ci vai, doni competenze",
-          "effects": { "patrimony": -1, "mentalHealth": 3, "reputation": 2, "skills": 1, "timeYears": 1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["community_volunteer"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2, "reputation": 1 },
+          "effects": {
+            "patrimony": -1,
+            "mentalHealth": 3,
+            "reputation": 2,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "community_volunteer"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 1
+          },
           "educationalFeedback": "Donare competenze invece di denaro è più costoso ma costruisce capitale sociale localizzato."
         },
         {
           "id": "send_check",
           "label": "Mandi un assegno e basta",
-          "effects": { "patrimony": -3, "reputation": 1, "mentalHealth": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "patrimony": "down", "reputation": "up", "time": "low" },
-          "flags": { "add": ["donated_to_parish"], "remove": [] }
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "donated_to_parish"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_old_pic_resurface_01",
       "title": "La foto vecchia",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_scandal",
       "beat": "self",
-      "pool": ["bonus", "scandal"],
-      "tags": ["scandal", "media", "reputation"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["executive", "founder", "ceo", "investor", "public_figure"],
+      "pool": [
+        "bonus",
+        "scandal"
+      ],
+      "tags": [
+        "scandal",
+        "media",
+        "reputation"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "public_figure"
+      ],
       "requirements": {
-        "minReputation": 6, "minAge": 45
+        "minReputation": 6,
+        "minAge": 45
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Una foto di vent'anni fa riemerge: tu, una festa privata, una posa che oggi sarebbe titolo di prima pagina. Un giornalista te la fa vedere come cortesia.",
       "choices": [
         {
           "id": "preempt_post",
           "label": "Posti tu la foto con un commento",
-          "effects": { "reputation": -1, "mentalHealth": 1, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "reputation": "down", "mentalHealth": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["preempted_old_photo"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "preempted_old_photo"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Una foto pubblicata da te vale 10% del danno. Una pubblicata da altri vale 100%."
         },
         {
           "id": "lawyer_takedown",
           "label": "Avvocati, blocco distribuzione",
-          "effects": { "patrimony": -4, "reputation": -2, "mentalHealth": -1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "reputation": "down2", "mentalHealth": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["lawyered_old_photo", "streisand_effect"], "remove": [] }
+          "effects": {
+            "patrimony": -4,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "lawyered_old_photo",
+              "streisand_effect"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_friend_in_government_01",
       "title": "L'amico al ministero",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_moral",
       "beat": "self",
-      "pool": ["bonus", "moral", "political"],
-      "tags": ["political", "moral", "risk"],
-      "lifePhases": ["consolidation"],
-      "statusRequired": ["founder", "ceo", "investor", "executive"],
+      "pool": [
+        "bonus",
+        "moral",
+        "political"
+      ],
+      "tags": [
+        "political",
+        "moral",
+        "risk"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "executive"
+      ],
       "requirements": {
-        "minAge": 45, "minPatrimony": 50
+        "minAge": 45,
+        "minPatrimony": 50
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Un vecchio compagno di università è ora capo di gabinetto. Ti dice fuori cena: « Su quel bando, ho qualche margine. »",
       "choices": [
         {
           "id": "ask_for_favor",
           "label": "Lasci che ti aiuti",
-          "effects": { "patrimony": 10, "reputation": 1, "mentalHealth": -2, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up", "reputation": "up", "mentalHealth": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["used_government_friend", "audit_risk"], "remove": [] },
-          "trajectoryEffects": { "leverage": 2 },
+          "effects": {
+            "patrimony": 10,
+            "reputation": 1,
+            "mentalHealth": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "used_government_friend",
+              "audit_risk"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "leverage": 2
+          },
           "educationalFeedback": "I favori non scritti hanno il peggior tasso d'interesse del mercato: zero costo iniziale, debito perenne."
         },
         {
           "id": "decline_help",
           "label": "« Grazie, ma vinco da solo o perdo »",
-          "effects": { "patrimony": -3, "reputation": 2, "mentalHealth": 1, "skills": 1, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "reputation": "up2", "mentalHealth": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["refused_government_help"], "remove": [] },
-          "trajectoryEffects": { "ethical": 3 }
+          "effects": {
+            "patrimony": -3,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "refused_government_help"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 3
+          }
         }
       ]
     },
-
     {
       "id": "v16_secret_diagnosis_01",
       "title": "La diagnosi che nasconde",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_health",
       "beat": "self",
-      "pool": ["personal", "health", "bonus"],
-      "tags": ["health", "moral", "personal"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["ceo", "founder", "executive", "investor"],
+      "pool": [
+        "personal",
+        "health",
+        "bonus"
+      ],
+      "tags": [
+        "health",
+        "moral",
+        "personal"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "founder",
+        "executive",
+        "investor"
+      ],
       "requirements": {
         "minAge": 55
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 12, "maxOccurrences": 1, "priority": "A" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 12,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Diagnosi seria, prognosi incerta. Il mercato non lo sa. Il CFO non lo sa. Tua moglie sì, da ieri.",
       "choices": [
         {
           "id": "tell_board",
           "label": "Lo dici al board e prepari successione",
-          "effects": { "patrimony": -6, "mentalHealth": 2, "reputation": 2, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up", "reputation": "up2", "time": "low" },
-          "flags": { "add": ["disclosed_illness", "succession_prepared"], "remove": [] },
-          "trajectoryEffects": { "ethical": 3, "heir": 2 },
+          "effects": {
+            "patrimony": -6,
+            "mentalHealth": 2,
+            "reputation": 2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "reputation": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "disclosed_illness",
+              "succession_prepared"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 3,
+            "heir": 2
+          },
           "educationalFeedback": "Trasparenza sulla salute del leader è un patto di lungo periodo. Costa nel breve, salva nel lungo."
         },
         {
           "id": "hide_diagnosis",
           "label": "Tieni tutto privato",
-          "effects": { "patrimony": 2, "mentalHealth": -3, "reputation": -1, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up", "mentalHealth": "down2", "reputation": "down", "risk": "extreme", "time": "low" },
-          "flags": { "add": ["hidden_illness"], "remove": [] }
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": -3,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down2",
+            "reputation": "down",
+            "risk": "extreme",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "hidden_illness"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_grandchild_birth_01",
       "title": "Il primo nipote",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_family",
       "beat": "self",
-      "pool": ["personal", "bonus", "family"],
-      "tags": ["family", "milestone", "joy"],
-      "lifePhases": ["legacy", "decline"],
-      "statusRequired": ["ceo", "investor", "executive", "retired", "public_figure"],
+      "pool": [
+        "personal",
+        "bonus",
+        "family"
+      ],
+      "tags": [
+        "family",
+        "milestone",
+        "joy"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "retired",
+        "public_figure"
+      ],
       "requirements": {
-        "minAge": 60, "hasHeir": true,
-        "flagsNone": ["first_grandchild_born"]
+        "minAge": 60,
+        "hasHeir": true,
+        "flagsNone": [
+          "first_grandchild_born"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Tua nuora chiama dall'ospedale. È una bambina. Tre chili e due. La famiglia ha una terza generazione.",
       "choices": [
         {
           "id": "open_trust_fund",
           "label": "Apri un trust intestato a lei",
-          "effects": { "patrimony": -10, "mentalHealth": 4, "reputation": 1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["first_grandchild_born", "opened_trust_fund"], "remove": [] },
-          "trajectoryEffects": { "heir": 3, "ethical": 1 },
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": 4,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "first_grandchild_born",
+              "opened_trust_fund"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "heir": 3,
+            "ethical": 1
+          },
           "educationalFeedback": "Un trust per un nipote è una lettera al futuro: dice 'ti ho pensato anche prima di conoscerti'."
         },
         {
           "id": "modest_celebration",
           "label": "Sei felice, ma niente strutture finanziarie",
-          "effects": { "mentalHealth": 3, "patrimony": 0, "reputation": 0, "skills": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["first_grandchild_born"], "remove": [] }
+          "effects": {
+            "mentalHealth": 3,
+            "patrimony": 0,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "first_grandchild_born"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_garden_project_01",
       "title": "Il giardino abbandonato",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "passion", "place"],
-      "lifePhases": ["legacy", "decline"],
-      "statusRequired": ["retired", "investor", "ceo", "executive"],
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "passion",
+        "place"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor",
+        "ceo",
+        "executive"
+      ],
       "requirements": {
-        "minAge": 65, "minPatrimony": 30
+        "minAge": 65,
+        "minPatrimony": 30
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Hai comprato la casa con un giardino quarant'anni fa. Non l'hai mai curato davvero. Ora hai tempo, e una vaga idea di come sarebbe bello.",
       "choices": [
         {
           "id": "redo_garden",
           "label": "Lo riprogetti da zero",
-          "effects": { "patrimony": -6, "mentalHealth": 5, "skills": 1, "reputation": 0, "timeYears": 2 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "skills": "up", "time": "medium" },
-          "flags": { "add": ["restored_garden"], "remove": [] },
+          "effects": {
+            "patrimony": -6,
+            "mentalHealth": 5,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "restored_garden"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "I giardini sono il modo più antico per pianificare a 10 anni: pianti adesso ciò che vedrai dopo."
         },
         {
           "id": "leave_garden_be",
           "label": "Lasci tutto com'è",
-          "effects": { "mentalHealth": -1, "patrimony": 0, "skills": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_old_grudge_letter_01",
       "title": "Vuoi scrivere una lettera",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["personal", "bonus", "closure"],
-      "tags": ["personal", "moral", "legacy"],
-      "lifePhases": ["legacy", "decline"],
-      "statusRequired": ["ceo", "investor", "executive", "retired"],
+      "pool": [
+        "personal",
+        "bonus",
+        "closure"
+      ],
+      "tags": [
+        "personal",
+        "moral",
+        "legacy"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "retired"
+      ],
       "requirements": {
         "minAge": 68
       },
       "weight": {
         "base": 3,
         "modifiers": [
-          { "type": "flag", "add": 3, "condition": { "flag": "broken_friendship" } }
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "broken_friendship"
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Pensi a una persona con cui hai rotto male trent'anni fa. Forse è ancora vivo. Forse no. Ti viene voglia di scrivere.",
       "choices": [
         {
           "id": "send_letter",
           "label": "Scrivi e spedisci",
-          "effects": { "mentalHealth": 4, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["sent_closure_letter"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
+          "effects": {
+            "mentalHealth": 4,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "sent_closure_letter"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Una lettera tardiva non aggiusta il passato. Aggiusta chi la scrive."
         },
         {
           "id": "write_dont_send",
           "label": "La scrivi e la chiudi nel cassetto",
-          "effects": { "mentalHealth": 2, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 2,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_journalist_biographer_01",
       "title": "Il biografo non autorizzato",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["bonus", "legacy"],
-      "tags": ["media", "legacy", "reputation"],
-      "lifePhases": ["legacy"],
-      "statusRequired": ["ceo", "investor", "executive", "retired", "public_figure"],
+      "pool": [
+        "bonus",
+        "legacy"
+      ],
+      "tags": [
+        "media",
+        "legacy",
+        "reputation"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "retired",
+        "public_figure"
+      ],
       "requirements": {
-        "minAge": 70, "minReputation": 7
+        "minAge": 70,
+        "minReputation": 7
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Una giornalista freelance sta scrivendo una biografia non autorizzata. Ha già intervistato 28 persone della tua vita.",
       "choices": [
         {
           "id": "cooperate_biographer",
           "label": "La inviti, parli per tre giorni",
-          "effects": { "mentalHealth": 2, "reputation": 1, "skills": 0, "patrimony": -1, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["cooperated_with_biographer"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1, "reputation": 1 },
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "cooperated_with_biographer"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1,
+            "reputation": 1
+          },
           "educationalFeedback": "Una biografia con la tua voce dentro è metà autobiografia. Senza, è metà ritratto e metà arringa."
         },
         {
           "id": "refuse_biographer",
           "label": "Niente, esce comunque",
-          "effects": { "mentalHealth": -2, "reputation": -1, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down", "reputation": "down", "time": "low" },
-          "flags": { "add": ["refused_biographer"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "reputation": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "refused_biographer"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_old_employee_funeral_attend_01",
       "title": "L'autista che ti accompagnava",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["personal", "bonus", "legacy"],
-      "tags": ["personal", "memory", "moral"],
-      "lifePhases": ["legacy", "decline"],
-      "statusRequired": ["ceo", "investor", "executive", "retired"],
+      "pool": [
+        "personal",
+        "bonus",
+        "legacy"
+      ],
+      "tags": [
+        "personal",
+        "memory",
+        "moral"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "retired"
+      ],
       "requirements": {
         "minAge": 72
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Il tuo autista per vent'anni è morto. La famiglia ti ha mandato un messaggio gentile, senza chiederti di venire. Sei l'unico a sapere quante volte ti ha aspettato fuori in macchina sotto la pioggia.",
       "choices": [
         {
           "id": "go_to_driver_funeral",
           "label": "Vai al funerale, in fondo, in silenzio",
-          "effects": { "mentalHealth": 3, "reputation": 1, "skills": 0, "patrimony": -2, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["honored_old_driver"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": -2,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "honored_old_driver"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Le persone che ci hanno servito in silenzio per decenni meritano un'ora di silenzio in cambio."
         },
         {
           "id": "send_flowers_only",
           "label": "Mandi fiori e una nota",
-          "effects": { "mentalHealth": -1, "patrimony": -1, "reputation": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down", "patrimony": "down", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": -1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_pivot_company_01",
       "title": "Il pivot della startup",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_career",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "startup", "strategy"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["founder", "ceo"],
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "startup",
+        "strategy"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
       "requirements": {
-        "minPatrimony": 25, "minSkills": 4
+        "minPatrimony": 25,
+        "minSkills": 4
       },
       "weight": {
         "base": 4,
         "modifiers": [
-          { "type": "flag", "add": 4, "condition": { "flag": "cashflow_pressure" } }
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "cashflow_pressure"
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 6, "maxOccurrences": 2, "priority": "B" },
+      "limits": {
+        "cooldownYears": 6,
+        "maxOccurrences": 2,
+        "priority": "B"
+      },
       "text": "I dati dei primi 18 mesi dicono che il prodotto principale non funziona, ma una feature secondaria sì. Pivottare significa licenziare metà del team.",
       "choices": [
         {
           "id": "pivot_aggressive",
           "label": "Pivot duro, tagli e velocità",
-          "effects": { "patrimony": -5, "mentalHealth": -3, "skills": 3, "reputation": -1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "down2", "skills": "up2", "reputation": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["pivoted_company"], "remove": [] },
-          "trajectoryEffects": { "founder": 2 },
-          "successCheck": {
-            "type": "weighted", "baseChance": 50, "difficulty": 15,
-            "statModifiers": { "skills": 4, "reputation": 1 },
-            "minChance": 15, "maxChance": 85
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": -3,
+            "skills": 3,
+            "reputation": -1,
+            "timeYears": 1
           },
-          "successEffects": { "patrimony": 25, "flagsAdd": ["pivot_succeeded", "founder_mythology"] },
-          "failureEffects": { "patrimony": -15, "mentalHealth": -2, "flagsAdd": ["pivot_failed"] },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "skills": "up2",
+            "reputation": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "pivoted_company"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 50,
+            "difficulty": 15,
+            "statModifiers": {
+              "skills": 4,
+              "reputation": 1
+            },
+            "minChance": 15,
+            "maxChance": 85
+          },
+          "successEffects": {
+            "patrimony": 25,
+            "flagsAdd": [
+              "pivot_succeeded",
+              "founder_mythology"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -15,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "pivot_failed"
+            ]
+          },
           "educationalFeedback": "Un pivot fatto in tempo costa metà di un pivot fatto in ritardo. Un pivot non fatto costa l'azienda intera."
         },
         {
           "id": "stay_course",
           "label": "Tieni rotta, fai altri 6 mesi",
-          "effects": { "patrimony": -8, "mentalHealth": -2, "skills": 0, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["stayed_course"], "remove": [] }
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": -2,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "stayed_course"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_artist_request_portrait_01",
       "title": "Il pittore che vuole ritrarti",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["personal", "bonus", "legacy"],
-      "tags": ["culture", "legacy", "reputation"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["ceo", "investor", "executive", "public_figure"],
+      "pool": [
+        "personal",
+        "bonus",
+        "legacy"
+      ],
+      "tags": [
+        "culture",
+        "legacy",
+        "reputation"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "public_figure"
+      ],
       "requirements": {
-        "minAge": 55, "minReputation": 7, "minPatrimony": 50
+        "minAge": 55,
+        "minReputation": 7,
+        "minPatrimony": 50
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Un pittore di una certa fama ti propone di farti un ritratto. Tre mesi di sedute, e tu, dipinto, in qualche gallerie tra dieci anni.",
       "choices": [
         {
           "id": "accept_portrait",
           "label": "Accetti, posi per il ritratto",
-          "effects": { "patrimony": -8, "reputation": 2, "mentalHealth": 1, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "reputation": "up2", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["had_portrait_painted"], "remove": [] },
-          "trajectoryEffects": { "reputation": 2, "heir": 1 },
+          "effects": {
+            "patrimony": -8,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "had_portrait_painted"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "reputation": 2,
+            "heir": 1
+          },
           "educationalFeedback": "Un ritratto è una scommessa: dura quanto chi lo guarda decide di guardarlo."
         },
         {
           "id": "refuse_portrait",
           "label": "Rifiuti, troppo vanitoso",
-          "effects": { "mentalHealth": 1, "reputation": 0, "patrimony": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 0,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         }
       ]
     },
-
     {
       "id": "v16_anonymous_threat_01",
       "title": "La lettera anonima",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_scandal",
       "beat": "self",
-      "pool": ["bonus", "risk"],
-      "tags": ["risk", "scandal", "moral"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["executive", "founder", "ceo", "investor", "public_figure"],
+      "pool": [
+        "bonus",
+        "risk"
+      ],
+      "tags": [
+        "risk",
+        "scandal",
+        "moral"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "public_figure"
+      ],
       "requirements": {
-        "minAge": 45, "minReputation": 6
+        "minAge": 45,
+        "minReputation": 6
       },
       "weight": {
         "base": 2,
         "modifiers": [
-          { "type": "flag", "add": 3, "condition": { "flag": "public_scandal" } }
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "public_scandal"
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 15, "maxOccurrences": 1, "priority": "A" },
+      "limits": {
+        "cooldownYears": 15,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Lettera anonima recapitata in ufficio. Tre dettagli specifici sulla tua famiglia. Una richiesta vaga: « ci sentiamo presto ». Niente cifra.",
       "choices": [
         {
           "id": "go_to_police",
           "label": "Vai dalla polizia, denunci",
-          "effects": { "patrimony": -3, "mentalHealth": -1, "reputation": 0, "skills": 1, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "mentalHealth": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["reported_threat"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "reported_threat"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "I ricatti che cercano paura crescono in silenzio. Una denuncia li priva del nutrimento."
         },
         {
           "id": "hire_private_security",
           "label": "Sicurezza privata, niente denuncia",
-          "effects": { "patrimony": -10, "mentalHealth": -2, "reputation": 0, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down2", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["private_security_hired"], "remove": [] }
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": -2,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "private_security_hired"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_estate_planning_01",
       "title": "Il notaio che insiste",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["personal", "bonus", "legacy"],
-      "tags": ["legacy", "finance", "family"],
-      "lifePhases": ["legacy"],
-      "statusRequired": ["ceo", "investor", "executive", "retired"],
+      "pool": [
+        "personal",
+        "bonus",
+        "legacy"
+      ],
+      "tags": [
+        "legacy",
+        "finance",
+        "family"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "retired"
+      ],
       "requirements": {
-        "minAge": 68, "minPatrimony": 50,
-        "flagsNone": ["estate_planned"]
+        "minAge": 68,
+        "minPatrimony": 50,
+        "flagsNone": [
+          "estate_planned"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Il notaio ti chiama per la terza volta. Vuole strutturare il passaggio del patrimonio prima che diventi un problema fiscale per chi resta.",
       "choices": [
         {
           "id": "do_estate_planning",
           "label": "Ti siedi e organizzi tutto",
-          "effects": { "patrimony": -8, "mentalHealth": 2, "reputation": 1, "skills": 1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["estate_planned"], "remove": [] },
-          "trajectoryEffects": { "heir": 3, "ethical": 1 },
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": 2,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "estate_planned"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "heir": 3,
+            "ethical": 1
+          },
           "educationalFeedback": "Pianificare l'eredità è un atto d'amore travestito da pratica burocratica."
         },
         {
           "id": "delay_estate",
           "label": "« Più avanti, ho ancora tempo »",
-          "effects": { "mentalHealth": -1, "patrimony": 1, "reputation": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["delayed_estate"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": 1,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "delayed_estate"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_award_lifetime_01",
       "title": "Premio alla carriera",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_legacy",
       "beat": "self",
-      "pool": ["bonus", "legacy", "recognition"],
-      "tags": ["legacy", "reputation", "milestone"],
-      "lifePhases": ["legacy"],
-      "statusRequired": ["ceo", "investor", "executive", "retired", "public_figure"],
+      "pool": [
+        "bonus",
+        "legacy",
+        "recognition"
+      ],
+      "tags": [
+        "legacy",
+        "reputation",
+        "milestone"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive",
+        "retired",
+        "public_figure"
+      ],
       "requirements": {
-        "minAge": 68, "minReputation": 8
+        "minAge": 68,
+        "minReputation": 8
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Un'associazione di settore ti ha scelto per il premio alla carriera. C'è la cena di gala. C'è il discorso da preparare.",
       "choices": [
         {
           "id": "honest_speech",
           "label": "Discorso onesto, anche sugli errori",
-          "effects": { "mentalHealth": 3, "reputation": 3, "patrimony": -2, "skills": 1, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "reputation": "up2", "patrimony": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["received_lifetime_award", "honest_lifetime_speech"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2, "reputation": 2 },
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 3,
+            "patrimony": -2,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up2",
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "received_lifetime_award",
+              "honest_lifetime_speech"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 2
+          },
           "educationalFeedback": "Un premio ricevuto con un discorso onesto vale dieci premi ricevuti con un discorso lucido."
         },
         {
           "id": "standard_speech",
           "label": "Ringraziamenti standard, niente rischi",
-          "effects": { "reputation": 1, "patrimony": -2, "mentalHealth": 1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "reputation": "up", "patrimony": "down", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["received_lifetime_award"], "remove": [] }
+          "effects": {
+            "reputation": 1,
+            "patrimony": -2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "received_lifetime_award"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_old_advisor_warning_01",
       "title": "L'avvertimento del vecchio consulente",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_warning",
       "beat": "self",
-      "pool": ["bonus", "warning"],
-      "tags": ["finance", "warning", "callback"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["ceo", "investor", "executive"],
+      "pool": [
+        "bonus",
+        "warning"
+      ],
+      "tags": [
+        "finance",
+        "warning",
+        "callback"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "executive"
+      ],
       "requirements": {
-        "minAge": 55, "minPatrimony": 60,
-        "flagsAny": ["centralized_control", "centralized_family_control", "centralized_heir_control"]
+        "minAge": 55,
+        "minPatrimony": 60,
+        "flagsAny": [
+          "centralized_control",
+          "centralized_family_control",
+          "centralized_heir_control"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Il consulente che ti segue da trent'anni ti chiede un caffè fuori orario. « Stai accentrando troppo. Quando manchi tu, manca tutto. »",
       "choices": [
         {
           "id": "delegate_more",
           "label": "Mappi le tue funzioni e deleghi 40%",
-          "effects": { "patrimony": -4, "mentalHealth": 3, "reputation": 1, "skills": 1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["delegated_management"], "remove": ["centralized_control"] },
-          "trajectoryEffects": { "ethical": 1, "heir": 2 },
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "delegated_management"
+            ],
+            "remove": [
+              "centralized_control"
+            ]
+          },
+          "trajectoryEffects": {
+            "ethical": 1,
+            "heir": 2
+          },
           "educationalFeedback": "Delegare è il modo più adulto di costruire qualcosa che ti sopravviva."
         },
         {
           "id": "stay_centralized",
           "label": "« Funziona così, non si tocca »",
-          "effects": { "mentalHealth": -1, "patrimony": 2, "reputation": -1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down", "patrimony": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["doubled_down_control"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": 2,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "doubled_down_control"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "v16_recurring_dream_01",
       "title": "Il sogno che torna",
-      "source": { "contentPackId": "dynasty_ceo_block_16_variety_xl", "block": 16 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_16_variety_xl",
+        "block": 16
+      },
       "storyline": "v16_introspection",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "mental_health", "introspection"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor", "retired"],
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "mental_health",
+        "introspection"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
       "requirements": {
         "minAge": 50
       },
       "weight": {
         "base": 2,
         "modifiers": [
-          { "type": "stat", "add": 3, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 5 } }
+          {
+            "type": "stat",
+            "add": 3,
+            "condition": {
+              "stat": "mentalHealth",
+              "operator": "<=",
+              "value": 5
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "C" },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "Un sogno che si ripete da tre mesi: una stanza che non ricordi, una porta che non apri. Ti svegli stanco anche dopo otto ore.",
       "choices": [
         {
           "id": "try_therapy",
           "label": "Prenoti uno psicanalista, mai fatto prima",
-          "effects": { "patrimony": -4, "mentalHealth": 4, "skills": 1, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["started_therapy"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": 4,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "started_therapy"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Le cose che si ripetono di notte sono spesso scelte che hai rimandato di giorno."
         },
         {
           "id": "ignore_dream",
           "label": "« È solo un sogno, passerà »",
-          "effects": { "mentalHealth": -1, "patrimony": 0, "skills": 0, "reputation": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     }
-
   ]
 }

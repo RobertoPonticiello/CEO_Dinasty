@@ -8,117 +8,322 @@
     {
       "id": "ext_debt_repay_window_01",
       "title": "La finestra per estinguere",
-      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_11_extensions",
+        "block": 11
+      },
       "storyline": "debt",
       "beat": "debt_repayment",
-      "pool": ["finance", "debt"],
-      "tags": ["debt", "liquidity", "finance"],
-      "lifePhases": ["formation", "building", "consolidation", "legacy"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "unemployed", "retired"],
+      "pool": [
+        "finance",
+        "debt"
+      ],
+      "tags": [
+        "debt",
+        "liquidity",
+        "finance"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "unemployed",
+        "retired"
+      ],
       "requirements": {
-        "flagsAny": ["emblem_indebted"],
+        "flagsAny": [
+          "emblem_indebted"
+        ],
         "minPatrimony": 8
       },
       "weight": {
         "base": 12,
         "modifiers": [
-          { "type": "stat", "add": 4, "condition": { "stat": "patrimony", "operator": ">=", "value": 30 } },
-          { "type": "stat", "add": 6, "condition": { "stat": "patrimony", "operator": ">=", "value": 60 } }
+          {
+            "type": "stat",
+            "add": 4,
+            "condition": {
+              "stat": "patrimony",
+              "operator": ">=",
+              "value": 30
+            }
+          },
+          {
+            "type": "stat",
+            "add": 6,
+            "condition": {
+              "stat": "patrimony",
+              "operator": ">=",
+              "value": 60
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 5, "maxOccurrences": null, "priority": "A" },
+      "limits": {
+        "cooldownYears": 5,
+        "maxOccurrences": null,
+        "priority": "A"
+      },
       "text": "La banca ti chiama. C'è una finestra per chiudere parte del debito senza penali. Va valutato bene quanto liquidare.",
       "choices": [
         {
           "id": "repay_full",
           "label": "Estingui completamente",
-          "effects": { "patrimony": -20, "mentalHealth": 3, "reputation": 1, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down2", "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["debt_repay_full"], "remove": [] },
+          "effects": {
+            "patrimony": -20,
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "debt_repay_full"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Estinguere il debito libera flusso di cassa futuro: meno rendimento, più resilienza."
         },
         {
           "id": "repay_partial",
           "label": "Solo una parte",
-          "effects": { "patrimony": -10, "mentalHealth": 1, "skills": 0, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["debt_repay_partial"], "remove": [] },
+          "effects": {
+            "patrimony": -10,
+            "mentalHealth": 1,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "debt_repay_partial"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Ridurre il debito sopra le minime preserva ottica strategica e tempo."
         }
       ]
     },
-
     {
       "id": "ext_seq_seed_help_kid_01",
       "title": "Il ragazzo nel vicolo",
-      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_11_extensions",
+        "block": 11
+      },
       "storyline": "callbacks",
       "beat": "seed",
-      "pool": ["random_encounter"],
-      "tags": ["chance_encounter", "ethical"],
-      "lifePhases": ["formation", "building", "consolidation"],
-      "statusRequired": ["student", "employee", "manager", "founder", "ceo", "executive"],
+      "pool": [
+        "random_encounter"
+      ],
+      "tags": [
+        "chance_encounter",
+        "ethical"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "executive"
+      ],
       "requirements": {},
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Un ragazzo viene umiliato sotto il tuo portone. Non lo conosci, non saprai mai se ne è valsa la pena.",
       "choices": [
         {
           "id": "help_kid",
           "label": "Lo aiuti senza chiedere niente",
-          "effects": { "patrimony": -2, "mentalHealth": 2, "reputation": 1, "skills": 0, "timeYears": 1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["helped_unlucky_kid"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 2,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "helped_unlucky_kid"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Alcuni capitali sociali maturano vent'anni dopo, senza preavviso."
         },
         {
           "id": "ignore_kid",
           "label": "Tiri dritto",
-          "effects": { "patrimony": 0, "mentalHealth": -1, "skills": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["ignored_unlucky_kid"], "remove": [] }
+          "effects": {
+            "patrimony": 0,
+            "mentalHealth": -1,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "ignored_unlucky_kid"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "ext_seq_callback_kid_returns_01",
       "title": "Un volto familiare",
-      "source": { "contentPackId": "dynasty_ceo_block_11_extensions", "block": 11 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_11_extensions",
+        "block": 11
+      },
       "storyline": "callbacks",
       "beat": "callback",
-      "pool": ["random_encounter"],
-      "tags": ["chance_encounter", "ethical", "reward"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired", "unemployed"],
+      "pool": [
+        "random_encounter"
+      ],
+      "tags": [
+        "chance_encounter",
+        "ethical",
+        "reward"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired",
+        "unemployed"
+      ],
       "requirements": {
-        "flagsAll": ["helped_unlucky_kid"]
-      },
-      "weight": {
-        "base": 2,
-        "modifiers": [
-          { "type": "stat", "add": 2, "condition": { "stat": "patrimony", "operator": ">=", "value": 30 } }
+        "flagsAll": [
+          "helped_unlucky_kid"
         ]
       },
-      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 25,
+        "modifiers": [
+          {
+            "type": "stat",
+            "add": 2,
+            "condition": {
+              "stat": "patrimony",
+              "operator": ">=",
+              "value": 30
+            }
+          }
+        ]
+      },
+      "limits": {
+        "cooldownYears": 99,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Un uomo elegante ti riconosce in aeroporto. « Lei non si ricorda di me. Io di lei sì. »",
       "choices": [
         {
           "id": "accept_gratitude",
           "label": "Accetti la sua gratitudine",
-          "effects": { "patrimony": 15, "reputation": 2, "mentalHealth": 2, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "up2", "reputation": "up2", "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["kid_returned_reward"], "remove": [] },
-          "trajectoryEffects": { "reputation": 1, "ethical": 1 },
+          "effects": {
+            "patrimony": 15,
+            "reputation": 2,
+            "mentalHealth": 2,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "reputation": "up2",
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "kid_returned_reward"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "reputation": 1,
+            "ethical": 1
+          },
           "educationalFeedback": "Le scelte etiche maturano interesse composto: a volte arriva tutto in un colpo solo."
         },
         {
           "id": "decline_gratitude",
           "label": "Declini con grazia",
-          "effects": { "mentalHealth": 2, "reputation": 2, "patrimony": 0, "skills": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "reputation": "up2", "time": "low" },
-          "flags": { "add": ["kid_returned_declined"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 }
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 2,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "kid_returned_declined"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          }
         }
       ]
     }

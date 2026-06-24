@@ -659,7 +659,22 @@
       "requirements": {},
       "weight": {
         "base": 7,
-        "modifiers": []
+        "modifiers": [
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "early_saver"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "early_spender"
+            }
+          }
+        ]
       },
       "limits": {
         "cooldownYears": null,
@@ -771,6 +786,20 @@
               "stat": "patrimony",
               "operator": ">=",
               "value": 30
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "social_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "befriended_outsider_kid"
             }
           }
         ]
@@ -885,6 +914,20 @@
               "stat": "mentalHealth",
               "operator": "<=",
               "value": 3
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "confronted_father"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "did_peer_pressure_dare"
             }
           }
         ]
@@ -1004,6 +1047,20 @@
               "operator": ">=",
               "value": 5
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "bookish_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "honest_in_school"
+            }
           }
         ]
       },
@@ -1112,7 +1169,29 @@
       },
       "weight": {
         "base": 8,
-        "modifiers": []
+        "modifiers": [
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "bookish_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "did_classico"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "did_scientifico"
+            }
+          }
+        ]
       },
       "limits": {
         "cooldownYears": null,
@@ -1342,6 +1421,27 @@
               "stat": "patrimony",
               "operator": "<=",
               "value": 30
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "skipped_university"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "did_summer_job"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "had_summer_job"
             }
           }
         ]
@@ -1718,6 +1818,20 @@
             "type": "flag",
             "condition": {
               "flag": "social_capital"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "business_curious_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "uni_friend_bonded"
             }
           }
         ]
@@ -2320,6 +2434,20 @@
               "operator": "<=",
               "value": 30
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "early_saver"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "saved_paycheck"
+            }
           }
         ]
       },
@@ -2581,6 +2709,20 @@
             "condition": {
               "flag": "chose_high_growth_path"
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "business_curious_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "confronted_father"
+            }
           }
         ]
       },
@@ -2722,6 +2864,20 @@
               "stat": "mentalHealth",
               "operator": ">=",
               "value": 4
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "confronted_father"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "recovered_from_school_failure"
             }
           }
         ]
@@ -3913,7 +4069,7 @@
         "maxPatrimony": 35,
         "flagsAny": [
           "fundraising_failed",
-          "runway_pressure",
+          "cashflow_pressure",
           "startup_founded"
         ]
       },
@@ -8362,6 +8518,41 @@
             "condition": {
               "flag": "practical_training"
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "chose_stability_path"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "stability_preference"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "bowed_to_father"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "did_summer_job"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "early_saver"
+            }
           }
         ]
       },
@@ -8711,6 +8902,13 @@
               "stat": "reputation",
               "operator": ">=",
               "value": 6
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "chose_stability_path"
             }
           }
         ]
@@ -11005,7 +11203,7 @@
             "add": 2,
             "type": "flag",
             "condition": {
-              "flag": "bad_manager_01"
+              "flag": "toxic_boss_endured"
             }
           },
           {
@@ -11140,6 +11338,20 @@
               "stat": "reputation",
               "operator": ">=",
               "value": 7
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "copied_in_school"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "learned_to_deflect_young"
             }
           }
         ]
@@ -12933,6 +13145,27 @@
             "condition": {
               "flag": "startup_founded"
             }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "chose_high_growth_path"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "early_spender"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "tried_everything_young"
+            }
           }
         ]
       },
@@ -14490,7 +14723,7 @@
             "add": 5,
             "type": "flag",
             "condition": {
-              "flag": "personal_guarantee"
+              "flag": "family_guarantee"
             }
           }
         ]
@@ -16421,7 +16654,7 @@
           "bridge_loan",
           "mortgage",
           "overleveraged",
-          "personal_guarantee"
+          "family_guarantee"
         ]
       },
       "weight": {
@@ -16635,7 +16868,7 @@
         "flagsAny": [
           "default_warning",
           "lender_trust_eroded",
-          "missed_payment"
+          "short_term_debt"
         ]
       },
       "weight": {
@@ -17108,7 +17341,22 @@
       },
       "weight": {
         "base": 6,
-        "modifiers": []
+        "modifiers": [
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "teen_content_creator"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "stage_confident_kid"
+            }
+          }
+        ]
       },
       "limits": {
         "cooldownYears": null,
@@ -17224,6 +17472,13 @@
             "type": "flag",
             "condition": {
               "flag": "elite_school"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "stage_confident_kid"
             }
           }
         ]
@@ -20220,7 +20475,7 @@
       "requirements": {
         "flagsAny": [
           "audience_skepticism",
-          "family_name_damaged",
+          "family_name_exposed",
           "public_retreat",
           "public_scandal",
           "reputation_damage_deepens"
@@ -20472,7 +20727,7 @@
         "minReputation": 6,
         "flagsAny": [
           "authentic_voice",
-          "ethical_builder",
+          "mission_driven_start",
           "newsletter_started",
           "sponsor_integrity",
           "trust_first_strategy"
@@ -20984,10 +21239,10 @@
       "requirements": {
         "minReputation": 5,
         "flagsAny": [
-          "executive_track",
-          "high_visibility_project",
+          "executive_role",
+          "visible_project",
           "professional_ceo",
-          "public_speaking"
+          "industry_talk"
         ]
       },
       "weight": {
@@ -21227,6 +21482,13 @@
               "operator": ">=",
               "value": 80
             }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "sheltered_inheritor"
+            }
           }
         ]
       },
@@ -21353,6 +21615,13 @@
               "operator": "<=",
               "value": 2
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "well_prepared_inheritor"
+            }
           }
         ]
       },
@@ -21455,7 +21724,13 @@
       ],
       "requirements": {
         "minPatrimony": 60,
-        "maxSkills": 4
+        "maxSkills": 4,
+        "flagsAny": [
+          "wealthy_heir_identity",
+          "humble_heir",
+          "headline_wealth_focus",
+          "asset_map_requested"
+        ]
       },
       "weight": {
         "base": 7,
@@ -21577,7 +21852,13 @@
       ],
       "requirements": {
         "minPatrimony": 50,
-        "maxSkills": 4
+        "maxSkills": 4,
+        "flagsAny": [
+          "humble_heir",
+          "asset_map_requested",
+          "wealthy_heir_identity",
+          "unprepared_successor"
+        ]
       },
       "weight": {
         "base": 6,
@@ -21603,6 +21884,13 @@
               "stat": "reputation",
               "operator": ">=",
               "value": 6
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "well_prepared_inheritor"
             }
           }
         ]
@@ -21830,7 +22118,13 @@
         "investor"
       ],
       "requirements": {
-        "minPatrimony": 50
+        "minPatrimony": 50,
+        "flagsAny": [
+          "wealthy_heir_identity",
+          "passive_heir",
+          "lifestyle_inflation",
+          "headline_wealth_focus"
+        ]
       },
       "weight": {
         "base": 6,
@@ -21957,7 +22251,14 @@
         "unemployed"
       ],
       "requirements": {
-        "minPatrimony": 70
+        "minPatrimony": 70,
+        "flagsAny": [
+          "headline_wealth_focus",
+          "wealth_concentrated",
+          "passive_heir",
+          "expensive_traditions",
+          "status_home"
+        ]
       },
       "weight": {
         "base": 8,
@@ -22205,7 +22506,14 @@
         "unemployed"
       ],
       "requirements": {
-        "minPatrimony": 40
+        "minPatrimony": 40,
+        "flagsAny": [
+          "wealthy_heir_identity",
+          "humble_heir",
+          "asset_map_requested",
+          "elite_wealth_education",
+          "education_avoided"
+        ]
       },
       "weight": {
         "base": 7,
@@ -22351,7 +22659,14 @@
       ],
       "requirements": {
         "minPatrimony": 60,
-        "maxSkills": 5
+        "maxSkills": 5,
+        "flagsAny": [
+          "headline_wealth_focus",
+          "unprepared_successor",
+          "complex_investment_attempt",
+          "legacy_advisor_kept",
+          "passive_heir"
+        ]
       },
       "weight": {
         "base": 7,
@@ -22502,7 +22817,13 @@
         "investor"
       ],
       "requirements": {
-        "minPatrimony": 50
+        "minPatrimony": 50,
+        "flagsAny": [
+          "burned_by_complexity",
+          "advisor_loss",
+          "humble_heir",
+          "learned_from_wealth_mistake"
+        ]
       },
       "weight": {
         "base": 6,
@@ -22633,7 +22954,13 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 70
+        "minPatrimony": 70,
+        "flagsAny": [
+          "governance_conflict",
+          "family_tension",
+          "succession_recent",
+          "hidden_wealth_loss"
+        ]
       },
       "weight": {
         "base": 7,
@@ -22762,7 +23089,13 @@
         "unemployed"
       ],
       "requirements": {
-        "minPatrimony": 50
+        "minPatrimony": 50,
+        "flagsAny": [
+          "status_circle",
+          "status_consumption",
+          "passive_heir",
+          "lifestyle_inflation"
+        ]
       },
       "weight": {
         "base": 6,
@@ -22897,7 +23230,12 @@
         "founder"
       ],
       "requirements": {
-        "minPatrimony": 70
+        "minPatrimony": 70,
+        "flagsAny": [
+          "family_business_inherited",
+          "wealth_concentrated",
+          "headline_wealth_focus"
+        ]
       },
       "weight": {
         "base": 8,
@@ -23055,7 +23393,13 @@
         "unemployed"
       ],
       "requirements": {
-        "minPatrimony": 50
+        "minPatrimony": 50,
+        "flagsAny": [
+          "status_home",
+          "status_circle",
+          "lifestyle_inflation",
+          "family_pressure"
+        ]
       },
       "weight": {
         "base": 5,
@@ -23315,7 +23659,14 @@
         "ceo"
       ],
       "requirements": {
-        "minPatrimony": 50
+        "minPatrimony": 50,
+        "flagsAny": [
+          "liquidity_plan",
+          "family_board",
+          "emergency_fund",
+          "forced_asset_sale",
+          "tax_handled"
+        ]
       },
       "weight": {
         "base": 6,
@@ -23595,7 +23946,7 @@
             "add": 4,
             "type": "flag",
             "condition": {
-              "flag": "family_name_damaged"
+              "flag": "family_name_exposed"
             }
           },
           {
@@ -23707,7 +24058,12 @@
       ],
       "requirements": {
         "minPatrimony": 60,
-        "maxSkills": 3
+        "maxSkills": 3,
+        "flagsAny": [
+          "passive_heir",
+          "rejects_discipline",
+          "wealthy_heir_identity"
+        ]
       },
       "weight": {
         "base": 6,
@@ -23724,6 +24080,13 @@
             "type": "flag",
             "condition": {
               "flag": "rejects_discipline"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "sheltered_inheritor"
             }
           }
         ]
@@ -24231,7 +24594,13 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 60
+        "minPatrimony": 60,
+        "flagsAny": [
+          "succession_recent",
+          "governance_conflict",
+          "centralized_heir_control",
+          "excluded_family_members"
+        ]
       },
       "weight": {
         "base": 7,
@@ -25607,7 +25976,13 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 50
+        "minPatrimony": 50,
+        "flagsAny": [
+          "centralized_heir_control",
+          "excluded_family_members",
+          "family_board",
+          "succession_recent"
+        ]
       },
       "weight": {
         "base": 4,
@@ -26442,6 +26817,48 @@
             "condition": {
               "trajectory": "founder"
             }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "befriended_outsider_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "chose_solidarity_young"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "returned_money_kid"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "stood_up_for_others"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "learned_honesty_young"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "resisted_peer_pressure"
+            }
           }
         ]
       },
@@ -26551,7 +26968,11 @@
         "ceo"
       ],
       "requirements": {
-        "minPatrimony": 15
+        "minPatrimony": 15,
+        "flagsAny": [
+          "mission_driven_start",
+          "margin_first_start"
+        ]
       },
       "weight": {
         "base": 6,
@@ -26561,6 +26982,13 @@
             "type": "trajectory",
             "condition": {
               "trajectory": "ethical"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "mission_driven_start"
             }
           }
         ]
@@ -26667,7 +27095,11 @@
         "ceo"
       ],
       "requirements": {
-        "minReputation": 4
+        "minReputation": 4,
+        "flagsAny": [
+          "mission_driven_start",
+          "margin_first_start"
+        ]
       },
       "weight": {
         "base": 8,
@@ -26684,6 +27116,27 @@
             "type": "flag",
             "condition": {
               "flag": "investor_pressure"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "margin_first_start"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "learned_to_deflect_young"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "copied_in_school"
             }
           }
         ]
@@ -26793,7 +27246,13 @@
       ],
       "requirements": {
         "minReputation": 5,
-        "minSkills": 3
+        "minSkills": 3,
+        "flagsAny": [
+          "mission_driven_start",
+          "fair_employment_culture",
+          "trusted_product",
+          "refused_dark_pattern"
+        ]
       },
       "weight": {
         "base": 6,
@@ -26810,6 +27269,13 @@
             "type": "flag",
             "condition": {
               "flag": "startup_success"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "mission_driven_start"
             }
           }
         ]
@@ -26914,7 +27380,11 @@
         "manager"
       ],
       "requirements": {
-        "minPatrimony": 20
+        "minPatrimony": 20,
+        "flagsAny": [
+          "mission_driven_start",
+          "margin_first_start"
+        ]
       },
       "weight": {
         "base": 5,
@@ -26924,6 +27394,13 @@
             "type": "trajectory",
             "condition": {
               "trajectory": "ethical"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "margin_first_start"
             }
           }
         ]
@@ -27026,7 +27503,13 @@
         "executive"
       ],
       "requirements": {
-        "minReputation": 5
+        "minReputation": 5,
+        "flagsAny": [
+          "trusted_product",
+          "fair_employment_culture",
+          "mission_driven_start",
+          "dark_pattern_used"
+        ]
       },
       "weight": {
         "base": 5,
@@ -27043,6 +27526,13 @@
             "type": "trajectory",
             "condition": {
               "trajectory": "reputation"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "refused_dark_pattern"
             }
           }
         ]
@@ -27148,7 +27638,12 @@
       ],
       "requirements": {
         "minPatrimony": 30,
-        "minReputation": 5
+        "minReputation": 5,
+        "flagsAny": [
+          "mission_protected",
+          "transparency_culture",
+          "mission_driven_start"
+        ]
       },
       "weight": {
         "base": 5,
@@ -27158,6 +27653,13 @@
             "type": "trajectory",
             "condition": {
               "trajectory": "ethical"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "patient_capital"
             }
           }
         ]
@@ -27258,7 +27760,13 @@
         "manager"
       ],
       "requirements": {
-        "minReputation": 4
+        "minReputation": 4,
+        "flagsAny": [
+          "mission_driven_start",
+          "trusted_product",
+          "accessible_pricing",
+          "margin_first_start"
+        ]
       },
       "weight": {
         "base": 7,
@@ -27377,7 +27885,14 @@
         "manager"
       ],
       "requirements": {
-        "maxMentalHealth": 6
+        "maxMentalHealth": 6,
+        "flagsAny": [
+          "underpaid_team",
+          "growth_pressure_accepted",
+          "aggressive_capital",
+          "investor_pressure",
+          "fair_employment_culture"
+        ]
       },
       "weight": {
         "base": 8,
@@ -27394,6 +27909,13 @@
             "type": "flag",
             "condition": {
               "flag": "investor_pressure"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 5,
+            "condition": {
+              "flag": "underpaid_team"
             }
           }
         ]
@@ -27497,7 +28019,13 @@
         "ceo",
         "manager"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "team_burnout_risk",
+          "underpaid_team",
+          "ignored_culture_warning"
+        ]
+      },
       "weight": {
         "base": 5,
         "modifiers": [
@@ -27616,7 +28144,14 @@
         "ceo"
       ],
       "requirements": {
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "trusted_brand",
+          "trusted_product",
+          "fair_employment_culture",
+          "transparency_culture",
+          "accessible_pricing"
+        ]
       },
       "weight": {
         "base": 5,
@@ -27736,7 +28271,12 @@
         "founder",
         "ceo"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "mission_driven_start",
+          "margin_first_start"
+        ]
+      },
       "weight": {
         "base": 5,
         "modifiers": [
@@ -27847,7 +28387,11 @@
         "executive"
       ],
       "requirements": {
-        "minSkills": 3
+        "minSkills": 3,
+        "flagsAny": [
+          "mission_driven_start",
+          "margin_first_start"
+        ]
       },
       "weight": {
         "base": 6,
@@ -27857,6 +28401,13 @@
             "type": "trajectory",
             "condition": {
               "trajectory": "ethical"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "dark_pattern_used"
             }
           }
         ]
@@ -27961,7 +28512,13 @@
         "executive"
       ],
       "requirements": {
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "transparency_culture",
+          "benefit_company",
+          "mission_protected",
+          "selective_transparency"
+        ]
       },
       "weight": {
         "base": 5,
@@ -28075,7 +28632,15 @@
         "executive",
         "investor"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "impact_washing_risk",
+          "selective_transparency",
+          "vanity_foundation",
+          "ethics_marketing_overused",
+          "mission_drift_confirmed"
+        ]
+      },
       "weight": {
         "base": 5,
         "modifiers": [
@@ -28202,7 +28767,13 @@
         "public_figure"
       ],
       "requirements": {
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "trusted_brand",
+          "transparency_culture",
+          "accessible_pricing",
+          "loyal_customer_base"
+        ]
       },
       "weight": {
         "base": 4,
@@ -28320,7 +28891,13 @@
         "founder",
         "ceo"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "patient_capital",
+          "mission_driven_start",
+          "accessible_pricing"
+        ]
+      },
       "weight": {
         "base": 6,
         "modifiers": [
@@ -28440,7 +29017,14 @@
         "founder",
         "ceo"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "mission_drift",
+          "aggressive_capital",
+          "growth_pressure_accepted",
+          "margin_first_start"
+        ]
+      },
       "weight": {
         "base": 6,
         "modifiers": [
@@ -28566,7 +29150,12 @@
         "manager"
       ],
       "requirements": {
-        "minPatrimony": 25
+        "minPatrimony": 25,
+        "flagsAny": [
+          "transparency_culture",
+          "ethical_supply_chain",
+          "mission_driven_start"
+        ]
       },
       "weight": {
         "base": 4,
@@ -28676,7 +29265,13 @@
       ],
       "requirements": {
         "minPatrimony": 40,
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "transparency_culture",
+          "benefit_company",
+          "patient_capital",
+          "employee_ownership"
+        ]
       },
       "weight": {
         "base": 4,
@@ -28789,7 +29384,12 @@
         "executive"
       ],
       "requirements": {
-        "minSkills": 4
+        "minSkills": 4,
+        "flagsAny": [
+          "mission_driven_start",
+          "fair_employment_culture",
+          "margin_first_start"
+        ]
       },
       "weight": {
         "base": 5,
@@ -28905,7 +29505,12 @@
         "ceo"
       ],
       "requirements": {
-        "minPatrimony": 30
+        "minPatrimony": 30,
+        "flagsAny": [
+          "fair_employment_culture",
+          "sustainable_team_culture",
+          "mission_driven_start"
+        ]
       },
       "weight": {
         "base": 5,
@@ -29019,7 +29624,13 @@
         "ceo"
       ],
       "requirements": {
-        "minPatrimony": 25
+        "minPatrimony": 25,
+        "flagsAny": [
+          "fair_employment_culture",
+          "employee_ownership",
+          "sustainable_team_culture",
+          "mission_driven_start"
+        ]
       },
       "weight": {
         "base": 5,
@@ -29129,7 +29740,13 @@
       ],
       "requirements": {
         "minPatrimony": 50,
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "trusted_brand",
+          "benefit_company",
+          "mission_protected",
+          "loyal_customer_base"
+        ]
       },
       "weight": {
         "base": 4,
@@ -29250,7 +29867,13 @@
       ],
       "requirements": {
         "minPatrimony": 60,
-        "minSkills": 5
+        "minSkills": 5,
+        "flagsAny": [
+          "exit_done",
+          "impact_measured",
+          "real_foundation",
+          "mission_safe_exit"
+        ]
       },
       "weight": {
         "base": 5,
@@ -29374,6 +29997,20 @@
             "condition": {
               "trajectory": "ethical"
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "mission_safe_exit"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "max_price_exit"
+            }
           }
         ]
       },
@@ -29490,6 +30127,13 @@
             "type": "trajectory",
             "condition": {
               "trajectory": "ethical"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "heir_prepared"
             }
           }
         ]
@@ -29609,6 +30253,20 @@
             "condition": {
               "trajectory": "reputation"
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "responsible_business_award"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "certified_ethics"
+            }
           }
         ]
       },
@@ -29709,7 +30367,15 @@
         "ceo",
         "executive"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "underpaid_team",
+          "supplier_risk_open",
+          "privacy_risk_open",
+          "dark_pattern_used",
+          "corporate_gray_area"
+        ]
+      },
       "weight": {
         "base": 5,
         "modifiers": [
@@ -29835,7 +30501,15 @@
         "executive",
         "investor"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "stakeholder_board",
+          "internal_accountability",
+          "transparency_culture",
+          "certified_ethics",
+          "governance_reinforced"
+        ]
+      },
       "weight": {
         "base": 4,
         "modifiers": [
@@ -29959,7 +30633,14 @@
         "manager"
       ],
       "requirements": {
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "fair_employment_culture",
+          "trusted_brand",
+          "employee_ownership",
+          "profit_sharing",
+          "sustainable_team_culture"
+        ]
       },
       "weight": {
         "base": 4,
@@ -30078,7 +30759,12 @@
         "founder"
       ],
       "requirements": {
-        "minPatrimony": 30
+        "minPatrimony": 30,
+        "flagsAny": [
+          "aggressive_capital",
+          "investor_pressure",
+          "patient_capital"
+        ]
       },
       "weight": {
         "base": 5,
@@ -30207,7 +30893,12 @@
         "manager"
       ],
       "requirements": {
-        "maxPatrimony": 45
+        "maxPatrimony": 45,
+        "flagsAny": [
+          "cashflow_pressure",
+          "creditor_pressure",
+          "restructuring_plan"
+        ]
       },
       "weight": {
         "base": 5,
@@ -30223,7 +30914,7 @@
             "add": 4,
             "type": "flag",
             "condition": {
-              "flag": "runway_pressure"
+              "flag": "creditor_pressure"
             }
           }
         ]
@@ -30327,7 +31018,14 @@
         "ceo",
         "investor"
       ],
-      "requirements": {},
+      "requirements": {
+        "flagsAny": [
+          "mission_driven_start",
+          "trusted_brand",
+          "fair_employment_culture",
+          "refused_dark_pattern"
+        ]
+      },
       "weight": {
         "base": 5,
         "modifiers": [
@@ -30451,7 +31149,12 @@
         "investor"
       ],
       "requirements": {
-        "minReputation": 7
+        "minReputation": 7,
+        "flagsAny": [
+          "benefit_company",
+          "certified_ethics",
+          "transparency_culture"
+        ]
       },
       "weight": {
         "base": 4,
@@ -30574,7 +31277,14 @@
       "requirements": {
         "minPatrimony": 80,
         "minReputation": 8,
-        "hasHeir": true
+        "hasHeir": true,
+        "flagsAny": [
+          "real_foundation",
+          "benefit_company",
+          "institutional_trust",
+          "values_survived_crisis",
+          "heir_ethics_educated"
+        ]
       },
       "weight": {
         "base": 4,
@@ -30719,6 +31429,48 @@
               "operator": "<=",
               "value": 3
             }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "buried_first_breakup"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "first_grief_avoided"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "learned_to_observe_silent"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "burnout_risk"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "ignored_burnout_warning"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "wasted_second_chance"
+            }
           }
         ]
       },
@@ -30853,6 +31605,34 @@
               "stat": "mentalHealth",
               "operator": "<=",
               "value": 3
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "first_grief_processed"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "processed_first_breakup"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "burnout_risk"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 2,
+            "condition": {
+              "flag": "buried_first_breakup"
             }
           }
         ]
@@ -31116,6 +31896,20 @@
               "stat": "patrimony",
               "operator": "<=",
               "value": 15
+            }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "lifestyle_inflation"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "compulsive_lottery"
             }
           }
         ]
@@ -31392,6 +32186,13 @@
               "operator": "<=",
               "value": 15
             }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "emblem_indebted"
+            }
           }
         ]
       },
@@ -31525,6 +32326,27 @@
               "stat": "reputation",
               "operator": "<=",
               "value": 3
+            }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "dark_pattern_used"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "stonewalled_press"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "used_offshore_scheme"
             }
           }
         ]
@@ -32486,7 +33308,12 @@
           "aggressive_legal_strategy",
           "legal_risk_open",
           "public_scandal",
-          "unethical_growth"
+          "unethical_growth",
+          "dark_pattern_used",
+          "opaque_tax_structure",
+          "corporate_gray_area",
+          "used_inside_info",
+          "whistleblower_risk"
         ]
       },
       "weight": {
@@ -32504,6 +33331,20 @@
             "type": "flag",
             "condition": {
               "flag": "public_scandal"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 5,
+            "condition": {
+              "flag": "whistleblower_risk"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "dark_pattern_used"
             }
           }
         ]
@@ -33465,9 +34306,10 @@
       ],
       "requirements": {
         "flagsAny": [
-          "default_history",
+          "chaotic_default",
           "forced_asset_sale",
-          "near_default_history"
+          "near_default_history",
+          "debt_restructured"
         ]
       },
       "weight": {
@@ -33484,7 +34326,7 @@
             "add": 8,
             "type": "flag",
             "condition": {
-              "flag": "default_history"
+              "flag": "chaotic_default"
             }
           }
         ]
@@ -33857,7 +34699,7 @@
         "flagsAny": [
           "cashflow_pressure",
           "creditor_pressure",
-          "runway_pressure",
+          "overleveraged",
           "startup_founded"
         ]
       },
@@ -33868,7 +34710,7 @@
             "add": 6,
             "type": "flag",
             "condition": {
-              "flag": "runway_pressure"
+              "flag": "overleveraged"
             }
           },
           {
@@ -34010,7 +34852,15 @@
       ],
       "requirements": {
         "minReputation": 4,
-        "maxMentalHealth": 3
+        "maxMentalHealth": 3,
+        "flagsAny": [
+          "team_burnout_risk",
+          "micromanager",
+          "centralized_control",
+          "team_trust_broken",
+          "underpaid_team",
+          "ignored_culture_warning"
+        ]
       },
       "weight": {
         "base": 6,
@@ -34019,7 +34869,7 @@
             "add": 5,
             "type": "flag",
             "condition": {
-              "flag": "team_crisis"
+              "flag": "team_burnout_risk"
             }
           },
           {
@@ -34394,8 +35244,8 @@
       "requirements": {
         "maxReputation": 3,
         "flagsAny": [
-          "community_support",
-          "investor_network",
+          "community_advocates",
+          "vc_backed",
           "social_capital",
           "trusted_brand"
         ]
@@ -34414,7 +35264,7 @@
             "add": 5,
             "type": "flag",
             "condition": {
-              "flag": "community_support"
+              "flag": "community_advocates"
             }
           }
         ]
@@ -35622,7 +36472,10 @@
             "remove": []
           },
           "spawnHeir": true,
-          "trajectoryEffects": { "heir": 2, "ethical": 1 },
+          "trajectoryEffects": {
+            "heir": 2,
+            "ethical": 1
+          },
           "educationalFeedback": "Le relazioni stabili possono ridurre fragilità mentale e aumentare continuità dinastica, ma richiedono tempo e risorse."
         },
         {
@@ -35965,7 +36818,7 @@
             "add": 2,
             "type": "flag",
             "condition": {
-              "flag": "founder_burnout"
+              "flag": "burnout_risk"
             }
           },
           {
@@ -37670,7 +38523,13 @@
       ],
       "requirements": {
         "minPatrimony": 60,
-        "hasHeir": true
+        "hasHeir": true,
+        "flagsAny": [
+          "multiple_heirs",
+          "succession_conflict_risk",
+          "sibling_rivalry",
+          "governance_conflict"
+        ]
       },
       "weight": {
         "base": 7,
@@ -38508,7 +39367,7 @@
       ],
       "requirements": {
         "flagsAny": [
-          "debt_backed_growth",
+          "mortgage",
           "family_guarantee",
           "illiquid_inheritance",
           "overleveraged"
@@ -38637,10 +39496,10 @@
         "base": 6,
         "modifiers": [
           {
+            "type": "trajectory",
             "add": 3,
-            "type": "flag",
             "condition": {
-              "flag": "ethical_builder"
+              "trajectory": "ethical"
             }
           },
           {
@@ -40009,7 +40868,10 @@
             "remove": []
           },
           "spawnHeir": true,
-          "trajectoryEffects": { "heir": 3, "ethical": 2 },
+          "trajectoryEffects": {
+            "heir": 3,
+            "ethical": 2
+          },
           "educationalFeedback": "Quando manca un erede biologico, adottare un successore diventa l'unica via per evitare l'estinzione del cognome."
         },
         {
@@ -40796,7 +41658,13 @@
       ],
       "requirements": {
         "minPatrimony": 70,
-        "hasHeir": true
+        "hasHeir": true,
+        "flagsAny": [
+          "family_office",
+          "personal_wealth_control",
+          "family_council",
+          "family_board"
+        ]
       },
       "weight": {
         "base": 7,
@@ -40911,7 +41779,12 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 75
+        "minPatrimony": 75,
+        "flagsAny": [
+          "family_office",
+          "professional_wealth_management",
+          "personal_wealth_control"
+        ]
       },
       "weight": {
         "base": 6,
@@ -41030,7 +41903,14 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 70
+        "minPatrimony": 70,
+        "flagsAny": [
+          "concentrated_wealth",
+          "wealth_concentrated",
+          "exit_done",
+          "family_business_bet",
+          "fully_invested_dynasty"
+        ]
       },
       "weight": {
         "base": 7,
@@ -41154,7 +42034,14 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 65
+        "minPatrimony": 65,
+        "flagsAny": [
+          "family_office",
+          "personal_wealth_control",
+          "illiquidity_risk",
+          "wealth_concentrated",
+          "forced_asset_sale"
+        ]
       },
       "weight": {
         "base": 6,
@@ -41163,7 +42050,7 @@
             "add": 5,
             "type": "flag",
             "condition": {
-              "flag": "asset_illiquidity"
+              "flag": "illiquidity_risk"
             }
           },
           {
@@ -41171,6 +42058,13 @@
             "type": "flag",
             "condition": {
               "flag": "dynastic_reserve"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 3,
+            "condition": {
+              "flag": "wealth_concentrated"
             }
           }
         ]
@@ -41269,7 +42163,12 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 60
+        "minPatrimony": 60,
+        "flagsAny": [
+          "family_office",
+          "personal_wealth_control",
+          "wealthy_heir_identity"
+        ]
       },
       "weight": {
         "base": 5,
@@ -41278,7 +42177,7 @@
             "add": 4,
             "type": "flag",
             "condition": {
-              "flag": "wealthy_heir"
+              "flag": "wealthy_heir_identity"
             }
           },
           {
@@ -41380,7 +42279,13 @@
       ],
       "requirements": {
         "minPatrimony": 70,
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "private_bank_relationship",
+          "independent_advisor_review",
+          "social_capital",
+          "investment_committee"
+        ]
       },
       "weight": {
         "base": 6,
@@ -41660,7 +42565,13 @@
       ],
       "requirements": {
         "minPatrimony": 85,
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "monopoly_position",
+          "regulatory_attention",
+          "aggressive_lobbying",
+          "too_big_to_fail_strategy"
+        ]
       },
       "weight": {
         "base": 7,
@@ -41824,10 +42735,10 @@
             }
           },
           {
+            "type": "trajectory",
             "add": -2,
-            "type": "flag",
             "condition": {
-              "flag": "ethical_builder"
+              "trajectory": "ethical"
             }
           }
         ]
@@ -41945,7 +42856,7 @@
             "add": 3,
             "type": "flag",
             "condition": {
-              "flag": "brand_institutionalized"
+              "flag": "dynasty_brand_protected"
             }
           }
         ]
@@ -42043,7 +42954,13 @@
         "investor"
       ],
       "requirements": {
-        "minPatrimony": 80
+        "minPatrimony": 80,
+        "flagsAny": [
+          "public_power_role",
+          "private_influence",
+          "political_visibility",
+          "regulatory_attention"
+        ]
       },
       "weight": {
         "base": 5,
@@ -42168,10 +43085,10 @@
         "base": 7,
         "modifiers": [
           {
+            "type": "trajectory",
             "add": 4,
-            "type": "flag",
             "condition": {
-              "flag": "ethical_builder"
+              "trajectory": "ethical"
             }
           },
           {
@@ -42185,7 +43102,7 @@
             "add": 3,
             "type": "flag",
             "condition": {
-              "flag": "family_foundation"
+              "flag": "legacy_project"
             }
           }
         ]
@@ -42405,7 +43322,7 @@
             "add": 4,
             "type": "flag",
             "condition": {
-              "flag": "brand_institutionalized"
+              "flag": "dynasty_respected"
             }
           },
           {
@@ -42515,7 +43432,13 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 80
+        "minPatrimony": 80,
+        "flagsAny": [
+          "public_power_role",
+          "political_visibility",
+          "public_heir",
+          "dynasty_documentary"
+        ]
       },
       "weight": {
         "base": 5,
@@ -42627,7 +43550,15 @@
       ],
       "requirements": {
         "minPatrimony": 75,
-        "minReputation": 5
+        "minReputation": 5,
+        "flagsAny": [
+          "opaque_tax_structure",
+          "aggressive_lobbying",
+          "vanity_foundation",
+          "public_scandal",
+          "monopoly_position",
+          "denied_offshore_to_da"
+        ]
       },
       "weight": {
         "base": 5,
@@ -42651,6 +43582,13 @@
             "type": "flag",
             "condition": {
               "flag": "aggressive_lobbying"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 5,
+            "condition": {
+              "flag": "opaque_tax_structure"
             }
           }
         ]
@@ -42786,7 +43724,13 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 70
+        "minPatrimony": 70,
+        "flagsAny": [
+          "antitrust_fight",
+          "regulatory_attention",
+          "family_office",
+          "legal_intimidation_media"
+        ]
       },
       "weight": {
         "base": 5,
@@ -42899,7 +43843,13 @@
       ],
       "requirements": {
         "minPatrimony": 75,
-        "hasHeir": true
+        "hasHeir": true,
+        "flagsAny": [
+          "family_constitution",
+          "informal_dynasty",
+          "family_office",
+          "personal_wealth_control"
+        ]
       },
       "weight": {
         "base": 7,
@@ -43146,7 +44096,12 @@
         "ceo"
       ],
       "requirements": {
-        "minPatrimony": 80
+        "minPatrimony": 80,
+        "flagsAny": [
+          "private_bank_relationship",
+          "family_office",
+          "private_deal_access"
+        ]
       },
       "weight": {
         "base": 4,
@@ -43269,17 +44224,17 @@
         "base": 5,
         "modifiers": [
           {
+            "type": "trajectory",
             "add": 4,
-            "type": "flag",
             "condition": {
-              "flag": "ethical_builder"
+              "trajectory": "ethical"
             }
           },
           {
             "add": 3,
             "type": "flag",
             "condition": {
-              "flag": "team_crisis"
+              "flag": "team_burnout_risk"
             }
           }
         ]
@@ -43379,7 +44334,15 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 80
+        "minPatrimony": 80,
+        "flagsAny": [
+          "vanity_foundation",
+          "overused_family_name",
+          "opaque_tax_structure",
+          "aggressive_lobbying",
+          "monopoly_position",
+          "wealth_visibility_risk"
+        ]
       },
       "weight": {
         "base": 5,
@@ -43504,7 +44467,13 @@
       ],
       "requirements": {
         "minPatrimony": 75,
-        "minReputation": 5
+        "minReputation": 5,
+        "flagsAny": [
+          "public_power_role",
+          "dynasty_brand_protected",
+          "public_founder",
+          "dynastic_brand_visible"
+        ]
       },
       "weight": {
         "base": 4,
@@ -43657,7 +44626,14 @@
       ],
       "requirements": {
         "minPatrimony": 80,
-        "minReputation": 7
+        "minReputation": 7,
+        "flagsAny": [
+          "dynasty_documentary",
+          "media_silence",
+          "family_myth_strengthened",
+          "family_myth_damaged",
+          "succession_culture"
+        ]
       },
       "weight": {
         "base": 5,
@@ -43767,7 +44743,12 @@
         "investor"
       ],
       "requirements": {
-        "minPatrimony": 90
+        "minPatrimony": 90,
+        "flagsAny": [
+          "monopoly_position",
+          "antitrust_fight",
+          "regulatory_attention"
+        ]
       },
       "weight": {
         "base": 4,
@@ -43919,7 +44900,13 @@
       ],
       "requirements": {
         "minPatrimony": 90,
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "monopoly_position",
+          "cross_border_assets",
+          "too_big_to_fail_strategy",
+          "overleveraged"
+        ]
       },
       "weight": {
         "base": 4,
@@ -44197,7 +45184,10 @@
         "retired"
       ],
       "requirements": {
-        "minPatrimony": 75
+        "minPatrimony": 75,
+        "flagsAll": [
+          "family_office"
+        ]
       },
       "weight": {
         "base": 5,
@@ -44308,7 +45298,12 @@
         "ceo"
       ],
       "requirements": {
-        "minPatrimony": 80
+        "minPatrimony": 80,
+        "flagsAny": [
+          "family_office",
+          "informal_dynasty",
+          "personal_wealth_control"
+        ]
       },
       "weight": {
         "base": 4,
@@ -44619,7 +45614,13 @@
       ],
       "requirements": {
         "minPatrimony": 90,
-        "minReputation": 5
+        "minReputation": 5,
+        "flagsAny": [
+          "public_backlash_privilege",
+          "monopoly_position",
+          "aggressive_lobbying",
+          "too_big_to_fail_strategy"
+        ]
       },
       "weight": {
         "base": 5,
@@ -44733,7 +45734,12 @@
       ],
       "requirements": {
         "minPatrimony": 80,
-        "minSkills": 6
+        "minSkills": 6,
+        "flagsAny": [
+          "family_office",
+          "investment_committee",
+          "private_deal_access"
+        ]
       },
       "weight": {
         "base": 5,
@@ -44884,7 +45890,12 @@
       ],
       "requirements": {
         "minPatrimony": 85,
-        "minReputation": 6
+        "minReputation": 6,
+        "flagsAny": [
+          "public_power_role",
+          "private_influence",
+          "dynasty_brand_protected"
+        ]
       },
       "weight": {
         "base": 4,
@@ -45015,10 +46026,10 @@
             }
           },
           {
+            "type": "trajectory",
             "add": 3,
-            "type": "flag",
             "condition": {
-              "flag": "ethical_builder"
+              "trajectory": "ethical"
             }
           },
           {
@@ -45253,7 +46264,7 @@
             "add": 5,
             "type": "flag",
             "condition": {
-              "flag": "heir_imprepared"
+              "flag": "unprepared_successor"
             }
           },
           {
@@ -45268,6 +46279,13 @@
             "type": "flag",
             "condition": {
               "flag": "professional_wealth_management"
+            }
+          },
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "heir_sheltered"
             }
           }
         ]

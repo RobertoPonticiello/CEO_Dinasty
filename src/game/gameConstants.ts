@@ -77,6 +77,41 @@ export const TRAJECTORY_KEYS: TrajectoryKey[] = [
   'founder', 'corporate', 'leverage', 'reputation', 'ethical', 'heir',
 ];
 
+// ─── Memoria dinastica (successione) ─────────────────────────
+//
+// Le ISTITUZIONI costruite da una generazione sopravvivono alla persona:
+// family office, costituzione, fondazioni, reputazione del cognome.
+// Questi flag passano all'erede e fanno sì che le scelte strutturali di
+// una vita continuino a influenzare le carte della generazione dopo.
+
+export const DYNASTY_PERSISTENT_FLAGS: string[] = [
+  // governance & strutture
+  'family_office', 'family_constitution', 'family_council', 'family_governance',
+  'dynasty_charter', 'family_board', 'investment_committee', 'dynasty_scorecard',
+  'professional_wealth_management', 'external_ceo', 'dynastic_reserve',
+  'stewardship_policy', 'succession_culture',
+  // fondazioni & nome
+  'real_family_foundation', 'real_foundation', 'vanity_foundation',
+  'dynasty_respected', 'family_name_protected', 'family_propaganda',
+  'family_myth_honest', 'legacy_project', 'library_named_after',
+  // ombre che il cognome si porta dietro
+  'monopoly_position', 'regulatory_attention', 'public_backlash_privilege',
+  'opaque_tax_structure', 'overused_family_name', 'family_legal_war',
+];
+
+/** Flag della vecchia generazione che indicano un erede preparato. */
+export const HEIR_PREPARED_FLAGS: string[] = [
+  'heir_prepared', 'heir_operational_training', 'heir_financially_trained',
+  'heir_ethics_educated', 'next_heir_financial_training', 'heir_learns_tradeoffs',
+  'heir_understands_wealth', 'heir_learned_crisis', 'succession_rehearsed',
+];
+
+/** Flag della vecchia generazione che indicano un erede protetto/viziato. */
+export const HEIR_SHELTERED_FLAGS: string[] = [
+  'spoiled_heir', 'heir_sheltered', 'next_heir_sheltered',
+  'heir_kept_in_dark', 'heir_blind_inheritance', 'heir_as_symbol',
+];
+
 export const SOCIAL_CLASSES: Record<SocialClass, string> = {
   0: 'Sopravvivenza critica',
   1: 'Classe bassa',

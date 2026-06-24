@@ -12,9 +12,10 @@ import block16_variety_xl from '../content/dynasty_ceo_block_16_variety_xl.json'
 import block17_childhood_bonus from '../content/dynasty_ceo_block_17_childhood_bonus.json';
 import block18_adolescence_decline_bonus from '../content/dynasty_ceo_block_18_adolescence_decline_bonus.json';
 import block19_narrative_arcs from '../content/dynasty_ceo_block_19_narrative_arcs.json';
+import block20_consequences from '../content/dynasty_ceo_block_20_consequences.json';
 
 // Aggiungere nuovi bundle qui:
-const RAW_PACKS: unknown[] = [bundle01_10, block11_extensions, block12_encounters, block13_variety, block14_bonus_callbacks, block15_bonus_extended, block16_variety_xl, block17_childhood_bonus, block18_adolescence_decline_bonus, block19_narrative_arcs];
+const RAW_PACKS: unknown[] = [bundle01_10, block11_extensions, block12_encounters, block13_variety, block14_bonus_callbacks, block15_bonus_extended, block16_variety_xl, block17_childhood_bonus, block18_adolescence_decline_bonus, block19_narrative_arcs, block20_consequences];
 
 function isDev(): boolean {
   try {

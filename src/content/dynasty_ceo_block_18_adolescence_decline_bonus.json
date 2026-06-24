@@ -5,703 +5,1869 @@
   "title": "Blocco 18 - Adolescenza, declino e bonus rari",
   "description": "Riempie le fasi più trascurate del gioco: 12 schede adolescenza (14-18) per dare densità alla formazione del carattere, 8 schede declino (80+) per non lasciare gli ultimi anni vuoti, e 15 schede bonus rare attivate da combinazioni di flag/stat specifiche.",
   "cards": [
-
     {
       "id": "adol_first_party_01",
       "title": "La prima festa senza adulti",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence"],
-      "tags": ["adolescence", "social"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 14, "maxAge": 17 },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence"
+      ],
+      "tags": [
+        "adolescence",
+        "social"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 14,
+        "maxAge": 17
+      },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Casa di un compagno, genitori fuori per il weekend. Birra, musica troppo alta, qualcuno con erba in tasca. Hai 15 anni e non sai cosa farne di queste tre ore.",
       "choices": [
         {
           "id": "stay_lucid",
           "label": "Resti lucido, parli con tutti",
-          "effects": { "mentalHealth": 2, "skills": 1, "reputation": 1, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up2", "skills": "up", "reputation": "up", "time": "low" },
-          "flags": { "add": ["stayed_lucid_first_party"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "mentalHealth": 2,
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "stayed_lucid_first_party"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Stare lucidi quando tutti gli altri si ottundono è una skill che a 40 anni vale un consiglio d'amministrazione."
         },
         {
           "id": "try_everything",
           "label": "Provi tutto, ridendo",
-          "effects": { "mentalHealth": 1, "reputation": 1, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "risk": "medium", "time": "low" },
-          "flags": { "add": ["tried_everything_young"], "remove": [] }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "risk": "medium",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "tried_everything_young"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_career_choice_pressure_01",
       "title": "Liceo classico o scientifico",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "school"],
-      "tags": ["adolescence", "school", "foundation"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 14, "maxAge": 15 },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "school"
+      ],
+      "tags": [
+        "adolescence",
+        "school",
+        "foundation"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 14,
+        "maxAge": 15
+      },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Iscrizioni in chiusura. Tuo padre tifa scientifico, la nonna dice classico, tu non sai. La professoressa ti consiglia di fidarti del tuo stomaco.",
       "choices": [
         {
           "id": "choose_classico",
           "label": "Liceo classico",
-          "effects": { "skills": 2, "reputation": 1, "mentalHealth": -1, "patrimony": 0, "timeYears": 1 },
-          "preview": { "skills": "up2", "reputation": "up", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["did_classico"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "did_classico"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         },
         {
           "id": "choose_scientifico",
           "label": "Liceo scientifico",
-          "effects": { "skills": 2, "mentalHealth": 1, "patrimony": 0, "reputation": 0, "timeYears": 1 },
-          "preview": { "skills": "up2", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["did_scientifico"], "remove": [] },
-          "trajectoryEffects": { "founder": 1 }
+          "effects": {
+            "skills": 2,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "did_scientifico"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 1
+          }
         }
       ]
     },
-
     {
       "id": "adol_first_kiss_01",
       "title": "Il primo bacio",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence"],
-      "tags": ["adolescence", "romance"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 14, "maxAge": 17 },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "pool": [
+        "personal",
+        "adolescence"
+      ],
+      "tags": [
+        "adolescence",
+        "romance"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 14,
+        "maxAge": 17
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Lui (o lei) ti aspetta fuori scuola. Quattro mesi di sguardi, poi un pomeriggio di pioggia.",
       "choices": [
         {
           "id": "go_for_it",
           "label": "Ti lasci andare",
-          "effects": { "mentalHealth": 3, "reputation": 1, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["first_kiss_done"], "remove": [] }
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "first_kiss_done"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "hesitate_kiss",
           "label": "Esiti, perdi il momento",
-          "effects": { "mentalHealth": -2, "skills": 1, "reputation": 0, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down2", "skills": "up", "time": "low" },
-          "flags": { "add": ["missed_first_kiss"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "skills": 1,
+            "reputation": 0,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "missed_first_kiss"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_part_time_summer_01",
       "title": "Il lavoretto estivo",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "work"],
-      "tags": ["adolescence", "work", "money"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 15, "maxAge": 18 },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": 2, "maxOccurrences": 2, "priority": "C" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "work"
+      ],
+      "tags": [
+        "adolescence",
+        "work",
+        "money"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 15,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 2,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "Estate. Un bar di paese cerca camerieri per due mesi. Paga sotto il minimo, mance buone, sveglia alle 7.",
       "choices": [
         {
           "id": "take_summer_job",
           "label": "Accetti il lavoro",
-          "effects": { "patrimony": 4, "skills": 2, "mentalHealth": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "skills": "up2", "time": "low" },
-          "flags": { "add": ["did_summer_job"], "remove": [] },
+          "effects": {
+            "patrimony": 4,
+            "skills": 2,
+            "mentalHealth": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "did_summer_job"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Il primo lavoro a 16 anni insegna la differenza fra prezzo e valore in modo che la teoria non riuscirà mai."
         },
         {
           "id": "study_summer",
           "label": "Studi per recuperare",
-          "effects": { "skills": 1, "mentalHealth": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "skills": "up", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["studied_summer"], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "studied_summer"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_social_media_01",
       "title": "Il primo post virale",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "media"],
-      "tags": ["adolescence", "media", "reputation"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 14, "maxAge": 18 },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "media"
+      ],
+      "tags": [
+        "adolescence",
+        "media",
+        "reputation"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 14,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Un tuo video casuale ha 47.000 visualizzazioni in 24 ore. I commenti sono per metà entusiasti, per metà cattivi. La scuola domani.",
       "choices": [
         {
           "id": "keep_creating",
           "label": "Continui, ne fai un'abitudine",
-          "effects": { "mentalHealth": 1, "reputation": 2, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up", "reputation": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["teen_content_creator"], "remove": [] },
-          "trajectoryEffects": { "reputation": 1 }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "teen_content_creator"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "reputation": 1
+          }
         },
         {
           "id": "delete_post",
           "label": "Lo cancelli, vergognoso",
-          "effects": { "mentalHealth": -1, "skills": 1, "reputation": -1, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down", "skills": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["deleted_viral_post"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 1,
+            "reputation": -1,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "skills": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "deleted_viral_post"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_breakup_01",
       "title": "La fine della prima storia",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "romance"],
-      "tags": ["adolescence", "romance", "loss"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 15, "maxAge": 18, "flagsAny": ["first_kiss_done"] },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "romance"
+      ],
+      "tags": [
+        "adolescence",
+        "romance",
+        "loss"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 15,
+        "maxAge": 18,
+        "flagsAny": [
+          "first_kiss_done"
+        ]
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Tre messaggi per dirti che è finita. Lo sapevi da settimane, ma sentirlo scritto fa più male di quanto pensassi.",
       "choices": [
         {
           "id": "process_grief_teen",
           "label": "Pianti, ne parli con un amico",
-          "effects": { "mentalHealth": 2, "reputation": 0, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["processed_first_breakup"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 0,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "processed_first_breakup"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         },
         {
           "id": "bury_grief",
           "label": "Fai finta di niente, vai avanti",
-          "effects": { "mentalHealth": -2, "skills": 1, "reputation": 1, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down2", "skills": "up", "reputation": "up", "time": "low" },
-          "flags": { "add": ["buried_first_breakup"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "skills": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "buried_first_breakup"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_rebel_against_father_01",
       "title": "Lo scontro con tuo padre",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "family"],
-      "tags": ["adolescence", "family", "conflict"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 15, "maxAge": 18 },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "family"
+      ],
+      "tags": [
+        "adolescence",
+        "family",
+        "conflict"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 15,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Sei a tavola. Lui dice una cosa che ti fa scoppiare. Per la prima volta non abbassi gli occhi, gli rispondi a voce alta.",
       "choices": [
         {
           "id": "stand_ground_father",
           "label": "Difendi la tua posizione",
-          "effects": { "mentalHealth": 1, "reputation": 1, "skills": 2, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up2", "time": "low" },
-          "flags": { "add": ["confronted_father"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1, "founder": 1 }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "skills": 2,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "skills": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "confronted_father"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1,
+            "founder": 1
+          }
         },
         {
           "id": "apologize_to_father",
           "label": "Ti scusi, lasci stare",
-          "effects": { "mentalHealth": -2, "reputation": 0, "skills": 0, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down2", "time": "low" },
-          "flags": { "add": ["bowed_to_father"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "reputation": 0,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "bowed_to_father"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_failed_test_01",
       "title": "Bocciato alla maturità simulata",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "school"],
-      "tags": ["adolescence", "school", "failure"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 17, "maxAge": 18 },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "school"
+      ],
+      "tags": [
+        "adolescence",
+        "school",
+        "failure"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 17,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Simulazione di maturità. Hai studiato. Pensavi di andare bene. Voto sotto la sufficienza, davanti a tutti.",
       "choices": [
         {
           "id": "double_study",
           "label": "Tre mesi di studio matto",
-          "effects": { "skills": 3, "mentalHealth": -1, "reputation": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "skills": "up2", "mentalHealth": "down", "reputation": "up", "time": "low" },
-          "flags": { "add": ["recovered_from_school_failure"], "remove": [] },
-          "trajectoryEffects": { "founder": 1 },
+          "effects": {
+            "skills": 3,
+            "mentalHealth": -1,
+            "reputation": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "recovered_from_school_failure"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 1
+          },
           "educationalFeedback": "La capacità di rispondere a un primo fallimento misurabile predice la traiettoria adulta meglio dei voti pre-fallimento."
         },
         {
           "id": "give_up_school",
           "label": "Mollare, tanto è andata",
-          "effects": { "mentalHealth": -2, "skills": 0, "reputation": -1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down2", "reputation": "down", "time": "low" },
-          "flags": { "add": ["gave_up_after_failure"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "skills": 0,
+            "reputation": -1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "gave_up_after_failure"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_political_awakening_01",
       "title": "Il corteo per il clima",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "political"],
-      "tags": ["adolescence", "political", "moral"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 15, "maxAge": 18 },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "political"
+      ],
+      "tags": [
+        "adolescence",
+        "political",
+        "moral"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 15,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Venerdì mattina, corteo studentesco. La preside ha annunciato assenze ingiustificate per chi va.",
       "choices": [
         {
           "id": "join_march",
           "label": "Vai al corteo",
-          "effects": { "mentalHealth": 1, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["politically_active_teen"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "politically_active_teen"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          }
         },
         {
           "id": "skip_march",
           "label": "Vai a scuola, è solo retorica",
-          "effects": { "skills": 1, "mentalHealth": 0, "reputation": 0, "patrimony": 0, "timeYears": 0.1 },
-          "preview": { "skills": "up", "time": "low" },
-          "flags": { "add": ["political_skeptic_teen"], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 0,
+            "reputation": 0,
+            "patrimony": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "political_skeptic_teen"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "adol_friend_in_trouble_01",
       "title": "L'amico nei guai",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "moral"],
-      "tags": ["adolescence", "moral", "friendship"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 15, "maxAge": 18 },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "moral"
+      ],
+      "tags": [
+        "adolescence",
+        "moral",
+        "friendship"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 15,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Tuo migliore amico ti racconta che ha rubato qualcosa al supermercato per scommessa. Ora il padre lo sa e lo sta cercando.",
       "choices": [
         {
           "id": "hide_friend",
           "label": "Lo nascondi a casa tua",
-          "effects": { "mentalHealth": -1, "reputation": -1, "skills": 1, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down", "reputation": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["protected_friend_teen"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": -1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "reputation": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "protected_friend_teen"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         },
         {
           "id": "convince_to_confess",
           "label": "Lo convinci a confessare",
-          "effects": { "mentalHealth": 1, "reputation": 1, "skills": 2, "patrimony": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "skills": "up2", "time": "low" },
-          "flags": { "add": ["uni_friend_bonded"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "skills": 2,
+            "patrimony": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "skills": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "uni_friend_bonded"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          }
         }
       ]
     },
-
     {
       "id": "adol_driving_license_01",
       "title": "La patente al primo colpo",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence"],
-      "tags": ["adolescence", "milestone"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 17, "maxAge": 18 },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "pool": [
+        "personal",
+        "adolescence"
+      ],
+      "tags": [
+        "adolescence",
+        "milestone"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 17,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Esame di guida. Le mani sudate, l'istruttore con la matita sul foglio. Tre minuti d'esame valgono mille ore di lezioni.",
       "choices": [
         {
           "id": "pass_calmly",
           "label": "Ti concentri e passi",
-          "effects": { "mentalHealth": 2, "skills": 2, "reputation": 0, "patrimony": -1, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "skills": "up2", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["got_license_first_try"], "remove": [] }
+          "effects": {
+            "mentalHealth": 2,
+            "skills": 2,
+            "reputation": 0,
+            "patrimony": -1,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up2",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "got_license_first_try"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "panic_fail",
           "label": "Vai in panico, bocciato",
-          "effects": { "mentalHealth": -2, "skills": 1, "patrimony": -2, "reputation": -1, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down2", "patrimony": "down", "skills": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["failed_license_first"], "remove": [] },
+          "effects": {
+            "mentalHealth": -2,
+            "skills": 1,
+            "patrimony": -2,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "patrimony": "down",
+            "skills": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "failed_license_first"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Le bocciature alla guida insegnano una verità che il liceo non insegna: a volte sapere non basta, bisogna anche reggere la pressione."
         }
       ]
     },
-
     {
       "id": "adol_choose_university_01",
       "title": "La domanda di ammissione",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "adol_formation",
       "beat": "self",
-      "pool": ["personal", "adolescence", "school"],
-      "tags": ["adolescence", "school", "future"],
-      "lifePhases": ["adolescence"],
-      "statusRequired": ["student"],
-      "requirements": { "minAge": 17, "maxAge": 18 },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "adolescence",
+        "school"
+      ],
+      "tags": [
+        "adolescence",
+        "school",
+        "future"
+      ],
+      "lifePhases": [
+        "adolescence"
+      ],
+      "statusRequired": [
+        "student"
+      ],
+      "requirements": {
+        "minAge": 17,
+        "maxAge": 18
+      },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Domanda di iscrizione universitaria. La famiglia spinge per una facoltà solida. Tu hai in mano i pieghevoli di Ingegneria ed Economia. Oppure salti tutto e inizi a lavorare adesso.",
       "choices": [
         {
           "id": "go_university",
           "label": "Iscriviti, fai un percorso lungo",
-          "effects": { "skills": 3, "patrimony": -3, "reputation": 1, "mentalHealth": 0, "timeYears": 0.5 },
-          "preview": { "skills": "up2", "patrimony": "down", "reputation": "up", "time": "low" },
-          "flags": { "add": ["uni_engineering", "uni_economics"], "remove": [] },
-          "trajectoryEffects": { "founder": 1, "corporate": 1 }
+          "effects": {
+            "skills": 3,
+            "patrimony": -3,
+            "reputation": 1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "went_university"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 1,
+            "corporate": 1
+          }
         },
         {
           "id": "skip_university",
           "label": "Salti l'università, inizi a lavorare",
-          "effects": { "patrimony": 4, "skills": 1, "reputation": -2, "mentalHealth": -1, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "skills": "up", "reputation": "down2", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["skipped_university"], "remove": [] }
+          "effects": {
+            "patrimony": 4,
+            "skills": 1,
+            "reputation": -2,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "skipped_university"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "decline_lucid_morning_01",
       "title": "Una mattina lucida, a 82 anni",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "self",
-      "pool": ["personal", "decline"],
-      "tags": ["decline", "old_age", "memory"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired", "investor"],
-      "requirements": { "minAge": 80 },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": 3, "maxOccurrences": 3, "priority": "B" },
+      "pool": [
+        "personal",
+        "decline"
+      ],
+      "tags": [
+        "decline",
+        "old_age",
+        "memory"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 80
+      },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 3,
+        "maxOccurrences": 3,
+        "priority": "B"
+      },
       "text": "Ti svegli, e oggi sei completamente lucido. Ti ricordi tutto: i nomi, le date, gli odori. È raro, ormai. Sai che durerà poche ore.",
       "choices": [
         {
           "id": "call_someone_important",
           "label": "Chiami qualcuno a cui devi parlare",
-          "effects": { "mentalHealth": 4, "reputation": 1, "skills": 0, "patrimony": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["used_lucid_morning"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2, "heir": 1 },
+          "effects": {
+            "mentalHealth": 4,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "used_lucid_morning"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2,
+            "heir": 1
+          },
           "educationalFeedback": "Le finestre di lucidità in vecchiaia sono come finestre di liquidità: si capiscono solo quando si è già perso il momento."
         },
         {
           "id": "write_memory_decline",
           "label": "Scrivi un ricordo prima che sfumi",
-          "effects": { "mentalHealth": 3, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["wrote_lucid_memory"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "mentalHealth": 3,
+            "skills": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "wrote_lucid_memory"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         }
       ]
     },
-
     {
       "id": "decline_old_employee_visit_01",
       "title": "Il vecchio dipendente che torna",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "callback",
-      "pool": ["personal", "decline", "callback"],
-      "tags": ["decline", "old_age", "callback"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired"],
+      "pool": [
+        "personal",
+        "decline",
+        "callback"
+      ],
+      "tags": [
+        "decline",
+        "old_age",
+        "callback"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired"
+      ],
       "requirements": {
         "minAge": 80,
-        "flagsAny": ["retained_key_employee", "honored_old_teacher", "gave_eulogy_for_mentor"]
+        "flagsAny": [
+          "retained_key_employee",
+          "honored_old_teacher",
+          "gave_eulogy_for_mentor"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 18,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Bussa alla porta una donna sessantenne. « Lei non si ricorderà di me. Sono Anna. Lavoravo nel suo ufficio. Volevo solo dirle che siamo riusciti grazie a quella conversazione del 1994. »",
       "choices": [
         {
           "id": "invite_anna_in",
           "label": "La inviti a entrare",
-          "effects": { "mentalHealth": 5, "reputation": 1, "skills": 0, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["received_old_thanks"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 }
+          "effects": {
+            "mentalHealth": 5,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "received_old_thanks"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          }
         },
         {
           "id": "polite_dismiss",
           "label": "Le sorridi, la congedi gentile",
-          "effects": { "mentalHealth": 1, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "decline_winter_solitude_01",
       "title": "Inverno solo",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "self",
-      "pool": ["personal", "decline"],
-      "tags": ["decline", "old_age", "solitude"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired", "investor"],
-      "requirements": { "minAge": 82 },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": 3, "maxOccurrences": 3, "priority": "C" },
+      "pool": [
+        "personal",
+        "decline"
+      ],
+      "tags": [
+        "decline",
+        "old_age",
+        "solitude"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 82
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 3,
+        "maxOccurrences": 3,
+        "priority": "C"
+      },
       "text": "Le feste sono passate, le visite anche. Mese di gennaio, casa silenziosa, finestre chiuse. La tentazione di chiudere anche la mente.",
       "choices": [
         {
           "id": "fight_solitude",
           "label": "Esci ogni mattina, anche al freddo",
-          "effects": { "mentalHealth": 2, "skills": 1, "reputation": 1, "patrimony": -1, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "skills": "up", "reputation": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["fought_winter_solitude"], "remove": [] },
+          "effects": {
+            "mentalHealth": 2,
+            "skills": 1,
+            "reputation": 1,
+            "patrimony": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "fought_winter_solitude"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Il movimento giornaliero in vecchiaia è il singolo fattore che predice meglio la sopravvivenza dopo gli 80."
         },
         {
           "id": "surrender_solitude",
           "label": "Resti in poltrona",
-          "effects": { "mentalHealth": -3, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down2", "time": "low" },
-          "flags": { "add": ["surrendered_winter"], "remove": [] }
+          "effects": {
+            "mentalHealth": -3,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "surrendered_winter"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "decline_great_grandchild_01",
       "title": "Il primo bisnipote",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "self",
-      "pool": ["personal", "decline", "family"],
-      "tags": ["decline", "old_age", "family"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired", "investor"],
-      "requirements": { "minAge": 80, "hasHeir": true },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "pool": [
+        "personal",
+        "decline",
+        "family"
+      ],
+      "tags": [
+        "decline",
+        "old_age",
+        "family"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 80,
+        "hasHeir": true
+      },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Te lo mettono in braccio. Pesa nulla. Tu hai conosciuto tre generazioni di questa famiglia, e adesso ne tieni una quarta.",
       "choices": [
         {
           "id": "whisper_to_baby",
           "label": "Gli sussurri un consiglio",
-          "effects": { "mentalHealth": 5, "reputation": 1, "skills": 0, "patrimony": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["blessed_great_grandchild"], "remove": [] },
-          "trajectoryEffects": { "heir": 3, "ethical": 1 }
+          "effects": {
+            "mentalHealth": 5,
+            "reputation": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "blessed_great_grandchild"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "heir": 3,
+            "ethical": 1
+          }
         },
         {
           "id": "just_hold_baby",
           "label": "Lo tieni in silenzio",
-          "effects": { "mentalHealth": 4, "patrimony": 0, "skills": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["held_great_grandchild"], "remove": [] },
-          "trajectoryEffects": { "heir": 2 }
+          "effects": {
+            "mentalHealth": 4,
+            "patrimony": 0,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "held_great_grandchild"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "heir": 2
+          }
         }
       ]
     },
-
     {
       "id": "decline_lawyer_visit_01",
       "title": "L'avvocato che porta carte",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "self",
-      "pool": ["personal", "decline"],
-      "tags": ["decline", "succession", "legal"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired", "investor"],
-      "requirements": { "minAge": 82 },
+      "pool": [
+        "personal",
+        "decline"
+      ],
+      "tags": [
+        "decline",
+        "succession",
+        "legal"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 82
+      },
       "weight": {
         "base": 5,
         "modifiers": [
-          { "type": "stat", "add": 3, "condition": { "stat": "patrimony", "operator": ">=", "value": 60 } }
+          {
+            "type": "stat",
+            "add": 3,
+            "condition": {
+              "stat": "patrimony",
+              "operator": ">=",
+              "value": 60
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 5, "maxOccurrences": 2, "priority": "B" },
+      "limits": {
+        "cooldownYears": 5,
+        "maxOccurrences": 2,
+        "priority": "B"
+      },
       "text": "Il tuo avvocato porta un fascicolo. Cose pratiche: deleghe sanitarie, testamento aggiornato, donazioni programmate. Niente di emotivo, ma tutto.",
       "choices": [
         {
           "id": "sign_everything",
           "label": "Firmi tutto in un pomeriggio",
-          "effects": { "mentalHealth": 2, "reputation": 0, "skills": 1, "patrimony": -2, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "skills": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["finalized_legal_affairs"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2, "heir": 1 }
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": 0,
+            "skills": 1,
+            "patrimony": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "finalized_legal_affairs"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2,
+            "heir": 1
+          }
         },
         {
           "id": "postpone_signing",
           "label": "Rimandi, hai bisogno di pensarci",
-          "effects": { "mentalHealth": -1, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["postponed_succession_docs"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "postponed_succession_docs"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "decline_garden_chair_01",
       "title": "La sedia in giardino",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "self",
-      "pool": ["personal", "decline"],
-      "tags": ["decline", "old_age", "peace"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired", "investor"],
-      "requirements": { "minAge": 80 },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": 2, "maxOccurrences": 5, "priority": "C" },
+      "pool": [
+        "personal",
+        "decline"
+      ],
+      "tags": [
+        "decline",
+        "old_age",
+        "peace"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 80
+      },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 2,
+        "maxOccurrences": 5,
+        "priority": "C"
+      },
       "text": "Maggio. Una sedia, il sole obliquo, un caffè freddo. Per tre ore non pensi a niente. Non ti ricordi quando è successo l'ultima volta.",
       "choices": [
         {
           "id": "just_be",
           "label": "Lasci passare il pomeriggio",
-          "effects": { "mentalHealth": 3, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 3,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         },
         {
           "id": "force_productivity",
           "label": "Ti alzi, hai cose da fare",
-          "effects": { "mentalHealth": -2, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "down2", "time": "low" },
-          "flags": { "add": ["restless_in_old_age"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "restless_in_old_age"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "decline_last_pet_01",
       "title": "Il gatto sotto la sedia",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "decline_quiet",
       "beat": "self",
-      "pool": ["personal", "decline"],
-      "tags": ["decline", "old_age", "pet"],
-      "lifePhases": ["decline"],
-      "statusRequired": ["retired", "investor"],
-      "requirements": { "minAge": 80 },
+      "pool": [
+        "personal",
+        "decline"
+      ],
+      "tags": [
+        "decline",
+        "old_age",
+        "pet"
+      ],
+      "lifePhases": [
+        "decline"
+      ],
+      "statusRequired": [
+        "retired",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 80
+      },
       "weight": {
         "base": 3,
         "modifiers": [
-          { "type": "flag", "add": 4, "condition": { "flag": "adopted_pet" } }
+          {
+            "type": "flag",
+            "add": 4,
+            "condition": {
+              "flag": "adopted_pet"
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Il gatto che hai adottato a 60 anni è vecchio quanto te in proporzione. Si è messo sotto la tua sedia, dorme. Sai che non si sveglierà.",
       "choices": [
         {
           "id": "let_him_go_pet",
           "label": "Lo lasci andare, gli accarezzi il muso",
-          "effects": { "mentalHealth": -1, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["pet_died_with_dignity"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "pet_died_with_dignity"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Accompagnare un essere vivente al confine senza disturbarlo è un esercizio che le vite indaffarate raramente concedono."
         },
         {
           "id": "rush_to_vet",
           "label": "Corri dal veterinario",
-          "effects": { "mentalHealth": -2, "patrimony": -2, "skills": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down2", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["tried_to_save_pet"], "remove": [] }
+          "effects": {
+            "mentalHealth": -2,
+            "patrimony": -2,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "tried_to_save_pet"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_old_classmate_reunion_01",
       "title": "Riunione di classe a 30 anni di distanza",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_callback",
       "beat": "callback",
-      "pool": ["personal", "bonus", "callback"],
-      "tags": ["friendship", "callback", "memory"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor", "retired"],
+      "pool": [
+        "personal",
+        "bonus",
+        "callback"
+      ],
+      "tags": [
+        "friendship",
+        "callback",
+        "memory"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
       "requirements": {
         "minAge": 48,
-        "flagsAny": ["did_classico", "did_scientifico", "did_technical_school", "uni_engineering", "uni_economics", "uni_humanities"]
+        "flagsAny": [
+          "did_classico",
+          "did_scientifico",
+          "went_university"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 18,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Un messaggio di gruppo che non sentivi da decenni: « Quest'anno facciamo la rimpatriata? Trent'anni sono troppi. » Quaranta nomi nella chat, metà non li ricordi.",
       "choices": [
         {
           "id": "go_reunion",
           "label": "Vai, anche se ti scoccia",
-          "effects": { "mentalHealth": 3, "reputation": 0, "skills": 1, "patrimony": -1, "timeYears": 0.2 },
-          "preview": { "mentalHealth": "up2", "skills": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["went_to_reunion"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 0,
+            "skills": 1,
+            "patrimony": -1,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "went_to_reunion"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Le riunioni di classe a metà vita sono come specchi obliqui: mostrano traiettorie che non sapevi di confrontare."
         },
         {
           "id": "skip_reunion",
           "label": "Trovi una scusa",
-          "effects": { "mentalHealth": -1, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down", "skills": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_employee_betrayal_01",
       "title": "Il braccio destro ti ha venduto",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_work",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "betrayal", "moral"],
-      "lifePhases": ["consolidation"],
-      "statusRequired": ["founder", "ceo", "executive"],
-      "requirements": { "minAge": 45, "minPatrimony": 55, "minReputation": 6 },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 12, "maxOccurrences": 1, "priority": "A" },
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "betrayal",
+        "moral"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive"
+      ],
+      "requirements": {
+        "minAge": 45,
+        "minPatrimony": 55,
+        "minReputation": 6
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 12,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "speaker": "Consulente esterno",
       "role": "Indagine interna chiusa",
       "palette": "ink",
@@ -710,487 +1876,1321 @@
         {
           "id": "fire_publicly",
           "label": "Lo licenzi e fai causa",
-          "effects": { "patrimony": -4, "reputation": 1, "mentalHealth": -3, "skills": 1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "reputation": "up", "mentalHealth": "down2", "skills": "up", "time": "low" },
-          "flags": { "add": ["sued_betrayer"], "remove": [] }
+          "effects": {
+            "patrimony": -4,
+            "reputation": 1,
+            "mentalHealth": -3,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "mentalHealth": "down2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "sued_betrayer"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "let_him_leave_quiet",
           "label": "Lo lasci andare in silenzio",
-          "effects": { "reputation": -1, "mentalHealth": -2, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "reputation": "down", "mentalHealth": "down2", "skills": "up", "time": "low" },
-          "flags": { "add": ["quiet_betrayal"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 },
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": -2,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "down2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "quiet_betrayal"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
           "educationalFeedback": "Le punizioni pubbliche soddisfano, ma raramente cambiano il comportamento futuro di chi ha tradito."
         }
       ]
     },
-
     {
       "id": "bonus_v18_unexpected_inheritance_01",
       "title": "Lo zio che non vedevi",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_finance",
       "beat": "self",
-      "pool": ["personal", "bonus", "family"],
-      "tags": ["family", "inheritance"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo"],
-      "requirements": { "minAge": 35, "maxAge": 60 },
-      "weight": { "base": 2, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "pool": [
+        "personal",
+        "bonus",
+        "family"
+      ],
+      "tags": [
+        "family",
+        "inheritance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "minAge": 35,
+        "maxAge": 60
+      },
+      "weight": {
+        "base": 2,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Una notaia ti scrive. Tuo zio paterno, che vedevi solo a Natale fino ai 15 anni, è morto. Ti ha lasciato una somma. Niente di colossale, ma niente di simbolico.",
       "choices": [
         {
           "id": "invest_inheritance",
           "label": "Investi tutto a lungo termine",
-          "effects": { "patrimony": 9, "skills": 1, "reputation": 0, "mentalHealth": 1, "timeYears": 0.5 },
-          "preview": { "patrimony": "up2", "skills": "up", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["invested_inheritance"], "remove": [] },
-          "trajectoryEffects": { "corporate": 1 },
+          "effects": {
+            "patrimony": 9,
+            "skills": 1,
+            "reputation": 0,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "invested_inheritance"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "corporate": 1
+          },
           "educationalFeedback": "L'eredità inattesa è la peggior peggio per il consumismo: lo sai che non era tua, quindi la spendi come non lo fosse."
         },
         {
           "id": "splurge_inheritance",
           "label": "Te la godi: viaggio, auto, ristorante",
-          "effects": { "patrimony": 2, "mentalHealth": 3, "reputation": 1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "mentalHealth": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["splurged_inheritance"], "remove": [] }
+          "effects": {
+            "patrimony": 2,
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "splurged_inheritance"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_health_routine_01",
       "title": "Il personal trainer scientifico",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_life",
       "beat": "self",
-      "pool": ["personal", "bonus", "health"],
-      "tags": ["health", "lifestyle"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
-      "requirements": { "minAge": 40, "minPatrimony": 40 },
+      "pool": [
+        "personal",
+        "bonus",
+        "health"
+      ],
+      "tags": [
+        "health",
+        "lifestyle"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 40,
+        "minPatrimony": 40
+      },
       "weight": {
         "base": 3,
         "modifiers": [
-          { "type": "stat", "add": 4, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 5 } }
+          {
+            "type": "stat",
+            "add": 4,
+            "condition": {
+              "stat": "mentalHealth",
+              "operator": "<=",
+              "value": 5
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "C" },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Un trainer con PhD ti propone un programma personalizzato basato su esami del sangue, sonno, micronutrienti. Costa caro, ma è seria. Niente miracoli, solo metodo.",
       "choices": [
         {
           "id": "commit_to_program",
           "label": "Aderisci per 12 mesi",
-          "effects": { "patrimony": -8, "mentalHealth": 4, "skills": 1, "reputation": 0, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["did_health_protocol"], "remove": ["burnout_risk"] },
+          "effects": {
+            "patrimony": -8,
+            "mentalHealth": 4,
+            "skills": 1,
+            "reputation": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "did_health_protocol"
+            ],
+            "remove": [
+              "burnout_risk"
+            ]
+          },
           "educationalFeedback": "Investire in salute a 45 anni è una delle pochissime cose che ha rendimento composto certo: ogni anno guadagnato ne porta in dote altri."
         },
         {
           "id": "diy_health",
           "label": "Fai da te, è uguale",
-          "effects": { "patrimony": 0, "mentalHealth": 0, "skills": 0, "reputation": 0, "timeYears": 0.2 },
-          "preview": { "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "patrimony": 0,
+            "mentalHealth": 0,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_first_assistant_01",
       "title": "Il primo assistente personale",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_work",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "milestone", "lifestyle"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["founder", "ceo", "executive"],
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "milestone",
+        "lifestyle"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive"
+      ],
       "requirements": {
-        "minPatrimony": 40, "minAge": 35,
-        "flagsNone": ["hired_first_assistant"]
+        "minPatrimony": 40,
+        "minAge": 35,
+        "flagsNone": [
+          "hired_first_assistant"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "text": "Tre candidati per il tuo primo assistente personale. Tutti competenti, agende diverse. Una scelta che impatta i prossimi cinque anni della tua vita più di un comitato strategico.",
       "choices": [
         {
           "id": "hire_efficient",
           "label": "Assumi quella efficiente e fredda",
-          "effects": { "patrimony": -3, "skills": 2, "reputation": 1, "mentalHealth": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "skills": "up2", "reputation": "up", "time": "low" },
-          "flags": { "add": ["hired_first_assistant", "efficient_assistant"], "remove": [] }
+          "effects": {
+            "patrimony": -3,
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up2",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "hired_first_assistant",
+              "efficient_assistant"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "hire_warm",
           "label": "Assumi quello empatico, più lento",
-          "effects": { "patrimony": -2, "mentalHealth": 2, "reputation": 1, "skills": 1, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["hired_first_assistant", "warm_assistant"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": 2,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "hired_first_assistant",
+              "warm_assistant"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_callback_lucid_voicemail_01",
       "title": "La segreteria di tua madre",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_callback",
       "beat": "callback",
-      "pool": ["personal", "bonus", "callback"],
-      "tags": ["family", "callback", "memory"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor", "retired"],
+      "pool": [
+        "personal",
+        "bonus",
+        "callback"
+      ],
+      "tags": [
+        "family",
+        "callback",
+        "memory"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
       "requirements": {
         "minAge": 55,
-        "flagsAll": ["honored_aging_parent"]
+        "flagsAll": [
+          "honored_aging_parent"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Tua madre è morta da un anno. Trovi una segreteria salvata sul vecchio telefono: « Non lo dimenticherò mai cosa hai fatto per me. Sei stato il mio figlio. » Lucida. Tre mesi prima della fine.",
       "choices": [
         {
           "id": "save_voicemail",
           "label": "Salvi il file, lo ascolti spesso",
-          "effects": { "mentalHealth": 4, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["kept_mother_voicemail"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2, "heir": 1 }
+          "effects": {
+            "mentalHealth": 4,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "kept_mother_voicemail"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2,
+            "heir": 1
+          }
         },
         {
           "id": "delete_voicemail",
           "label": "La cancelli, fa troppo male",
-          "effects": { "mentalHealth": -1, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["deleted_mother_voicemail"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "deleted_mother_voicemail"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_old_software_works_01",
       "title": "Il codice che gira ancora",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_callback",
       "beat": "callback",
-      "pool": ["personal", "bonus", "callback"],
-      "tags": ["work", "callback", "tech"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["executive", "founder", "ceo", "investor", "retired"],
+      "pool": [
+        "personal",
+        "bonus",
+        "callback"
+      ],
+      "tags": [
+        "work",
+        "callback",
+        "tech"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
       "requirements": {
         "minAge": 55,
-        "flagsAny": ["uni_engineering", "did_open_source", "startup_founded"]
+        "flagsAny": [
+          "went_university",
+          "oss_maintainer",
+          "startup_founded"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 18,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Una mail da uno sconosciuto: « Sto manutenendo un sistema ospedaliero che usa una libreria che ha scritto lei nel 1998. Funziona ancora perfettamente. Volevo solo dirglielo. »",
       "choices": [
         {
           "id": "reply_warmly",
           "label": "Rispondi con orgoglio",
-          "effects": { "mentalHealth": 4, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["legacy_code_recognized"], "remove": [] },
-          "trajectoryEffects": { "founder": 1, "ethical": 1 },
+          "effects": {
+            "mentalHealth": 4,
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "legacy_code_recognized"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 1,
+            "ethical": 1
+          },
           "educationalFeedback": "Il codice che resta è il monumento più sottovalutato che lasci un tecnico al mondo."
         },
         {
           "id": "polite_short_reply",
           "label": "Una riga di ringraziamento",
-          "effects": { "mentalHealth": 1, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_secret_admirer_01",
       "title": "La biografia non autorizzata, capitolo 7",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_callback",
       "beat": "callback",
-      "pool": ["bonus", "callback", "reputation"],
-      "tags": ["reputation", "callback", "media"],
-      "lifePhases": ["legacy"],
-      "statusRequired": ["ceo", "investor", "public_figure", "retired"],
+      "pool": [
+        "bonus",
+        "callback",
+        "reputation"
+      ],
+      "tags": [
+        "reputation",
+        "callback",
+        "media"
+      ],
+      "lifePhases": [
+        "legacy"
+      ],
+      "statusRequired": [
+        "ceo",
+        "investor",
+        "public_figure",
+        "retired"
+      ],
       "requirements": {
         "minAge": 65,
         "minReputation": 7,
-        "flagsAny": ["wrote_memoir_truth", "wrote_memoir_legend", "honest_radio_interview"]
+        "flagsAny": [
+          "wrote_memoir_truth",
+          "wrote_memoir_legend",
+          "honest_radio_interview"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 99, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 18,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 99,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Un giovane biografo ha pubblicato un capitolo su di te. È onesto, severo, anche brutale in tre passaggi. Ma c'è una nota a piè di pagina: « Senza di lui, non avrei avuto il coraggio di fare il mio mestiere. »",
       "choices": [
         {
           "id": "embrace_biography",
           "label": "Lo chiami, gli proponi un caffè",
-          "effects": { "mentalHealth": 3, "reputation": 2, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "reputation": "up2", "skills": "up", "time": "low" },
-          "flags": { "add": ["mentored_biographer"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2, "reputation": 2 }
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 2,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up2",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "mentored_biographer"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2,
+            "reputation": 2
+          }
         },
         {
           "id": "silent_pride",
           "label": "Sorridi, non gli scrivi",
-          "effects": { "mentalHealth": 2, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "skills": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 2,
+            "skills": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_first_employee_returns_01",
       "title": "Il primo dipendente bussa, vent'anni dopo",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_callback",
       "beat": "callback",
-      "pool": ["work", "bonus", "callback"],
-      "tags": ["work", "callback", "loyalty"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["founder", "ceo", "investor", "executive", "retired"],
+      "pool": [
+        "work",
+        "bonus",
+        "callback"
+      ],
+      "tags": [
+        "work",
+        "callback",
+        "loyalty"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "investor",
+        "executive",
+        "retired"
+      ],
       "requirements": {
         "minAge": 55,
-        "flagsAny": ["startup_founded", "bootstrapped_company", "retained_key_employee"]
+        "flagsAny": [
+          "startup_founded",
+          "bootstrapped_company",
+          "retained_key_employee"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 18,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Una sessantenne sale i tuoi gradini. È la prima persona che hai mai assunto. La pagasti poco, lavorò tanto, se ne andò bene. Ora porta una scatola di vecchie foto.",
       "choices": [
         {
           "id": "reminisce_employee",
           "label": "Spendete un pomeriggio sulle foto",
-          "effects": { "mentalHealth": 4, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["honored_first_employee"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 }
+          "effects": {
+            "mentalHealth": 4,
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "honored_first_employee"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          }
         },
         {
           "id": "polite_thanks_employee",
           "label": "Accetti la scatola, dieci minuti",
-          "effects": { "mentalHealth": 1, "reputation": 0, "patrimony": 0, "skills": 0, "timeYears": 0.1 },
-          "preview": { "mentalHealth": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 0,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_quiet_quitting_01",
       "title": "La voglia di smettere",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_work",
       "beat": "self",
-      "pool": ["work", "bonus"],
-      "tags": ["work", "burnout", "career"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager"],
-      "requirements": { "minAge": 30, "maxAge": 50 },
+      "pool": [
+        "work",
+        "bonus"
+      ],
+      "tags": [
+        "work",
+        "burnout",
+        "career"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "minAge": 30,
+        "maxAge": 50
+      },
       "weight": {
         "base": 3,
         "modifiers": [
-          { "type": "stat", "add": 5, "condition": { "stat": "mentalHealth", "operator": "<=", "value": 3 } }
+          {
+            "type": "stat",
+            "add": 5,
+            "condition": {
+              "stat": "mentalHealth",
+              "operator": "<=",
+              "value": 3
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "B" },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 2,
+        "priority": "B"
+      },
       "text": "Mercoledì mattina. La riunione che si poteva fare via mail. Per la prima volta capisci cosa significa « quiet quitting »: continui a essere pagato, ma hai smesso di esserci.",
       "choices": [
         {
           "id": "actually_quit",
           "label": "Te ne vai, dai 60 giorni",
-          "effects": { "patrimony": -4, "mentalHealth": 4, "skills": 1, "reputation": -1, "timeYears": 0.5 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "skills": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["quit_for_sanity"], "remove": ["burnout_risk"] },
+          "effects": {
+            "patrimony": -4,
+            "mentalHealth": 4,
+            "skills": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "quit_for_sanity"
+            ],
+            "remove": [
+              "burnout_risk"
+            ]
+          },
           "statusSet": "unemployed",
-          "trajectoryEffects": { "ethical": 1 }
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         },
         {
           "id": "coast_quiet",
           "label": "Resti, ma stacchi alle 17:30",
-          "effects": { "mentalHealth": 1, "skills": 0, "reputation": -1, "patrimony": 1, "timeYears": 1 },
-          "preview": { "mentalHealth": "up", "reputation": "down", "patrimony": "up", "time": "low" },
-          "flags": { "add": ["doing_quiet_quitting"], "remove": [] }
+          "effects": {
+            "mentalHealth": 1,
+            "skills": 0,
+            "reputation": -1,
+            "patrimony": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "doing_quiet_quitting"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_donation_request_01",
       "title": "La fondazione bussa",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_life",
       "beat": "self",
-      "pool": ["bonus", "charity"],
-      "tags": ["charity", "moral", "reputation"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["executive", "founder", "ceo", "investor"],
-      "requirements": { "minAge": 50, "minPatrimony": 65 },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 7, "maxOccurrences": 2, "priority": "C" },
+      "pool": [
+        "bonus",
+        "charity"
+      ],
+      "tags": [
+        "charity",
+        "moral",
+        "reputation"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "minAge": 50,
+        "minPatrimony": 65
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 7,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "Una fondazione antica chiede una donazione importante. Ti propongono il tuo nome su un'ala dell'edificio. Il direttore ti guarda come se la cifra fosse già concordata.",
       "choices": [
         {
           "id": "donate_with_name",
           "label": "Doni con il nome sull'ala",
-          "effects": { "patrimony": -15, "reputation": 3, "mentalHealth": 1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down2", "reputation": "up2", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["named_wing_donor"], "remove": [] },
-          "trajectoryEffects": { "reputation": 2 }
+          "effects": {
+            "patrimony": -15,
+            "reputation": 3,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "reputation": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "named_wing_donor"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "reputation": 2
+          }
         },
         {
           "id": "donate_anonymous",
           "label": "Doni anonimamente",
-          "effects": { "patrimony": -12, "mentalHealth": 3, "reputation": 0, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down2", "mentalHealth": "up2", "time": "low" },
-          "flags": { "add": ["silent_giver", "anonymous_major_donor"], "remove": [] },
-          "trajectoryEffects": { "ethical": 3 },
+          "effects": {
+            "patrimony": -12,
+            "mentalHealth": 3,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "silent_giver",
+              "anonymous_major_donor"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 3
+          },
           "educationalFeedback": "Donare senza ricevere riconoscimento è il sintomo più affidabile di chi ha capito che la reputazione è già satura."
         }
       ]
     },
-
     {
       "id": "bonus_v18_lottery_temptation_01",
       "title": "Il jackpot da 80 milioni",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_life",
       "beat": "self",
-      "pool": ["personal", "bonus", "humor"],
-      "tags": ["personal", "humor", "money"],
-      "lifePhases": ["formation", "building", "consolidation"],
-      "statusRequired": ["student", "unemployed", "employee", "manager"],
-      "requirements": { "maxPatrimony": 40 },
-      "weight": { "base": 2, "modifiers": [] },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "C" },
+      "pool": [
+        "personal",
+        "bonus",
+        "humor"
+      ],
+      "tags": [
+        "personal",
+        "humor",
+        "money"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "maxPatrimony": 40
+      },
+      "weight": {
+        "base": 2,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "I giornali parlano di un jackpot da 80 milioni. Compri un biglietto al bar. La probabilità di vincita è 1 su 622 milioni. Lo sai, ma compri lo stesso.",
       "choices": [
         {
           "id": "buy_one_ticket",
           "label": "Un biglietto, una caffè, basta così",
-          "effects": { "patrimony": -1, "mentalHealth": 1, "skills": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "patrimony": "down", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["bought_lottery_ticket"], "remove": [] }
+          "effects": {
+            "patrimony": -1,
+            "mentalHealth": 1,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "bought_lottery_ticket"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "buy_many_tickets",
           "label": "Cento biglietti, finalmente è il tuo turno",
-          "effects": { "patrimony": -3, "mentalHealth": -1, "skills": -1, "reputation": -1, "timeYears": 0.1 },
-          "preview": { "patrimony": "down", "mentalHealth": "down", "skills": "down", "reputation": "down", "time": "low" },
-          "flags": { "add": ["compulsive_lottery"], "remove": [] },
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "skills": -1,
+            "reputation": -1,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "skills": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "compulsive_lottery"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Il numero di biglietti comprati raddoppia l'aspettativa di perdita, non triplica le chance: l'aritmetica è una scienza triste."
         }
       ]
     },
-
     {
       "id": "bonus_v18_journalism_intern_01",
       "title": "Lo stagista del Sole 24 Ore",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_work",
       "beat": "self",
-      "pool": ["work", "bonus", "media"],
-      "tags": ["work", "media", "mentor"],
-      "lifePhases": ["consolidation"],
-      "statusRequired": ["founder", "ceo", "executive", "investor", "public_figure"],
-      "requirements": { "minAge": 50, "minReputation": 6 },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 5, "maxOccurrences": 2, "priority": "C" },
+      "pool": [
+        "work",
+        "bonus",
+        "media"
+      ],
+      "tags": [
+        "work",
+        "media",
+        "mentor"
+      ],
+      "lifePhases": [
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive",
+        "investor",
+        "public_figure"
+      ],
+      "requirements": {
+        "minAge": 50,
+        "minReputation": 6
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 5,
+        "maxOccurrences": 2,
+        "priority": "C"
+      },
       "text": "Una ragazza di 22 anni, stagista, ti scrive: « Sto preparando un articolo sui CEO che non parlano alla stampa. Le faccio cinque domande veloci? » Nessuno l'ha mandata: si è candidata da sola.",
       "choices": [
         {
           "id": "answer_intern_fully",
           "label": "Le dedichi un'ora vera",
-          "effects": { "patrimony": -1, "reputation": 1, "mentalHealth": 2, "skills": 1, "timeYears": 0.2 },
-          "preview": { "reputation": "up", "mentalHealth": "up2", "skills": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["helped_journalism_intern"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
+          "effects": {
+            "patrimony": -1,
+            "reputation": 1,
+            "mentalHealth": 2,
+            "skills": 1,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up2",
+            "skills": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "helped_journalism_intern"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Le persone che ti chiedono qualcosa quando non sono nessuno saranno quelle che ti ricorderanno quando saranno qualcuno."
         },
         {
           "id": "ignore_intern",
           "label": "Non rispondi, archivi la mail",
-          "effects": { "mentalHealth": 0, "skills": 0, "patrimony": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "mentalHealth": 0,
+            "skills": 0,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_neighbour_dispute_01",
       "title": "La staccionata del vicino",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_life",
       "beat": "self",
-      "pool": ["personal", "bonus"],
-      "tags": ["personal", "moral", "humor"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor", "retired"],
-      "requirements": { "minAge": 45, "minPatrimony": 50 },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "C" },
+      "pool": [
+        "personal",
+        "bonus"
+      ],
+      "tags": [
+        "personal",
+        "moral",
+        "humor"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 45,
+        "minPatrimony": 50
+      },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "C"
+      },
       "text": "Il tuo vicino ha spostato la staccionata di 40 cm dentro la tua proprietà. La cosa più stupida del mondo. Vale 200 euro di terra. La causa ne costerebbe quattromila.",
       "choices": [
         {
           "id": "let_neighbor_have_it",
           "label": "Lasci correre, gli porti del vino",
-          "effects": { "patrimony": -1, "mentalHealth": 3, "reputation": 1, "skills": 1, "timeYears": 0.2 },
-          "preview": { "patrimony": "down", "mentalHealth": "up2", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["mature_neighbor"], "remove": [] },
-          "trajectoryEffects": { "ethical": 2 },
+          "effects": {
+            "patrimony": -1,
+            "mentalHealth": 3,
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 0.2
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "mature_neighbor"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
           "educationalFeedback": "Le piccole battaglie territoriali sono di solito vinte dal primo che decide che vincerle non vale la pena."
         },
         {
           "id": "sue_neighbor",
           "label": "Avvocato, riprenditi i 40 cm",
-          "effects": { "patrimony": -5, "mentalHealth": -3, "reputation": -1, "skills": 1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "mentalHealth": "down2", "reputation": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["sued_neighbor"], "remove": [] }
+          "effects": {
+            "patrimony": -5,
+            "mentalHealth": -3,
+            "reputation": -1,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down2",
+            "reputation": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "sued_neighbor"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "bonus_v18_callback_classico_quote_01",
       "title": "Una citazione greca, vent'anni dopo",
-      "source": { "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus", "block": 18 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_18_adolescence_decline_bonus",
+        "block": 18
+      },
       "storyline": "bonus_callback",
       "beat": "callback",
-      "pool": ["personal", "bonus", "callback"],
-      "tags": ["callback", "memory", "humor"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo"],
+      "pool": [
+        "personal",
+        "bonus",
+        "callback"
+      ],
+      "tags": [
+        "callback",
+        "memory",
+        "humor"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo"
+      ],
       "requirements": {
         "minAge": 35,
-        "flagsAll": ["did_classico"]
+        "flagsAll": [
+          "did_classico"
+        ]
       },
-      "weight": { "base": 2, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "C" },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "text": "Riunione con un cliente difficile. A un tratto ti torna in mente un verso di Eraclito che ti era rimasto impresso al liceo. Lo citi. Il cliente cambia espressione.",
       "choices": [
         {
           "id": "use_classico_quote",
           "label": "Continui sul registro alto",
-          "effects": { "reputation": 2, "skills": 1, "mentalHealth": 1, "patrimony": 2, "timeYears": 0.1 },
-          "preview": { "reputation": "up2", "skills": "up", "mentalHealth": "up", "patrimony": "up", "time": "low" },
-          "flags": { "add": ["closed_deal_with_classico"], "remove": [] },
-          "trajectoryEffects": { "reputation": 1 },
+          "effects": {
+            "reputation": 2,
+            "skills": 1,
+            "mentalHealth": 1,
+            "patrimony": 2,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "reputation": "up2",
+            "skills": "up",
+            "mentalHealth": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "closed_deal_with_classico"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "reputation": 1
+          },
           "educationalFeedback": "Le competenze apparentemente inutili a 18 anni diventano i marker più affidabili di originalità a 38."
         },
         {
           "id": "back_to_business",
           "label": "Torni rapidamente ai numeri",
-          "effects": { "skills": 1, "patrimony": 1, "mentalHealth": 0, "reputation": 0, "timeYears": 0.1 },
-          "preview": { "skills": "up", "patrimony": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "patrimony": 1,
+            "mentalHealth": 0,
+            "reputation": 0,
+            "timeYears": 0.1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     }
-
   ]
 }

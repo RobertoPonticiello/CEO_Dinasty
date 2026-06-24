@@ -1,0 +1,1641 @@
+{
+  "contentBundleId": "dynasty_ceo_block_20_consequences",
+  "schemaVersion": "canonical-1.0.0",
+  "language": "it",
+  "title": "Blocco 20 — Conseguenze e payoff",
+  "description": "Carte che ripagano scelte specifiche fatte anni prima: ogni carta è sbloccata da un flag impostato da una decisione del giocatore, così il mondo ricorda. Include i payoff della memoria dinastica (istituzioni e ombre ereditate alla successione).",
+  "cards": [
+    {
+      "id": "cons_underpaid_team_walkout_01",
+      "title": "Il lunedì delle sedie vuote",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "team",
+        "culture",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "underpaid_team"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": [
+          {
+            "add": 3,
+            "type": "flag",
+            "condition": {
+              "flag": "team_burnout_risk"
+            }
+          }
+        ]
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Tre dimissioni nella stessa settimana. Nessuna mail polemica: solo preavvisi puliti. Ricordi bene il giorno in cui hai scelto di pagare poco promettendo futuro. Il futuro è arrivato, e ha presentato il conto.",
+      "choices": [
+        {
+          "id": "raise_retroactively",
+          "label": "Adegui gli stipendi, con scuse",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "fair_employment_culture"
+            ],
+            "remove": [
+              "underpaid_team"
+            ]
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Correggere un'iniquità costa meno di una cultura che si svuota."
+        },
+        {
+          "id": "hold_the_line",
+          "label": "Sostituisci chi se ne va",
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "team_burnout_risk",
+              "ignored_culture_warning"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Il turnover non è un evento: è un sintomo che si ripete finché la causa resta."
+        }
+      ]
+    },
+    {
+      "id": "cons_dark_pattern_screenshot_01",
+      "title": "Lo screenshot che gira",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "product",
+        "ethics",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "executive"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "dark_pattern_used"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": [
+          {
+            "add": 3,
+            "type": "flag",
+            "condition": {
+              "flag": "mission_drift"
+            }
+          }
+        ]
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Un utente ha smontato pezzo per pezzo la schermata che confonde gli utenti — quella che avevi approvato tu. Il thread ha dodicimila condivisioni e cita il nome dell'azienda nel titolo.",
+      "choices": [
+        {
+          "id": "pull_feature_apologize",
+          "label": "Rimuovi la schermata e chiedi scusa",
+          "effects": {
+            "patrimony": -3,
+            "reputation": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "public_apology_made"
+            ],
+            "remove": [
+              "dark_pattern_used"
+            ]
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Ammettere in fretta trasforma uno scandalo in un episodio."
+        },
+        {
+          "id": "double_down_metrics",
+          "label": "I numeri funzionano: la tieni",
+          "effects": {
+            "patrimony": 3,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "mission_drift",
+              "legal_risk_open"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Una metrica difesa contro gli utenti diventa prima o poi un fascicolo legale."
+        }
+      ]
+    },
+    {
+      "id": "cons_deferred_maintenance_bill_01",
+      "title": "Il soffitto del terzo piano",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "real_estate",
+        "risk",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "deferred_maintenance"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "L'inquilino chiama alle sette: un pezzo di intonaco è venuto giù in cucina. Nessun ferito, stavolta. È lo stesso soffitto su cui anni fa hai scelto di risparmiare.",
+      "choices": [
+        {
+          "id": "pay_full_repairs",
+          "label": "Rifai tutto a regola d'arte",
+          "effects": {
+            "patrimony": -4,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "risk": "low",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "quality_asset"
+            ],
+            "remove": [
+              "deferred_maintenance"
+            ]
+          },
+          "educationalFeedback": "La manutenzione rinviata non sparisce: matura interessi."
+        },
+        {
+          "id": "blame_contractor",
+          "label": "Dai la colpa all'impresa e rattoppi",
+          "effects": {
+            "patrimony": -1,
+            "reputation": -1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "legal_risk_open"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Scaricare la responsabilità apre contenziosi che costano più della riparazione."
+        }
+      ]
+    },
+    {
+      "id": "cons_quality_asset_premium_01",
+      "title": "L'offerta non richiesta",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "real_estate",
+        "reward",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "quality_asset"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Un fondo ti contatta: vogliono il tuo immobile, quello rifinito senza badare a spese. Offrono sopra mercato. « Si vede chi ha curato le cose », dice l'analista al telefono.",
+      "choices": [
+        {
+          "id": "sell_premium",
+          "label": "Vendi a premio",
+          "effects": {
+            "patrimony": 6,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "liquidity_buffer"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "La qualità si paga una volta e si rivende molte volte."
+        },
+        {
+          "id": "keep_flagship",
+          "label": "Non è in vendita",
+          "effects": {
+            "reputation": 1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "landlord_experience"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Un asset eccellente è anche un biglietto da visita permanente."
+        }
+      ]
+    },
+    {
+      "id": "cons_humane_layoff_return_01",
+      "title": "La firma in fondo al contratto",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "network",
+        "reward",
+        "consequence"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager",
+        "executive"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "humane_layoff"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Il contratto più grosso dell'anno è sul tavolo. In fondo, la firma del direttore acquisti: è una delle persone che anni fa hai dovuto licenziare — con sei mesi di buonuscita e una lettera scritta a mano. Se la ricorda.",
+      "choices": [
+        {
+          "id": "welcome_partnership",
+          "label": "Chiudi l'accordo e lo ringrazi",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "loyal_customer_base"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Il modo in cui chiudi le porte decide quali si riapriranno."
+        },
+        {
+          "id": "keep_it_formal",
+          "label": "Solo business, niente passato",
+          "effects": {
+            "patrimony": 3,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Anche senza sentimento, la correttezza passata resta un vantaggio competitivo."
+        }
+      ]
+    },
+    {
+      "id": "cons_layoff_backlash_hiring_01",
+      "title": "Nessuno risponde agli annunci",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "hiring",
+        "culture",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "layoff_backlash_risk"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Tre posizioni aperte da mesi. Un candidato declina così: « Ho letto come avete gestito i tagli ». I licenziamenti silenziosi di allora oggi parlano a voce alta.",
+      "choices": [
+        {
+          "id": "rebuild_trust_program",
+          "label": "Riapri i conti di quel taglio",
+          "effects": {
+            "patrimony": -2,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "fair_employment_culture"
+            ],
+            "remove": [
+              "layoff_backlash_risk"
+            ]
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "La fiducia del mercato del lavoro si ricostruisce con atti, non con annunci."
+        },
+        {
+          "id": "pay_salary_premium",
+          "label": "Compri i candidati con stipendi fuori scala",
+          "effects": {
+            "patrimony": -3,
+            "mentalHealth": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Pagare il premio di sfiducia è il modo più caro di non affrontare la causa."
+        }
+      ]
+    },
+    {
+      "id": "cons_scrappy_mvp_techdebt_01",
+      "title": "Il prototipo che regge tutto",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "product",
+        "tech_debt",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "scrappy_mvp"
+        ],
+        "minPatrimony": 25
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Il sistema è caduto due volte questa settimana. Sotto il prodotto che vende c'è ancora il prototipo che hai scritto di notte anni fa: allora era coraggio, adesso è una crepa nelle fondamenta.",
+      "choices": [
+        {
+          "id": "rewrite_platform",
+          "label": "Riscrivi le fondamenta",
+          "effects": {
+            "patrimony": -4,
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "trusted_product"
+            ],
+            "remove": [
+              "scrappy_mvp"
+            ]
+          },
+          "educationalFeedback": "Il debito tecnico è debito vero: prima lo ripaghi, meno interessi maturano."
+        },
+        {
+          "id": "keep_patching",
+          "label": "Un'altra toppa, si va avanti",
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "reputation": "down",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "deferred_maintenance"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Ogni toppa sposta il problema in avanti — e lo ingrandisce."
+        }
+      ]
+    },
+    {
+      "id": "cons_outsourced_mvp_lockin_01",
+      "title": "Il codice è loro",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "product",
+        "vendor",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "outsourced_mvp"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "L'agenzia che ti costruì il prodotto alza le tariffe del 60%. Rileggi il contratto di allora: la proprietà del codice non è mai stata davvero tua. Comprare in fretta si paga due volte.",
+      "choices": [
+        {
+          "id": "buy_the_code",
+          "label": "Ricompri la proprietà del codice",
+          "effects": {
+            "patrimony": -3,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": [
+              "outsourced_mvp"
+            ]
+          },
+          "educationalFeedback": "Il controllo degli asset critici non è un costo: è assicurazione."
+        },
+        {
+          "id": "rebuild_inhouse",
+          "label": "Ricostruisci tutto internamente",
+          "effects": {
+            "patrimony": -2,
+            "skills": 2,
+            "timeYears": 1.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up2",
+            "time": "high"
+          },
+          "flags": {
+            "add": [
+              "scrappy_mvp"
+            ],
+            "remove": [
+              "outsourced_mvp"
+            ]
+          },
+          "educationalFeedback": "Internalizzare costa tempo, ma trasforma una dipendenza in competenza."
+        }
+      ]
+    },
+    {
+      "id": "cons_side_project_traction_01",
+      "title": "Il progetto della sera cresce da solo",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "founder",
+        "opportunity",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "side_project"
+        ],
+        "flagsNone": [
+          "startup_founded",
+          "full_time_founder",
+          "exit_done"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": [
+          {
+            "add": 3,
+            "type": "flag",
+            "condition": {
+              "flag": "chose_high_growth_path"
+            }
+          }
+        ]
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Il progetto che porti avanti la sera ha superato lo stipendio per il secondo mese di fila. Lo hai tenuto piccolo per prudenza. Adesso è lui a chiederti di scegliere.",
+      "choices": [
+        {
+          "id": "go_all_in",
+          "label": "Ti dimetti e ci vai dentro",
+          "effects": {
+            "patrimony": -2,
+            "mentalHealth": -1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "skills": "up",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "startup_founded",
+              "full_time_founder"
+            ],
+            "remove": [
+              "side_project"
+            ]
+          },
+          "statusSet": "founder",
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "educationalFeedback": "La prudenza ha un tempo. Anche il coraggio."
+        },
+        {
+          "id": "sell_quietly",
+          "label": "Lo vendi a chi può scalarlo",
+          "effects": {
+            "patrimony": 5,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up2",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "liquidity_event"
+            ],
+            "remove": [
+              "side_project"
+            ]
+          },
+          "educationalFeedback": "Vendere bene un progetto piccolo vale più che trascinarne uno medio."
+        }
+      ]
+    },
+    {
+      "id": "cons_solo_founder_weight_01",
+      "title": "Tutte le decisioni hanno il tuo nome",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "founder",
+        "mental_health",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "founder",
+        "ceo"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "solo_founder"
+        ],
+        "flagsNone": [
+          "cofounder_joined"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": [
+          {
+            "add": 3,
+            "type": "stat",
+            "condition": {
+              "stat": "mentalHealth",
+              "operator": "<=",
+              "value": 4
+            }
+          }
+        ]
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Hai scelto di restare solo al comando, e ha funzionato. Ma stanotte, davanti all'ennesima decisione che nessuno può prendere al posto tuo, la solitudine pesa quanto il fatturato.",
+      "choices": [
+        {
+          "id": "build_inner_circle",
+          "label": "Costruisci una cerchia di pari",
+          "effects": {
+            "patrimony": -1,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "internal_network"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Decidere da soli non significa pensare da soli."
+        },
+        {
+          "id": "carry_alone",
+          "label": "Hai sempre retto: reggi ancora",
+          "effects": {
+            "mentalHealth": -2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down2",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "burnout_risk"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "La resistenza è una risorsa finita che si consuma in silenzio."
+        }
+      ]
+    },
+    {
+      "id": "cons_lifestyle_trap_month_01",
+      "title": "Il mese in cui i conti non tornano",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "lifestyle",
+        "finance",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "unemployed"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "lifestyle_inflation"
+        ],
+        "maxPatrimony": 35
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": [
+          {
+            "add": 4,
+            "type": "stat",
+            "condition": {
+              "stat": "patrimony",
+              "operator": "<=",
+              "value": 20
+            }
+          }
+        ]
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "L'estratto conto è chiaro: lo stile di vita che hai costruito nei mesi buoni non sa che i mesi buoni sono finiti. Le uscite hanno la memoria lunga, le entrate no.",
+      "choices": [
+        {
+          "id": "cut_lifestyle_now",
+          "label": "Tagli adesso, prima che tagli qualcun altro",
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": 2,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": [
+              "lifestyle_inflation"
+            ]
+          },
+          "educationalFeedback": "Ridimensionarsi per scelta costa orgoglio; farlo per necessità costa tutto."
+        },
+        {
+          "id": "borrow_for_facade",
+          "label": "Credito al consumo: nessuno deve accorgersene",
+          "effects": {
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "very_high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "short_term_debt",
+              "creditor_pressure"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Finanziare l'immagine con il debito significa pagare interessi sulla vanità."
+        }
+      ]
+    },
+    {
+      "id": "cons_emergency_fund_strength_01",
+      "title": "La calma di chi ha sei mesi davanti",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "finance",
+        "reward",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "emergency_fund"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Una trattativa importante si mette male e l'altra parte tira sul tempo, convinta che tu debba chiudere a ogni costo. Non sa che la riserva costruita anni fa ti permette di alzarti dal tavolo.",
+      "choices": [
+        {
+          "id": "negotiate_from_strength",
+          "label": "Ti alzi dal tavolo. Richiameranno.",
+          "effects": {
+            "patrimony": 4,
+            "reputation": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "liquidity_buffer"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "La liquidità non rende: compra la libertà di dire no. Che rende."
+        },
+        {
+          "id": "fund_a_bold_bet",
+          "label": "Usi la riserva per un colpo ambizioso",
+          "effects": {
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": [
+              "emergency_fund"
+            ]
+          },
+          "successCheck": {
+            "baseChance": 55,
+            "difficulty": 0,
+            "statModifiers": {
+              "skills": 3
+            }
+          },
+          "successEffects": {
+            "patrimony": 8
+          },
+          "failureEffects": {
+            "patrimony": -5,
+            "flagsAdd": [
+              "cashflow_pressure"
+            ]
+          },
+          "educationalFeedback": "Usare il cuscinetto come leva trasforma la sicurezza in esposizione."
+        }
+      ]
+    },
+    {
+      "id": "cons_mentor_door_01",
+      "title": "La porta che apre chi ci è già passato",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "mentor",
+        "opportunity",
+        "consequence"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "mentor_after_crisis"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "La persona che ti ha rimesso in piedi dopo la crisi ti chiama: « C'è un'operazione. Ti ho fatto il nome io. Non farmi sfigurare. » È fiducia in prestito: la seconda non te la presterà nessuno.",
+      "choices": [
+        {
+          "id": "take_mentor_deal",
+          "label": "Entri nell'operazione",
+          "effects": {
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "unknown",
+            "risk": "medium",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "successCheck": {
+            "baseChance": 50,
+            "difficulty": 0,
+            "statModifiers": {
+              "skills": 3
+            },
+            "flagModifiers": [
+              {
+                "flag": "crisis_lesson_learned",
+                "add": 10
+              },
+              {
+                "flag": "personal_risk_rules",
+                "add": 8
+              }
+            ]
+          },
+          "successEffects": {
+            "patrimony": 7,
+            "reputation": 1
+          },
+          "failureEffects": {
+            "patrimony": -3,
+            "reputation": -1
+          },
+          "educationalFeedback": "Le lezioni della crisi valgono solo se cambiano come decidi la volta dopo."
+        },
+        {
+          "id": "decline_gracefully",
+          "label": "Rifiuti: non sei ancora pronto",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Conoscere i propri tempi è una forma di gestione del rischio."
+        }
+      ]
+    },
+    {
+      "id": "cons_strict_mentor_inheritance_01",
+      "title": "L'officina del vecchio",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "mentor",
+        "legacy",
+        "consequence"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor",
+        "retired"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "strict_mentor"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Il vecchio imprenditore che ti trattava senza sconti è morto. Il notaio legge: a te lascia la sua quota nell'officina dove ti faceva ricominciare da capo ogni volta che sbagliavi. « A chi ha imparato », dice il testamento.",
+      "choices": [
+        {
+          "id": "honor_mentor_stake",
+          "label": "Tieni la quota e la fai funzionare",
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "earned_competence"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          },
+          "educationalFeedback": "Certi lasciti non sono asset: sono responsabilità con un nome sopra."
+        },
+        {
+          "id": "sell_mentor_stake",
+          "label": "Vendi la quota: era solo una quota",
+          "effects": {
+            "patrimony": 3,
+            "mentalHealth": -1,
+            "timeYears": 0.25
+          },
+          "preview": {
+            "patrimony": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Monetizzare tutto è legittimo. Ma qualcosa, monetizzato, smette di esistere."
+        }
+      ]
+    },
+    {
+      "id": "cons_inherited_institutions_01",
+      "title": "L'eredità che funziona",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "succession",
+        "governance",
+        "generational"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "succession_recent",
+          "family_office"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Il family office costruito dalla generazione prima di te ti convoca per il primo briefing. Dossier ordinati, rischi mappati, regole scritte da qualcuno che pensava a te prima che tu potessi capirle.",
+      "choices": [
+        {
+          "id": "trust_the_system",
+          "label": "Studi il sistema e lo rispetti",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "professional_wealth_management",
+              "respects_family_governance"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "heir": 1
+          },
+          "educationalFeedback": "Le istituzioni familiari sono lettere scritte alla generazione successiva."
+        },
+        {
+          "id": "dismantle_it",
+          "label": "Smonti tutto: ora si fa a modo tuo",
+          "effects": {
+            "patrimony": 3,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "personal_wealth_control",
+              "governance_conflict"
+            ],
+            "remove": [
+              "family_office"
+            ]
+          },
+          "educationalFeedback": "Smontare una struttura che funziona è una scommessa contro chi l'ha già vinta."
+        }
+      ]
+    },
+    {
+      "id": "hb_childhood_ordinary_year_01",
+      "title": "Un anno come tanti",
+      "storyline": "consequences",
+      "beat": "self",
+      "tags": [
+        "heartbeat",
+        "childhood"
+      ],
+      "lifePhases": [
+        "dynastic_childhood",
+        "adolescence"
+      ],
+      "statusRequired": [
+        "child",
+        "student"
+      ],
+      "requirements": {},
+      "weight": {
+        "base": 1,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 0,
+        "maxOccurrences": null,
+        "priority": "C"
+      },
+      "text": "Scuola, casa, le solite facce. Un anno che non finirà nei racconti di famiglia. Eppure anche gli anni semplici lasciano qualcosa.",
+      "choices": [
+        {
+          "id": "ordinary_play",
+          "label": "Lo riempi di giochi e amici",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Crescere bene è anche questo: tempo senza obiettivi."
+        },
+        {
+          "id": "ordinary_curiosity",
+          "label": "Lo riempi di domande e libri",
+          "effects": {
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "La curiosità coltivata da piccoli diventa metodo da grandi."
+        }
+      ]
+    },
+    {
+      "id": "hb_adult_ordinary_year_01",
+      "title": "Un anno ordinario",
+      "storyline": "consequences",
+      "beat": "self",
+      "tags": [
+        "heartbeat",
+        "life"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "public_figure",
+        "retired"
+      ],
+      "requirements": {},
+      "weight": {
+        "base": 1,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 0,
+        "maxOccurrences": null,
+        "priority": "C"
+      },
+      "text": "Nessuna svolta, nessuna crisi: dodici mesi di lavoro fatto e cene rimandate. La vita, per una volta, non chiede decisioni — solo come usarla.",
+      "choices": [
+        {
+          "id": "ordinary_recover",
+          "label": "Rallenti e recuperi energie",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Gli anni senza eventi sono quelli in cui si ripara la macchina."
+        },
+        {
+          "id": "ordinary_sharpen",
+          "label": "Affini il mestiere in silenzio",
+          "effects": {
+            "skills": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "La competenza si accumula soprattutto quando nessuno guarda."
+        }
+      ]
+    },
+    {
+      "id": "hb_decline_quiet_season_01",
+      "title": "Una stagione lenta",
+      "storyline": "consequences",
+      "beat": "self",
+      "tags": [
+        "heartbeat",
+        "decline"
+      ],
+      "lifePhases": [
+        "legacy",
+        "decline"
+      ],
+      "statusRequired": [
+        "unemployed",
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor",
+        "public_figure",
+        "retired"
+      ],
+      "requirements": {
+        "minAge": 70
+      },
+      "weight": {
+        "base": 1,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 0,
+        "maxOccurrences": null,
+        "priority": "C"
+      },
+      "text": "Le giornate hanno preso un ritmo che non comanda più nessuno. Il telefono squilla meno. Resta da decidere come abitare il tempo che resta.",
+      "choices": [
+        {
+          "id": "quiet_company",
+          "label": "Cerchi compagnia, voci, tavola piena",
+          "effects": {
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Alla fine, il patrimonio più liquido sono le persone che rispondono."
+        },
+        {
+          "id": "quiet_order",
+          "label": "Metti ordine in carte e ricordi",
+          "effects": {
+            "skills": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          },
+          "educationalFeedback": "Ordinare il passato è l'ultimo servizio che si fa a chi resta."
+        }
+      ]
+    },
+    {
+      "id": "cons_inherited_shadow_01",
+      "title": "Il fascicolo nel cassetto",
+      "storyline": "consequences",
+      "beat": "callback",
+      "tags": [
+        "succession",
+        "risk",
+        "generational"
+      ],
+      "lifePhases": [
+        "formation",
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "student",
+        "unemployed",
+        "employee",
+        "manager",
+        "founder",
+        "ceo",
+        "investor"
+      ],
+      "requirements": {
+        "flagsAll": [
+          "succession_recent"
+        ],
+        "flagsAny": [
+          "opaque_tax_structure",
+          "monopoly_position",
+          "public_backlash_privilege",
+          "overused_family_name"
+        ]
+      },
+      "weight": {
+        "base": 25,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
+      "text": "Tra le carte ereditate c'è un fascicolo che nessuno ti aveva mostrato: strutture opache, posizioni dominanti, vecchie ruggini col pubblico. Non le hai scelte tu. Ma adesso portano il tuo nome.",
+      "choices": [
+        {
+          "id": "clean_break",
+          "label": "Paghi il prezzo e ripulisci tutto",
+          "effects": {
+            "patrimony": -4,
+            "reputation": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "tax_regularized"
+            ],
+            "remove": [
+              "opaque_tax_structure",
+              "public_backlash_privilege"
+            ]
+          },
+          "trajectoryEffects": {
+            "ethical": 2
+          },
+          "educationalFeedback": "Le eredità si accettano con beneficio d'inventario — anche quelle morali."
+        },
+        {
+          "id": "defend_legacy",
+          "label": "Difendi ogni scelta di chi c'era prima",
+          "effects": {
+            "patrimony": 1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "risk": "very_high",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "legal_risk_open"
+            ],
+            "remove": []
+          },
+          "educationalFeedback": "Difendere il passato in blocco significa firmare anche i suoi errori."
+        }
+      ]
+    }
+  ]
+}

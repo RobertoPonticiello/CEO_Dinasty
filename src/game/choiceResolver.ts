@@ -15,6 +15,7 @@ import {
   STUDENT_TRANSITION_AGE,
   DEBT_FLAG_AMOUNTS, EMBLEM_DEBT,
   EMBLEM_MATURITY, hasMaturity,
+  DYNASTY_PERSISTENT_FLAGS, HEIR_PREPARED_FLAGS, HEIR_SHELTERED_FLAGS,
 } from './gameConstants';
 
 export type RngFn = () => number;
@@ -377,6 +378,32 @@ export function performSuccession(state: GameState): GameState {
   const newPatrimony = heirPatrimonyAfterSuccession(state.patrimony);
   const newReputation = heirReputationAfterSuccession(state.reputation);
   const nextGen = state.generation + 1;
+
+  // ── Memoria dinastica ──────────────────────────────────────
+  // Le istituzioni (family office, fondazioni, regole, ombre del cognome)
+  // sopravvivono alla persona e passano alla generazione successiva.
+  const prevFlags = new Set(state.flags);
+  const inheritedFlags = new Set<string>(
+    DYNASTY_PERSISTENT_FLAGS.filter((f) => prevFlags.has(f)),
+  );
+  // Il nuovo personaggio ha appena ereditato: le carte da "erede" si attivano.
+  inheritedFlags.add('succession_recent');
+  // Se la generazione precedente ha costruito un'impresa, l'erede la riceve.
+  if (
+    prevFlags.has('startup_founded') ||
+    state.status === 'founder' ||
+    state.status === 'ceo'
+  ) {
+    inheritedFlags.add('family_business_inherited');
+  }
+  // Come è stato cresciuto l'erede decide come INIZIA la sua storia:
+  // un erede formato parte con competenze e carte da "custode";
+  // un erede protetto parte ingenuo e attira le carte da "privilegiato".
+  const heirWasPrepared = HEIR_PREPARED_FLAGS.some((f) => prevFlags.has(f));
+  const heirWasSheltered = HEIR_SHELTERED_FLAGS.some((f) => prevFlags.has(f));
+  if (heirWasPrepared) inheritedFlags.add('well_prepared_inheritor');
+  else if (heirWasSheltered) inheritedFlags.add('sheltered_inheritor');
+  const startingSkills = heirWasPrepared ? 2 : 0;
   return {
     ...state,
     gameStatus: 'playing',
@@ -391,7 +418,7 @@ export function performSuccession(state: GameState): GameState {
     mentalHealth: 8,
     patrimony: newPatrimony,
     reputation: newReputation,
-    skills: 0,
+    skills: startingSkills,
     // Status iniziale coerente con l'età alla successione, altrimenti
     // un erede 50enne resterebbe 'unemployed' e poche carte sarebbero eleggibili.
     status:
@@ -400,7 +427,7 @@ export function performSuccession(state: GameState): GameState {
       heirAge < 26 ? 'unemployed' :
       heirAge < 65 ? 'employee' :
       'retired',
-    flags: [],
+    flags: [...inheritedFlags],
     trajectoryScores: { founder: 0, corporate: 0, leverage: 0, reputation: 0, ethical: 0, heir: 0 },
     heir: { exists: false },
     cardHistory: state.cardHistory,

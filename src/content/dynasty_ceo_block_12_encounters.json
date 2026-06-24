@@ -5,32 +5,76 @@
   "title": "Blocco 12 - Incontri e Personaggi",
   "description": "Personaggi ricorrenti: ogni incontro è una mini-storyline di 2-3 carte legate da flag. Servono anche a generare eredi.",
   "cards": [
-
     {
       "id": "npc_duchess_meet_01",
       "title": "L'invito della duchessa",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "duchess",
       "beat": "meet",
-      "pool": ["random_encounter", "romance"],
-      "tags": ["chance_encounter", "romance", "social"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "romance"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance",
+        "social"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
         "minPatrimony": 35,
         "minReputation": 4,
         "minAge": 26,
         "maxAge": 45,
-        "flagsNone": ["met_duchess", "duchess_rejected", "married", "married_duchess"]
+        "flagsNone": [
+          "met_duchess",
+          "duchess_rejected",
+          "married",
+          "married_duchess"
+        ]
       },
       "weight": {
         "base": 3,
         "modifiers": [
-          { "type": "stat", "add": 3, "condition": { "stat": "patrimony", "operator": ">=", "value": 50 } },
-          { "type": "stat", "add": 2, "condition": { "stat": "reputation", "operator": ">=", "value": 6 } }
+          {
+            "type": "stat",
+            "add": 3,
+            "condition": {
+              "stat": "patrimony",
+              "operator": ">=",
+              "value": 50
+            }
+          },
+          {
+            "type": "stat",
+            "add": 2,
+            "condition": {
+              "stat": "reputation",
+              "operator": ">=",
+              "value": 6
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Eleonora di Castelbarco — duchessa",
       "role": "Aristocrazia",
       "palette": "burgundy",
@@ -39,36 +83,100 @@
         {
           "id": "accept_invitation",
           "label": "Accetti l'invito",
-          "effects": { "patrimony": -2, "reputation": 2, "mentalHealth": 1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "reputation": "up2", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["met_duchess"], "remove": [] },
+          "effects": {
+            "patrimony": -2,
+            "reputation": 2,
+            "mentalHealth": 1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "up2",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_duchess"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Il capitale sociale spesso si gioca a tavola, non in ufficio."
         },
         {
           "id": "decline_invitation",
           "label": "Mandi le scuse",
-          "effects": { "mentalHealth": 1, "reputation": -1, "patrimony": 0, "skills": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["duchess_rejected"], "remove": [] }
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": -1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "duchess_rejected"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "npc_duchess_chat_01",
       "title": "La conversazione",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "duchess",
       "beat": "interest",
-      "pool": ["random_encounter", "romance"],
-      "tags": ["chance_encounter", "romance", "social"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "romance"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance",
+        "social"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "flagsAll": ["met_duchess"],
-        "flagsNone": ["duchess_interest", "duchess_no_interest", "married", "married_duchess"]
+        "flagsAll": [
+          "met_duchess"
+        ],
+        "flagsNone": [
+          "duchess_interest",
+          "duchess_no_interest",
+          "married",
+          "married_duchess"
+        ]
       },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": 2, "maxOccurrences": 1, "priority": "A" },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 2,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "speaker": "Eleonora",
       "role": "Aristocrazia",
       "palette": "burgundy",
@@ -77,36 +185,100 @@
         {
           "id": "show_interest",
           "label": "Le mostri interesse",
-          "effects": { "reputation": 1, "mentalHealth": 1, "patrimony": 0, "skills": 0, "timeYears": 1 },
-          "preview": { "reputation": "up", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["duchess_interest"], "remove": [] },
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "duchess_interest"
+            ],
+            "remove": []
+          },
           "educationalFeedback": "Alcuni capitali familiari si fondono come holding: due dinastie, una governance."
         },
         {
           "id": "stay_neutral",
           "label": "Resti professionale",
-          "effects": { "reputation": 1, "skills": 1, "mentalHealth": 0, "patrimony": 0, "timeYears": 1 },
-          "preview": { "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["duchess_no_interest"], "remove": [] }
+          "effects": {
+            "reputation": 1,
+            "skills": 1,
+            "mentalHealth": 0,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "duchess_no_interest"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "npc_duchess_proposal_01",
       "title": "La proposta",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "duchess",
       "beat": "outcome",
-      "pool": ["random_encounter", "romance", "heir"],
-      "tags": ["chance_encounter", "romance", "marriage", "heir"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "romance",
+        "heir"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance",
+        "marriage",
+        "heir"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "flagsAll": ["duchess_interest"],
-        "flagsNone": ["married", "married_duchess"]
+        "flagsAll": [
+          "duchess_interest"
+        ],
+        "flagsNone": [
+          "married",
+          "married_duchess"
+        ]
       },
-      "weight": { "base": 8, "modifiers": [] },
-      "limits": { "cooldownYears": 3, "maxOccurrences": 1, "priority": "A" },
+      "weight": {
+        "base": 8,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 3,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "speaker": "Eleonora",
       "role": "Aristocrazia",
       "palette": "burgundy",
@@ -115,39 +287,96 @@
         {
           "id": "marry_her",
           "label": "Sposi la duchessa e fai un erede",
-          "effects": { "patrimony": 10, "reputation": 3, "mentalHealth": 2, "skills": 0, "timeYears": 2 },
-          "preview": { "patrimony": "up", "reputation": "up2", "mentalHealth": "up2", "time": "medium" },
-          "flags": { "add": ["married", "married_duchess"], "remove": [] },
+          "effects": {
+            "patrimony": 10,
+            "reputation": 3,
+            "mentalHealth": 2,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "up2",
+            "mentalHealth": "up2",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "married",
+              "married_duchess"
+            ],
+            "remove": []
+          },
           "spawnHeir": true,
-          "trajectoryEffects": { "reputation": 2, "heir": 3 },
+          "trajectoryEffects": {
+            "reputation": 2,
+            "heir": 3
+          },
           "educationalFeedback": "Un matrimonio dinastico è un'operazione di M&A: si fondono nomi, patrimoni e legittimità."
         },
         {
           "id": "refuse_her",
           "label": "Rifiuti con tatto",
-          "effects": { "mentalHealth": -1, "reputation": -2, "patrimony": 0, "skills": 0, "timeYears": 1 },
-          "preview": { "reputation": "down2", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["duchess_refused_proposal"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": -2,
+            "patrimony": 0,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "down2",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "duchess_refused_proposal"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "npc_uni_friend_meet_01",
       "title": "Il compagno brillante",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "uni_friend",
       "beat": "meet",
-      "pool": ["random_encounter", "friendship"],
-      "tags": ["chance_encounter", "friendship", "education"],
-      "lifePhases": ["formation"],
-      "statusRequired": ["student"],
+      "pool": [
+        "random_encounter",
+        "friendship"
+      ],
+      "tags": [
+        "chance_encounter",
+        "friendship",
+        "education"
+      ],
+      "lifePhases": [
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
       "requirements": {
         "minSkills": 1,
-        "flagsNone": ["met_uni_friend"]
+        "flagsNone": [
+          "met_uni_friend"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Lorenzo Mariani",
       "role": "Compagno di università",
       "palette": "forest",
@@ -156,35 +385,96 @@
         {
           "id": "befriend",
           "label": "Diventate amici",
-          "effects": { "skills": 1, "reputation": 1, "mentalHealth": 1, "patrimony": 0, "timeYears": 1 },
-          "preview": { "skills": "up", "reputation": "up", "mentalHealth": "up", "time": "low" },
-          "flags": { "add": ["met_uni_friend", "uni_friend_bonded"], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "reputation": "up",
+            "mentalHealth": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_uni_friend",
+              "uni_friend_bonded"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "keep_distance",
           "label": "Studi da solo",
-          "effects": { "skills": 1, "mentalHealth": -1, "reputation": 0, "patrimony": 0, "timeYears": 1 },
-          "preview": { "skills": "up", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["met_uni_friend", "uni_friend_ignored"], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "mentalHealth": -1,
+            "reputation": 0,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_uni_friend",
+              "uni_friend_ignored"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "npc_uni_friend_proposal_01",
       "title": "L'idea folle di Lorenzo",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "uni_friend",
       "beat": "outcome",
-      "pool": ["random_encounter", "startup"],
-      "tags": ["friendship", "startup", "callback"],
-      "lifePhases": ["formation", "building"],
-      "statusRequired": ["student", "employee", "unemployed"],
+      "pool": [
+        "random_encounter",
+        "startup"
+      ],
+      "tags": [
+        "friendship",
+        "startup",
+        "callback"
+      ],
+      "lifePhases": [
+        "formation",
+        "building"
+      ],
+      "statusRequired": [
+        "student",
+        "employee",
+        "unemployed"
+      ],
       "requirements": {
-        "flagsAll": ["uni_friend_bonded"],
-        "flagsNone": ["uni_friend_proposed"]
+        "flagsAll": [
+          "uni_friend_bonded"
+        ],
+        "flagsNone": [
+          "uni_friend_proposed"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": 4, "maxOccurrences": 1, "priority": "A" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 4,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "speaker": "Lorenzo Mariani",
       "role": "Compagno di università",
       "palette": "forest",
@@ -193,44 +483,124 @@
         {
           "id": "join_lorenzo",
           "label": "Lo segui nell'avventura",
-          "effects": { "patrimony": -5, "skills": 2, "reputation": 1, "mentalHealth": -1, "timeYears": 2 },
-          "preview": { "skills": "up2", "patrimony": "down", "reputation": "up", "risk": "up", "time": "medium" },
-          "flags": { "add": ["uni_friend_proposed", "joined_lorenzo_startup"], "remove": [] },
-          "trajectoryEffects": { "founder": 2 },
-          "successCheck": {
-            "type": "weighted", "baseChance": 40, "difficulty": 12,
-            "statModifiers": { "skills": 4, "reputation": 2 },
-            "minChance": 10, "maxChance": 85
+          "effects": {
+            "patrimony": -5,
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 2
           },
-          "successEffects": { "patrimony": 18, "reputation": 2, "flagsAdd": ["lorenzo_startup_win"] },
-          "failureEffects": { "patrimony": -8, "mentalHealth": -2, "flagsAdd": ["lorenzo_startup_failed"] },
+          "preview": {
+            "skills": "up2",
+            "patrimony": "down",
+            "reputation": "up",
+            "risk": "up",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "uni_friend_proposed",
+              "joined_lorenzo_startup"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "founder": 2
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 40,
+            "difficulty": 12,
+            "statModifiers": {
+              "skills": 4,
+              "reputation": 2
+            },
+            "minChance": 10,
+            "maxChance": 85
+          },
+          "successEffects": {
+            "patrimony": 18,
+            "reputation": 2,
+            "flagsAdd": [
+              "lorenzo_startup_win"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "mentalHealth": -2,
+            "flagsAdd": [
+              "lorenzo_startup_failed"
+            ]
+          },
           "educationalFeedback": "Gli amici dell'università sono il primo cofounder potenziale: bassi costi di fiducia, alti costi di rottura."
         },
         {
           "id": "decline_lorenzo",
           "label": "Devi pensare alla carriera",
-          "effects": { "skills": 1, "patrimony": 2, "reputation": -1, "mentalHealth": 0, "timeYears": 1 },
-          "preview": { "skills": "up", "patrimony": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["uni_friend_proposed", "rejected_lorenzo"], "remove": [] }
+          "effects": {
+            "skills": 1,
+            "patrimony": 2,
+            "reputation": -1,
+            "mentalHealth": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up",
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "uni_friend_proposed",
+              "rejected_lorenzo"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "npc_colleague_rival_meet_01",
       "title": "Il collega che mira al tuo posto",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "rival",
       "beat": "meet",
-      "pool": ["random_encounter", "work"],
-      "tags": ["chance_encounter", "work", "rivalry"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive"],
+      "pool": [
+        "random_encounter",
+        "work"
+      ],
+      "tags": [
+        "chance_encounter",
+        "work",
+        "rivalry"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive"
+      ],
       "requirements": {
-        "flagsNone": ["met_rival"]
+        "flagsNone": [
+          "met_rival"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Andrea Ferri",
       "role": "Collega",
       "palette": "ink",
@@ -239,38 +609,108 @@
         {
           "id": "mentor_him",
           "label": "Lo prendi sotto la tua ala",
-          "effects": { "reputation": 1, "mentalHealth": -1, "skills": 1, "patrimony": 0, "timeYears": 1 },
-          "preview": { "reputation": "up", "skills": "up", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["met_rival", "mentored_rival"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "reputation": 1,
+            "mentalHealth": -1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_rival",
+              "mentored_rival"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         },
         {
           "id": "isolate_him",
           "label": "Lo isoli con eleganza",
-          "effects": { "reputation": -1, "mentalHealth": -1, "patrimony": 2, "skills": 0, "timeYears": 1 },
-          "preview": { "patrimony": "up", "reputation": "down", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["met_rival", "blocked_rival"], "remove": [] }
+          "effects": {
+            "reputation": -1,
+            "mentalHealth": -1,
+            "patrimony": 2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_rival",
+              "blocked_rival"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "npc_colleague_rival_payback_01",
       "title": "Carriere incrociate",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "rival",
       "beat": "outcome",
-      "pool": ["random_encounter", "work"],
-      "tags": ["chance_encounter", "work", "callback"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo"],
+      "pool": [
+        "random_encounter",
+        "work"
+      ],
+      "tags": [
+        "chance_encounter",
+        "work",
+        "callback"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo"
+      ],
       "requirements": {
         "any": [
-          { "flagsAll": ["mentored_rival"] },
-          { "flagsAll": ["blocked_rival"] }
+          {
+            "flagsAll": [
+              "mentored_rival"
+            ]
+          },
+          {
+            "flagsAll": [
+              "blocked_rival"
+            ]
+          }
         ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": 10, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 10,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Andrea Ferri",
       "role": "Ora competitor",
       "palette": "ink",
@@ -279,46 +719,122 @@
         {
           "id": "accept_call",
           "label": "Accetti l'incontro",
-          "effects": { "reputation": 1, "patrimony": 0, "skills": 1, "mentalHealth": 0, "timeYears": 0.5 },
-          "preview": { "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["rival_resolved"], "remove": [] },
-          "successCheck": {
-            "type": "weighted", "baseChance": 50, "difficulty": 10,
-            "statModifiers": { "skills": 3, "reputation": 3 },
-            "flagModifiers": [
-              { "flag": "mentored_rival", "add": 25 },
-              { "flag": "blocked_rival", "add": -20 }
-            ],
-            "minChance": 5, "maxChance": 95
+          "effects": {
+            "reputation": 1,
+            "patrimony": 0,
+            "skills": 1,
+            "mentalHealth": 0,
+            "timeYears": 0.5
           },
-          "successEffects": { "patrimony": 14, "reputation": 2, "flagsAdd": ["rival_alliance"] },
-          "failureEffects": { "patrimony": -8, "reputation": -2, "flagsAdd": ["rival_war"] }
+          "preview": {
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "rival_resolved"
+            ],
+            "remove": []
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 50,
+            "difficulty": 10,
+            "statModifiers": {
+              "skills": 3,
+              "reputation": 3
+            },
+            "flagModifiers": [
+              {
+                "flag": "mentored_rival",
+                "add": 25
+              },
+              {
+                "flag": "blocked_rival",
+                "add": -20
+              }
+            ],
+            "minChance": 5,
+            "maxChance": 95
+          },
+          "successEffects": {
+            "patrimony": 14,
+            "reputation": 2,
+            "flagsAdd": [
+              "rival_alliance"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -8,
+            "reputation": -2,
+            "flagsAdd": [
+              "rival_war"
+            ]
+          }
         },
         {
           "id": "ignore_call",
           "label": "Non rispondi",
-          "effects": { "mentalHealth": -1, "patrimony": 0, "reputation": -1, "skills": 0, "timeYears": 0.5 },
-          "preview": { "reputation": "down", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["rival_ignored"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "patrimony": 0,
+            "reputation": -1,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "reputation": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "rival_ignored"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "npc_first_love_01",
       "title": "Lei dal liceo",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "first_love",
       "beat": "meet",
-      "pool": ["random_encounter", "romance"],
-      "tags": ["chance_encounter", "romance"],
-      "lifePhases": ["adolescence", "formation"],
-      "statusRequired": ["student"],
+      "pool": [
+        "random_encounter",
+        "romance"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance"
+      ],
+      "lifePhases": [
+        "adolescence",
+        "formation"
+      ],
+      "statusRequired": [
+        "student"
+      ],
       "requirements": {
-        "flagsNone": ["met_first_love"]
+        "flagsNone": [
+          "met_first_love"
+        ]
       },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Sofia",
       "role": "Compagna di liceo",
       "palette": "rust",
@@ -327,35 +843,102 @@
         {
           "id": "embrace_her",
           "label": "Ti lasci coinvolgere",
-          "effects": { "mentalHealth": 3, "reputation": 0, "skills": -1, "patrimony": -1, "timeYears": 2 },
-          "preview": { "mentalHealth": "up2", "skills": "down", "patrimony": "down", "time": "medium" },
-          "flags": { "add": ["met_first_love", "first_love_chose"], "remove": [] }
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 0,
+            "skills": -1,
+            "patrimony": -1,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "skills": "down",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "met_first_love",
+              "first_love_chose"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "study_first",
           "label": "Prima i libri",
-          "effects": { "skills": 2, "mentalHealth": -2, "reputation": 0, "patrimony": 0, "timeYears": 1 },
-          "preview": { "skills": "up2", "mentalHealth": "down2", "time": "low" },
-          "flags": { "add": ["met_first_love", "first_love_refused"], "remove": [] }
+          "effects": {
+            "skills": 2,
+            "mentalHealth": -2,
+            "reputation": 0,
+            "patrimony": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_first_love",
+              "first_love_refused"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "npc_first_love_marriage_01",
       "title": "Sofia ritorna",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "first_love",
       "beat": "outcome",
-      "pool": ["random_encounter", "romance", "heir"],
-      "tags": ["chance_encounter", "romance", "marriage", "heir", "callback"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "romance",
+        "heir"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance",
+        "marriage",
+        "heir",
+        "callback"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "flagsAll": ["first_love_chose"],
-        "flagsNone": ["married"]
+        "flagsAll": [
+          "first_love_chose"
+        ],
+        "flagsNone": [
+          "married"
+        ]
       },
-      "weight": { "base": 5, "modifiers": [] },
-      "limits": { "cooldownYears": 6, "maxOccurrences": 1, "priority": "A" },
+      "weight": {
+        "base": 5,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 6,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "speaker": "Sofia",
       "role": "Sofia, oggi avvocata",
       "palette": "rust",
@@ -364,45 +947,115 @@
         {
           "id": "build_family",
           "label": "Costruite una vita insieme",
-          "effects": { "mentalHealth": 3, "reputation": 1, "patrimony": -3, "skills": 0, "timeYears": 2 },
-          "preview": { "mentalHealth": "up2", "reputation": "up", "patrimony": "down", "time": "medium" },
-          "flags": { "add": ["married", "first_love_married"], "remove": [] },
+          "effects": {
+            "mentalHealth": 3,
+            "reputation": 1,
+            "patrimony": -3,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "married",
+              "first_love_married"
+            ],
+            "remove": []
+          },
           "spawnHeir": true,
-          "trajectoryEffects": { "heir": 2, "ethical": 1 },
+          "trajectoryEffects": {
+            "heir": 2,
+            "ethical": 1
+          },
           "educationalFeedback": "Le decisioni rinviate per vent'anni a volte tornano in versione migliore."
         },
         {
           "id": "polite_goodbye",
           "label": "Resta un bel ricordo",
-          "effects": { "mentalHealth": -1, "skills": 1, "patrimony": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down", "skills": "up", "time": "low" },
-          "flags": { "add": ["first_love_lost_again"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 1,
+            "patrimony": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "first_love_lost_again"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "npc_pragmatic_partner_01",
       "title": "La partner pragmatica",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "pragmatic",
       "beat": "outcome",
-      "pool": ["random_encounter", "romance", "heir"],
-      "tags": ["chance_encounter", "romance", "marriage", "heir"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["employee", "manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "romance",
+        "heir"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance",
+        "marriage",
+        "heir"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "employee",
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
         "minAge": 30,
         "maxAge": 50,
-        "flagsNone": ["married"]
+        "flagsNone": [
+          "married"
+        ]
       },
       "weight": {
         "base": 4,
         "modifiers": [
-          { "type": "stat", "add": 2, "condition": { "stat": "patrimony", "operator": ">=", "value": 25 } }
+          {
+            "type": "stat",
+            "add": 2,
+            "condition": {
+              "stat": "patrimony",
+              "operator": ">=",
+              "value": 25
+            }
+          }
         ]
       },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 1, "priority": "B" },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Marta",
       "role": "Una decisione di vita",
       "palette": "amber",
@@ -411,38 +1064,101 @@
         {
           "id": "settle_down",
           "label": "Fate famiglia",
-          "effects": { "mentalHealth": 1, "reputation": 1, "patrimony": -2, "skills": 0, "timeYears": 2 },
-          "preview": { "mentalHealth": "up", "reputation": "up", "patrimony": "down", "time": "medium" },
-          "flags": { "add": ["married", "married_pragmatic"], "remove": [] },
+          "effects": {
+            "mentalHealth": 1,
+            "reputation": 1,
+            "patrimony": -2,
+            "skills": 0,
+            "timeYears": 2
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "medium"
+          },
+          "flags": {
+            "add": [
+              "married",
+              "married_pragmatic"
+            ],
+            "remove": []
+          },
           "spawnHeir": true,
-          "trajectoryEffects": { "heir": 2 }
+          "trajectoryEffects": {
+            "heir": 2
+          }
         },
         {
           "id": "single_path",
           "label": "Resti single",
-          "effects": { "mentalHealth": -1, "skills": 1, "patrimony": 2, "reputation": -1, "timeYears": 1 },
-          "preview": { "patrimony": "up", "skills": "up", "mentalHealth": "down", "reputation": "down", "time": "low" },
-          "flags": { "add": ["chose_single_life"], "remove": [] }
+          "effects": {
+            "mentalHealth": -1,
+            "skills": 1,
+            "patrimony": 2,
+            "reputation": -1,
+            "timeYears": 1
+          },
+          "preview": {
+            "patrimony": "up",
+            "skills": "up",
+            "mentalHealth": "down",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "chose_single_life"
+            ],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "npc_old_swiss_mentor_01",
       "title": "Il banchiere svizzero",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "swiss_mentor",
       "beat": "meet",
-      "pool": ["random_encounter", "mentorship"],
-      "tags": ["chance_encounter", "mentorship", "finance"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "mentorship"
+      ],
+      "tags": [
+        "chance_encounter",
+        "mentorship",
+        "finance"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
         "minPatrimony": 40,
-        "flagsNone": ["met_swiss_mentor"]
+        "flagsNone": [
+          "met_swiss_mentor"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Herr Brunner",
       "role": "Private Banker, Zurigo",
       "palette": "ash",
@@ -451,35 +1167,98 @@
         {
           "id": "accept_brunner",
           "label": "Diventi suo cliente",
-          "effects": { "patrimony": -3, "skills": 2, "reputation": 1, "mentalHealth": 1, "timeYears": 1 },
-          "preview": { "skills": "up2", "reputation": "up", "patrimony": "down", "time": "low" },
-          "flags": { "add": ["met_swiss_mentor", "brunner_client"], "remove": [] },
-          "trajectoryEffects": { "reputation": 1 }
+          "effects": {
+            "patrimony": -3,
+            "skills": 2,
+            "reputation": 1,
+            "mentalHealth": 1,
+            "timeYears": 1
+          },
+          "preview": {
+            "skills": "up2",
+            "reputation": "up",
+            "patrimony": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_swiss_mentor",
+              "brunner_client"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "reputation": 1
+          }
         },
         {
           "id": "polite_no_brunner",
           "label": "Non vuoi un consulente",
-          "effects": { "mentalHealth": 0, "skills": 0, "patrimony": 1, "reputation": -1, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "reputation": "down", "time": "low" },
-          "flags": { "add": ["met_swiss_mentor", "brunner_declined"], "remove": [] }
+          "effects": {
+            "mentalHealth": 0,
+            "skills": 0,
+            "patrimony": 1,
+            "reputation": -1,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "reputation": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_swiss_mentor",
+              "brunner_declined"
+            ],
+            "remove": []
+          }
         }
       ]
     },
     {
       "id": "npc_swiss_mentor_callback_01",
       "title": "La porta che apre",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "swiss_mentor",
       "beat": "outcome",
-      "pool": ["random_encounter", "finance"],
-      "tags": ["chance_encounter", "finance", "callback"],
-      "lifePhases": ["consolidation", "legacy"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "finance"
+      ],
+      "tags": [
+        "chance_encounter",
+        "finance",
+        "callback"
+      ],
+      "lifePhases": [
+        "consolidation",
+        "legacy"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "flagsAll": ["brunner_client"]
+        "flagsAll": [
+          "brunner_client"
+        ]
       },
-      "weight": { "base": 4, "modifiers": [] },
-      "limits": { "cooldownYears": 8, "maxOccurrences": 2, "priority": "B" },
+      "weight": {
+        "base": 4,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 8,
+        "maxOccurrences": 2,
+        "priority": "B"
+      },
       "speaker": "Herr Brunner",
       "role": "Private Banker",
       "palette": "ash",
@@ -488,42 +1267,113 @@
         {
           "id": "take_opportunity",
           "label": "Entri",
-          "effects": { "patrimony": -8, "skills": 1, "reputation": 1, "mentalHealth": -1, "timeYears": 1 },
-          "preview": { "patrimony": "down", "reputation": "up", "risk": "up", "time": "low" },
-          "successCheck": {
-            "type": "weighted", "baseChance": 55, "difficulty": 10,
-            "statModifiers": { "skills": 3, "reputation": 2, "socialClass": 2 },
-            "minChance": 10, "maxChance": 90
+          "effects": {
+            "patrimony": -8,
+            "skills": 1,
+            "reputation": 1,
+            "mentalHealth": -1,
+            "timeYears": 1
           },
-          "successEffects": { "patrimony": 22, "reputation": 1, "flagsAdd": ["brunner_win"] },
-          "failureEffects": { "patrimony": -6, "flagsAdd": ["brunner_loss"] }
+          "preview": {
+            "patrimony": "down",
+            "reputation": "up",
+            "risk": "up",
+            "time": "low"
+          },
+          "successCheck": {
+            "type": "weighted",
+            "baseChance": 55,
+            "difficulty": 10,
+            "statModifiers": {
+              "skills": 3,
+              "reputation": 2,
+              "socialClass": 2
+            },
+            "minChance": 10,
+            "maxChance": 90
+          },
+          "successEffects": {
+            "patrimony": 22,
+            "reputation": 1,
+            "flagsAdd": [
+              "brunner_win"
+            ]
+          },
+          "failureEffects": {
+            "patrimony": -6,
+            "flagsAdd": [
+              "brunner_loss"
+            ]
+          }
         },
         {
           "id": "wait_safe",
           "label": "Lascia perdere stavolta",
-          "effects": { "patrimony": 1, "mentalHealth": 0, "skills": 0, "reputation": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "up", "time": "low" },
-          "flags": { "add": [], "remove": [] }
+          "effects": {
+            "patrimony": 1,
+            "mentalHealth": 0,
+            "skills": 0,
+            "reputation": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [],
+            "remove": []
+          }
         }
       ]
     },
-
     {
       "id": "npc_secret_lover_01",
       "title": "L'amante segreta",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "lover",
       "beat": "meet",
-      "pool": ["random_encounter", "scandal"],
-      "tags": ["chance_encounter", "romance", "risk", "scandal"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "scandal"
+      ],
+      "tags": [
+        "chance_encounter",
+        "romance",
+        "risk",
+        "scandal"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "flagsAll": ["married"],
-        "flagsNone": ["met_secret_lover"]
+        "flagsAll": [
+          "married"
+        ],
+        "flagsNone": [
+          "met_secret_lover"
+        ]
       },
-      "weight": { "base": 3, "modifiers": [] },
-      "limits": { "cooldownYears": null, "maxOccurrences": 1, "priority": "B" },
+      "weight": {
+        "base": 3,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": null,
+        "maxOccurrences": 1,
+        "priority": "B"
+      },
       "speaker": "Camilla",
       "role": "Una stanza d'albergo",
       "palette": "burgundy",
@@ -532,35 +1382,99 @@
         {
           "id": "go_through",
           "label": "Lasci che succeda",
-          "effects": { "mentalHealth": 2, "reputation": -1, "patrimony": -2, "skills": 0, "timeYears": 1 },
-          "preview": { "mentalHealth": "up", "reputation": "down", "risk": "up", "time": "low" },
-          "flags": { "add": ["met_secret_lover", "has_affair"], "remove": [] }
+          "effects": {
+            "mentalHealth": 2,
+            "reputation": -1,
+            "patrimony": -2,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "mentalHealth": "up",
+            "reputation": "down",
+            "risk": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_secret_lover",
+              "has_affair"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "end_it_clean",
           "label": "Chiudi prima che cominci",
-          "effects": { "mentalHealth": -1, "reputation": 1, "skills": 1, "patrimony": 0, "timeYears": 0.5 },
-          "preview": { "mentalHealth": "down", "reputation": "up", "skills": "up", "time": "low" },
-          "flags": { "add": ["met_secret_lover", "ended_affair_early"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "mentalHealth": -1,
+            "reputation": 1,
+            "skills": 1,
+            "patrimony": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "mentalHealth": "down",
+            "reputation": "up",
+            "skills": "up",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "met_secret_lover",
+              "ended_affair_early"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         }
       ]
     },
     {
       "id": "npc_secret_lover_blackmail_01",
       "title": "La busta a casa",
-      "source": { "contentPackId": "dynasty_ceo_block_12_encounters", "block": 12 },
+      "source": {
+        "contentPackId": "dynasty_ceo_block_12_encounters",
+        "block": 12
+      },
       "storyline": "lover",
       "beat": "outcome",
-      "pool": ["random_encounter", "scandal"],
-      "tags": ["chance_encounter", "scandal", "callback"],
-      "lifePhases": ["building", "consolidation"],
-      "statusRequired": ["manager", "executive", "founder", "ceo", "investor"],
+      "pool": [
+        "random_encounter",
+        "scandal"
+      ],
+      "tags": [
+        "chance_encounter",
+        "scandal",
+        "callback"
+      ],
+      "lifePhases": [
+        "building",
+        "consolidation"
+      ],
+      "statusRequired": [
+        "manager",
+        "executive",
+        "founder",
+        "ceo",
+        "investor"
+      ],
       "requirements": {
-        "flagsAll": ["has_affair"]
+        "flagsAll": [
+          "has_affair"
+        ]
       },
-      "weight": { "base": 6, "modifiers": [] },
-      "limits": { "cooldownYears": 5, "maxOccurrences": 1, "priority": "A" },
+      "weight": {
+        "base": 6,
+        "modifiers": []
+      },
+      "limits": {
+        "cooldownYears": 5,
+        "maxOccurrences": 1,
+        "priority": "A"
+      },
       "speaker": "Numero sconosciuto",
       "role": "Ricatto",
       "palette": "rust",
@@ -569,17 +1483,50 @@
         {
           "id": "pay_blackmail",
           "label": "Paghi",
-          "effects": { "patrimony": -15, "mentalHealth": -3, "reputation": 0, "skills": 0, "timeYears": 0.5 },
-          "preview": { "patrimony": "down2", "mentalHealth": "down2", "time": "low" },
-          "flags": { "add": ["paid_blackmail"], "remove": [] }
+          "effects": {
+            "patrimony": -15,
+            "mentalHealth": -3,
+            "reputation": 0,
+            "skills": 0,
+            "timeYears": 0.5
+          },
+          "preview": {
+            "patrimony": "down2",
+            "mentalHealth": "down2",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "paid_blackmail"
+            ],
+            "remove": []
+          }
         },
         {
           "id": "confess_to_family",
           "label": "Confessi a tua moglie",
-          "effects": { "mentalHealth": -2, "reputation": -3, "patrimony": -5, "skills": 0, "timeYears": 1 },
-          "preview": { "reputation": "down2", "patrimony": "down", "mentalHealth": "down", "time": "low" },
-          "flags": { "add": ["confessed_affair"], "remove": [] },
-          "trajectoryEffects": { "ethical": 1 }
+          "effects": {
+            "mentalHealth": -2,
+            "reputation": -3,
+            "patrimony": -5,
+            "skills": 0,
+            "timeYears": 1
+          },
+          "preview": {
+            "reputation": "down2",
+            "patrimony": "down",
+            "mentalHealth": "down",
+            "time": "low"
+          },
+          "flags": {
+            "add": [
+              "confessed_affair"
+            ],
+            "remove": []
+          },
+          "trajectoryEffects": {
+            "ethical": 1
+          }
         }
       ]
     }
